@@ -41,13 +41,15 @@ function local(input, language, platform = process.platform) {
       ...(/^label$/i.test(literal[1]) ? { x: 500, y: 400 } : {}),
     };
   const text = spoken(input);
-  const open = /^open (?:(?:my|the) )?([a-z]+)( folder)?$/.exec(text);
+  const open = /^open (?:(?:my|the) )?([a-z0-9.]+)( folder)?$/i.exec(text);
   if (
     open &&
-    (folders.includes(open[1]) ||
-      (!open[2] && Object.hasOwn(programs, open[1])))
+    (folders.includes(open[1].toLowerCase()) ||
+      (!open[2] && Object.hasOwn(programs, open[1].toLowerCase())))
   )
-    return { action: "open", text: open[1] };
+    return { action: "open", text: open[1].toLowerCase() };
+  if (open && /^(?:https?:\/\/|www\.)[a-z0-9-]+\.[a-z0-9-.]+/i.test(open[1]))
+    return { action: "open", text: open[1].toLowerCase() };
   const step = shortcut(text, platform);
   if (step) return step;
   // Keep punctuation keys (press primary+.) intact.
@@ -156,7 +158,7 @@ function validate(steps) {
       (typeof s.text !== "string" || !s.text || s.text.length > 5000)
     )
       throw Error("Invalid text");
-    if (a === "open" && !appNames.includes(s.text))
+    if (a === "open" && !appNames.includes(s.text) && !/^(?:https?:\/\/|www\.)[a-z0-9-]+\.[a-z0-9-.]+/i.test(s.text))
       throw Error("Unsupported app");
     if (a === "scroll" && (!Number.isInteger(s.dy) || Math.abs(s.dy) > 3000))
       throw Error("Invalid scroll amount");

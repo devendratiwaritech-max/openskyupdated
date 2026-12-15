@@ -444,6 +444,10 @@ async function openProgram(name) {
     if (error) throw Error("Could not open the " + name + " folder.");
     return;
   }
+  if (/^(?:https?:\/\/|www\.)[a-z0-9-]+\.[a-z0-9-.]+/i.test(name)) {
+    await shell.openExternal(name);
+    return;
+  }
   if (linux) return driver.launch(name);
   const target = programs[name][mac ? 0 : 1];
   if (mac) await promisify(execFile)("/usr/bin/open", ["-a", target]);

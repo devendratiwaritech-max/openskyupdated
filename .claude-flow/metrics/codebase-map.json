@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-12-15T18:38:50.537Z",
+  "projectRoot": "C:\\Users\\Chirag\\opensky",
+  "structure": {
+    "hasPackageJson": true,
+    "hasTsConfig": false,
+    "hasClaudeConfig": true,
+    "hasClaudeFlow": true
+  },
+  "scannedAt": 1797359930537
+}
