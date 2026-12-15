@@ -35,6 +35,8 @@ test("custom API roots accept HTTPS and loopback HTTP, never URL credentials or 
     "http://127.0.0.1:8000",
     "http://[::1]:8080/v1",
     "http://localhost:3000/api",
+    "http://192.168.0.9:8000",
+    "http://10.0.0.5/v1",
   ]) {
     assert.equal(normalizeBaseUrl(base + "///"), base);
     assert.equal(normalizeBaseUrl(base + "/chat/completions/"), base);
@@ -51,7 +53,6 @@ test("custom API roots accept HTTPS and loopback HTTP, never URL credentials or 
     root + "/chat/completions/chat/completions",
     "http://localhost.example.com",
     "http://127.0.0.1.example.org",
-    "http://192.168.0.9:8000",
     "http://[::]",
   ])
     assert.throws(() => save({}, { baseUrl }), /base URL|HTTPS/);

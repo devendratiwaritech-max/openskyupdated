@@ -9,6 +9,7 @@ const names = {
   ollama: "Ollama",
   studio: "MonstarX Studio",
   minicpm: "Local live",
+  freellmapi: "FreeLLMAPI",
 };
 const descriptions = {
   chatgpt:
@@ -31,6 +32,8 @@ const descriptions = {
     "Load a vision model in MonstarX Studio, then refresh. Whisper handles spoken commands locally. No API key needed.",
   minicpm:
     "While listening, MiniCPM receives your mic and a screen image every second, even in silence. It writes temporary files on this computer. Replies are read-only. Type built-in commands to act.",
+  freellmapi:
+    "Aggregates free tiers from LLM providers via a local router. Your prompts, screen images and voice clips may go to third-party providers via FreeLLMAPI.",
 };
 const localProviders = ["studio", "minicpm", "ollama"];
 let localSpeech = false;
@@ -48,7 +51,7 @@ const modelId = () =>
 const chatWhisper = () => selected() === "chatgpt" && $("localVoice").checked;
 const usesWhisper = () =>
   chatWhisper() ||
-  ["studio", "ollama", "vercel", "custom"].includes(selected());
+  ["studio", "ollama", "vercel", "custom", "freellmapi"].includes(selected());
 const languageEntry = () =>
   prefs.languages.find(({ id }) => id === $("language").value);
 const speechBlocked = () => usesWhisper() && languageEntry()?.whisper === false;
@@ -58,7 +61,8 @@ const canSpeak = () =>
     ? localSpeech && choices.some((m) => m.id === modelId())
     : choices.some((m) => m.id === modelId() && m.audio) ||
       selected() === "api" ||
-      (["ollama", "vercel", "custom"].includes(selected()) && localSpeech));
+      (["ollama", "vercel", "custom", "freellmapi"].includes(selected()) &&
+        localSpeech));
 
 function loadLanguages() {
   $("language").replaceChildren(
@@ -151,7 +155,7 @@ function tabs(name) {
     ).hidden = name !== tab;
     $("tab" + tab).setAttribute("aria-pressed", String(name === tab));
   }
-  $("settings").scrollTop = 0;
+  sky.send("resize", document.querySelector("main").offsetHeight + 32);
   warning();
   buttons();
   if (page === "Permissions") refreshPermissions();
@@ -171,8 +175,8 @@ function capabilities() {
   refreshVoice();
 }
 let customRoot = "";
-function updateCustomRoot() {
-  const cred = prefs.credentials.custom;
+function updateCustomRoot(provider = "custom") {
+  const cred = prefs.credentials[provider];
   let root = "";
   let hint = tr("Use HTTPS or a local server. Opensky adds /chat/completions.");
   try {
@@ -180,10 +184,13 @@ function updateCustomRoot() {
   } catch (error) {
     if ($("baseUrl").value.trim()) hint = error.message;
   }
-  // Never carry a freshly typed key across a change of destination either.
-  if (customRoot !== root) $("key").value = "";
+  // Never carry a freshly typed key across a change of destination for a custom gateway.
+  // ponytail: FreeLLMAPI keeps the same key when the host moves; only custom wipes.
+  if (provider === "custom" && customRoot !== root) $("key").value = "";
   customRoot = root;
-  const changed = !!prefs.customBaseUrl && root !== prefs.customBaseUrl;
+  const stored =
+    provider === "custom" ? prefs.customBaseUrl : prefs.freellmapiBaseUrl;
+  const changed = provider === "custom" && !!stored && root !== stored;
   const fromEnv = !!root && root === cred.envBaseUrl;
   const saved = cred.saved && !changed && !remove;
   if (changed && root)
@@ -191,7 +198,7 @@ function updateCustomRoot() {
       "Saving a new URL clears the previous key and turns off automatic listening.",
     );
   $("baseHint").textContent = hint;
-  $("key").disabled = !root || fromEnv;
+  $("key").disabled = fromEnv;
   $("key").placeholder = fromEnv
     ? "Using OPENSKY_CUSTOM_API_KEY"
     : saved
@@ -205,7 +212,7 @@ function updateCustomRoot() {
 }
 $("baseUrl").oninput = () => {
   warning();
-  updateCustomRoot();
+  updateCustomRoot(selected());
   refreshVoice();
 };
 function refreshVoice() {
@@ -332,13 +339,19 @@ async function loadProvider(login = false, detect = false, refresh = false) {
     remove = false;
     $("key").value = "";
     $("autoListen").disabled = false;
-    if (id === "custom") {
-      $("baseUrl").value = prefs.customBaseUrl || cred.envBaseUrl;
-      updateCustomRoot();
+    if (id === "custom" || id === "freellmapi") {
+      $("baseUrl").value =
+        (id === "custom"
+          ? prefs.customBaseUrl
+          : prefs.freellmapiBaseUrl) ||
+        (id === "custom"
+          ? cred.envBaseUrl
+          : "http://localhost:3001/v1");
+      updateCustomRoot(id);
     }
   }
   warning();
-  $("customBase").hidden = id !== "custom";
+  $("customBase").hidden = id !== "custom" && id !== "freellmapi";
   $("api").hidden = !cred;
   $("plan").hidden = id !== "chatgpt";
   $("chatVoice").hidden = id !== "chatgpt";
@@ -385,7 +398,7 @@ async function loadProvider(login = false, detect = false, refresh = false) {
     );
     return;
   }
-  if (id === "vercel" || id === "custom") {
+  if (id === "vercel" || id === "custom" || id === "freellmapi") {
     $("localState").textContent = tr("Checking local Whisper…");
     if (id === "vercel" || !refresh) populate([]);
     if (id === "vercel")
@@ -400,6 +413,10 @@ async function loadProvider(login = false, detect = false, refresh = false) {
       : tr("Text only · Start Whisper to use voice");
     if (id === "custom") {
       refreshVoice();
+      return;
+    }
+    if (id === "freellmapi") {
+      populate([{ id: prefs.models.freellmapi || "auto" }]);
       return;
     }
     if (!result.models.length) {
@@ -639,6 +656,7 @@ async function openSettings(saved, reconnect = false) {
   $("settings").hidden = false;
   $("shortcut").textContent = prefs.shortcut;
   $("pointerMode").value = prefs.pointerMode;
+  $("micDevice").value = prefs.micDevice || "";
   $("appVersion").textContent = "Opensky " + prefs.version;
   $("updateRow").hidden = !prefs.packaged;
   $("automaticUpdates").checked = prefs.automaticUpdates;
@@ -649,6 +667,7 @@ async function openSettings(saved, reconnect = false) {
   $("slow").checked = prefs.slow;
   $("autoListen").checked = prefs.autoListen;
   tabs("Connection");
+  populateMicDevices();
   sky.send("resize", document.querySelector("main").offsetHeight + 32);
   await loadProvider(false, first || reconnect);
 }
@@ -706,7 +725,8 @@ async function save(listen) {
     prefs = await sky.invoke("save", {
       provider: id,
       model: modelId(),
-      baseUrl: id === "custom" ? customRoot : undefined,
+      baseUrl:
+        id === "custom" || id === "freellmapi" ? customRoot : undefined,
       language: $("language").value,
       speed: $("speed").value,
       localVoice: chatWhisper(),
@@ -757,6 +777,23 @@ $("checkUpdates").onclick = async () => {
     warning(message(e));
   }
 };
+// ponytail: probe once so labels are unlocked; names stay blank until then.
+async function populateMicDevices() {
+  const select = $("micDevice");
+  select.textContent = "";
+  select.appendChild(new Option(tr("Default microphone"), ""));
+  let devices = [];
+  try {
+    const probe = await navigator.mediaDevices.getUserMedia({ audio: true });
+    devices = (await navigator.mediaDevices.enumerateDevices()).filter(
+      (d) => d.kind === "audioinput",
+    );
+    probe.getTracks().forEach((t) => t.stop());
+  } catch {}
+  for (const d of devices)
+    select.appendChild(new Option(d.label || tr("Microphone"), d.deviceId));
+  select.value = prefs.micDevice || "";
+}
 $("pointerMode").onchange = async () => {
   const select = $("pointerMode");
   select.disabled = true;
@@ -765,6 +802,19 @@ $("pointerMode").onchange = async () => {
     prefs.pointerMode = select.value;
   } catch (e) {
     select.value = prefs.pointerMode;
+    warning(message(e));
+  } finally {
+    select.disabled = false;
+  }
+};
+$("micDevice").onchange = async () => {
+  const select = $("micDevice");
+  select.disabled = true;
+  try {
+    await sky.invoke("micDevice", select.value);
+    prefs.micDevice = select.value;
+  } catch (e) {
+    select.value = prefs.micDevice || "";
     warning(message(e));
   } finally {
     select.disabled = false;

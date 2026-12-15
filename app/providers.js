@@ -8,6 +8,7 @@ const names = {
   openrouter: "OpenRouter",
   routerlive: "OpenRouter",
   gemini: "Google Gemini",
+  freellmapi: "FreeLLMAPI",
 };
 const slots = {
   api: "secret",
@@ -16,6 +17,7 @@ const slots = {
   openrouter: "routerSecret",
   routerlive: "routerSecret",
   gemini: "geminiSecret",
+  freellmapi: "freellmapiSecret",
 };
 const variables = {
   api: "OPENAI_API_KEY",
@@ -24,6 +26,7 @@ const variables = {
   openrouter: "OPENROUTER_API_KEY",
   routerlive: "OPENROUTER_API_KEY",
   gemini: "GEMINI_API_KEY",
+  freellmapi: "FREELLMAPI_API_KEY",
 };
 const liveModels = {
   gemini: ["gemini-4-live", "gemini-3.8-live"],
@@ -40,11 +43,12 @@ const defaults = {
   studio: "",
   minicpm: "MiniCPM-o 4.5",
   chatgpt: "",
+  freellmapi: "auto",
 };
 
 // Keep an explicit choice, including a subscription or local model, across launches.
 function availableKey(config, env = process.env) {
-  return ["gemini", "api", "openrouter", "vercel"].find(
+  return ["gemini", "api", "openrouter", "vercel", "freellmapi"].find(
     (id) => env[variables[id]] || config[slots[id]],
   );
 }
@@ -142,6 +146,11 @@ function saveConfig(config, prefs, storage, env = process.env) {
       delete next[slots.custom];
       if (config.customBaseUrl) next.autoListen = false;
     }
+  }
+  if (id === "freellmapi") {
+    // Blank keeps the built-in default URL; only store an override.
+    if (prefs.baseUrl) next.freellmapiBaseUrl = normalizeBaseUrl(prefs.baseUrl);
+    else delete next.freellmapiBaseUrl;
   }
   if (slots[id]) {
     const slot = slots[id];

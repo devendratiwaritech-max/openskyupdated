@@ -51,6 +51,8 @@ const korean = {
   "Check GitHub daily for updates": "매일 GitHub에서 업데이트 확인",
   Language: "언어",
   "Pointer tolerance": "포인터 이동 허용 범위",
+  "Microphone input device": "마이크 입력 장치",
+  "Default microphone": "기본 마이크",
   "Sensitive · 5 px": "민감 · 5 px",
   "Standard · 10 px": "표준 · 10 px",
   "Controller · 16 px": "컨트롤러 · 16 px",

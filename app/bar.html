@@ -127,6 +127,7 @@
             <option value="openrouter">OpenRouter API</option>
             <option value="vercel">Vercel AI Gateway</option>
             <option value="custom">OpenAI-compatible API</option>
+            <option value="freellmapi">FreeLLMAPI · Local router</option>
             <optgroup label="On this computer">
               <option value="studio">MonstarX Studio</option>
               <option value="ollama">Ollama</option>
@@ -265,6 +266,10 @@
             Choose Controller for stick drift. Larger movements still pause
             Opensky. Changes apply immediately.
           </p>
+          <label class="row" for="micDevice">
+            Microphone input device
+            <select id="micDevice"></select>
+          </label>
           <div class="permission">
             <div>
               <strong id="appVersion">Opensky</strong>

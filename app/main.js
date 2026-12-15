@@ -33,7 +33,7 @@ const Live = require("./realtime");
 const { Gemini } = require("./gemini");
 const LocalVision = require("./local-vision");
 const MiniCPM = require("./minicpm");
-const { Vercel, CustomGateway, gatewayModels } = require("./vercel");
+const { Vercel, CustomGateway, FreeLLMAPI, gatewayModels } = require("./vercel");
 const { ready, discover, localSetup } = require("./local-services");
 const { Subscription, Server } = require("./codex");
 const { OpenRouter, catalog } = require("./openrouter");
@@ -152,6 +152,14 @@ ipcMain.handle("pointerMode", (_, mode) => {
   fs.writeFileSync(configPath, JSON.stringify(next), { mode: 0o600 });
   config = next;
 });
+ipcMain.handle("micDevice", (_, device) => {
+  const next = {
+    ...config,
+    micDevice: typeof device === "string" ? device.slice(0, 256) : "",
+  };
+  fs.writeFileSync(configPath, JSON.stringify(next), { mode: 0o600 });
+  config = next;
+});
 ipcMain.handle("automaticUpdates", (_, enabled) => {
   const next = { ...config, automaticUpdates: enabled === true };
   fs.writeFileSync(configPath, JSON.stringify(next), { mode: 0o600 });
@@ -171,11 +179,13 @@ function settings() {
     liveModels,
     credentials: credentials(config),
     customBaseUrl: config.customBaseUrl || "",
+    freellmapiBaseUrl: config.freellmapiBaseUrl || "",
     language: languageCode(config.language),
     languages: languageCatalog(),
     preferences: config.preferences || "",
     slow: !!config.slow,
     pointerMode: pointerMode(config.pointerMode),
+    micDevice: config.micDevice || "",
     speed: config.speed || "",
     shortcut,
     autoListen: !!config.autoListen,
@@ -263,8 +273,16 @@ async function release() {
     bar.showInactive();
     return;
   }
+  if (!previous) previous = driver.active?.();
   bar.blur();
-  if (previous) driver.focus?.(previous);
+  if (previous) {
+    try {
+      driver.focus?.(previous);
+    } catch {}
+    // ponytail: SetForegroundWindow can be a no-op on Windows; if focus still
+    // sits on the bar the takeover guard above stays blind, so drop it hard.
+    if (bar.isFocused()) bar.blur();
+  }
 }
 function watchEscape() {
   if (!globalShortcut.isRegistered("Escape"))
@@ -339,6 +357,10 @@ function disarm() {
 function arm() {
   disarm();
   const moved = watchMovement(config.pointerMode);
+  // ponytail: Enter/modifier tail from the command that just fired still reads
+  // down in the first ticks; ignore typing + focus for ~150ms so it can't fake
+  // a takeover. Upgrade: per-virtual-key debounce if that window is too long.
+  const arming = Date.now();
   let reading = false;
   const id = (monitor = setInterval(
     async () => {
@@ -355,7 +377,8 @@ function arm() {
       }
       if (id !== monitor) return;
       if (bar.isDestroyed()) return disarm();
-      if (moved(current) || driver.typing() || bar.isFocused()) {
+      const settledIn = Date.now() - arming > 150;
+      if (moved(current) || (settledIn && (driver.typing() || bar.isFocused()))) {
         live?.interrupt();
         finish("Paused · You took control");
       }
@@ -595,6 +618,10 @@ function connect() {
     throw Error(
       "Add an OpenAI API key in Settings for voice and screen requests.",
     );
+  if (mode === "freellmapi" && !key)
+    throw Error(
+      "Add your FreeLLMAPI API key in Settings or set FREELLMAPI_API_KEY.",
+    );
   const Client = {
     chatgpt: Subscription,
     api: Live,
@@ -606,9 +633,13 @@ function connect() {
     openrouter: OpenRouter,
     vercel: Vercel,
     custom: CustomGateway,
+    freellmapi: FreeLLMAPI,
   }[mode];
   let settled;
   function prepare() {
+    // ponytail: keep the bar visible while dictating so the user sees their
+    // input; skip parking. Add when clean voice screenshots outweigh visibility.
+    if (voice) return;
     if (visibility.park()) {
       tray.setToolTip(voice ? listeningTip() : tr("Opensky · Working"));
       settled = delay(55);
@@ -619,6 +650,9 @@ function connect() {
     provider: mode,
     model: modelSettings(config)[mode],
     ...(mode === "custom" ? { baseUrl: config.customBaseUrl } : {}),
+    ...(mode === "freellmapi" && config.freellmapiBaseUrl
+      ? { baseUrl: config.freellmapiBaseUrl }
+      : {}),
     speed: config.speed,
     selected: (model) => ui("model", model),
     audioEnabled: !!config.routerAudio,
@@ -678,6 +712,8 @@ ipcMain.handle("getKey", (_, id) => {
     return shell.openExternal("https://openrouter.ai/settings/keys");
   if (id === "api")
     return shell.openExternal("https://platform.openai.com/api-keys");
+  if (id === "freellmapi")
+    return shell.openExternal("https://github.com/tashfeenahmed/freellmapi");
 });
 ipcMain.handle("save", (_, prefs) => {
   const next = saveConfig(config, prefs, safeStorage);
@@ -693,7 +729,8 @@ ipcMain.handle("save", (_, prefs) => {
 });
 ipcMain.on("resize", (_, h) => {
   if (bar.isDestroyed()) return;
-  const height = Math.max(82, Math.min(670, Math.ceil(h)));
+  // ponytail: settings no longer scroll internally; raise the cap so content fits.
+  const height = Math.max(82, Math.min(800, Math.ceil(h)));
   const bounds = bar.getBounds();
   const area = screen.getDisplayMatching(bounds).workArea;
   const y = Math.max(area.y, Math.min(bounds.y, area.y + area.height - height));
@@ -711,7 +748,9 @@ ipcMain.on("audio", (_, bytes) => {
 ipcMain.handle("voice", async (_, automatic = false) => {
   const requested = epoch;
   if (
-    (["studio", "ollama", "vercel", "custom"].includes(provider()) ||
+    (["studio", "ollama", "vercel", "custom", "freellmapi"].includes(
+      provider(),
+    ) ||
       (provider() === "chatgpt" && config.localVoice)) &&
     !whisperLanguage(config.language)
   )

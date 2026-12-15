@@ -28,7 +28,7 @@ Spoken English can include “Hey Opensky”, “Can you”, “Could you” and
 
 | Type | Result |
 | --- | --- |
-| `open browser` · `open chrome` · `open files` | Launch the configured browser, Chrome or the file manager. Linux uses Chromium for `open chrome`. |
+| `open browser` · `open chrome` · `open firefox` · `open files` | Launch the configured browser, Chrome, Firefox or the file manager. Linux uses Chromium for `open chrome` and Firefox for `open firefox`. |
 | `open calculator` · `open calendar` · `open notes` | Open the corresponding app if installed. See the [Mac and Windows list](../app/commands.js) or [Linux list](../app/linux.js). |
 | `open downloads` · `open my pictures folder` | Open a standard folder in the system file manager. Desktop, Documents and Videos also work. The command accepts only these five folder names. |
 
