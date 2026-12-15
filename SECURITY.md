@@ -45,6 +45,8 @@ Opensky 0.7.0 can read names, roles, locations and local identifiers for support
 
 For all model-proposed clicks, typed text, recording, copying a screen region and most key combinations, Opensky asks for local approval. **Allow once** authorizes one input. Cancel if the target, text or effect looks wrong. A trusted-looking label can be deceptive. Explicit built-in commands can run without a prompt. This review can’t guarantee that an app will handle an action safely.
 
+**Settings → Preferences → Ask before clicking or typing** is on by default. Turning it off removes the approval panel, so a misread request or a malicious page can lead to input you didn’t check. Opensky still pauses when the target changes, when you move the pointer or focus Opensky, and after an action with no visible effect. Model replies and tool results can’t change this option. Leave it on unless you watch every action.
+
 For a request such as “point to the pause button”, Opensky can check for an exact English text match in a frame it has already shared. The text reader runs locally with bundled files. A match can reposition a visual label. It cannot trigger a click. Treat the marker as a suggestion, especially on a changing screen.
 
 Opening Settings or pressing **Stop** ends sharing. The Google connection keeps its session resumption handle in memory. Read [Google’s data-use terms](https://ai.google.dev/gemini-api/terms) before sharing sensitive content, especially on the free tier.

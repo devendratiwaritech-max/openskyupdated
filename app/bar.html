@@ -279,6 +279,16 @@
               type="checkbox"
               id="automaticUpdates"
           /></label>
+          <label class="row" for="reviewActions"
+            >Ask before clicking or typing<input
+              type="checkbox"
+              id="reviewActions"
+              aria-describedby="reviewHint"
+          /></label>
+          <p id="reviewHint">
+            When off, Opensky clicks, types and presses keys without asking. It
+            still pauses if the target changes or you take control.
+          </p>
           <div id="controlOptions">
             <label class="row" for="shareControls"
               >Share control names with the model<input
@@ -296,7 +306,7 @@
           <textarea
             id="preferences"
             dir="auto"
-            maxlength="3000"
+            maxlength="9000"
             placeholder="How should Opensky work with you?"
             rows="3"
           ></textarea>

@@ -164,6 +164,9 @@ const korean = {
   "Custom instructions": "사용자 지정 지침",
   "How should Opensky work with you?": "Opensky가 어떻게 작업하면 좋을까요?",
   "Slower mouse movement": "마우스를 천천히 움직이기",
+  "Ask before clicking or typing": "클릭하거나 입력하기 전에 확인",
+  "When off, Opensky clicks, types and presses keys without asking. It still pauses if the target changes or you take control.":
+    "끄면 Opensky가 확인 없이 클릭하고, 입력하고, 키를 누릅니다. 대상이 바뀌거나 직접 조작하면 여전히 일시 중지합니다.",
   "While working, Opensky moves to the tray. Use the shortcut to bring it back, or choose Stop from the tray.":
     "작업 중에는 Opensky가 트레이로 이동합니다. 단축키로 다시 열거나 트레이에서 ‘중지’를 선택하세요.",
   "Local commands & shortcuts": "로컬 명령 및 단축키",
@@ -439,6 +442,9 @@ const simplifiedChinese = {
   "Custom instructions": "自定义指令",
   "How should Opensky work with you?": "希望 Opensky 如何配合你工作？",
   "Slower mouse movement": "减慢鼠标移动速度",
+  "Ask before clicking or typing": "点击或输入前先询问",
+  "When off, Opensky clicks, types and presses keys without asking. It still pauses if the target changes or you take control.":
+    "关闭后，Opensky 会直接点击、输入和按键，不再询问。如果目标发生变化或你接管操作，仍会暂停。",
   "While working, Opensky moves to the tray. Use the shortcut to bring it back, or choose Stop from the tray.":
     "执行任务时，Opensky 会移到系统托盘。按快捷键可再次显示，或在托盘中选择“停止”。",
   "Local commands & shortcuts": "本地指令与快捷键",
@@ -808,6 +814,9 @@ const traditionalChinese = {
   "Custom instructions": "自訂指令",
   "How should Opensky work with you?": "希望 Opensky 如何配合你工作？",
   "Slower mouse movement": "降低滑鼠移動速度",
+  "Ask before clicking or typing": "點擊或輸入前先詢問",
+  "When off, Opensky clicks, types and presses keys without asking. It still pauses if the target changes or you take control.":
+    "關閉後，Opensky 會直接點擊、輸入和按鍵，不再詢問。如果目標改變或你接手操作，仍會暫停。",
   "While working, Opensky moves to the tray. Use the shortcut to bring it back, or choose Stop from the tray.":
     "執行任務時，Opensky 會移至系統匣。按快速鍵可再次顯示，或在系統匣選擇「停止」。",
   "Local commands & shortcuts": "本機指令與快速鍵",

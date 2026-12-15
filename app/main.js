@@ -160,6 +160,7 @@ const guard = new Guard({
   showLabel: mark,
   read: () => media("frame"),
   approve: (proposal) => approve(proposal, tr, locale),
+  reviewActions: () => config.reviewActions !== false,
   patchMatches,
 });
 const permissionState = () =>
@@ -208,6 +209,7 @@ function settings() {
     languages: languageCatalog(),
     preferences: config.preferences || "",
     slow: !!config.slow,
+    reviewActions: config.reviewActions !== false,
     shareControls: config.shareControls === true,
     pointerMode: pointerMode(config.pointerMode),
     speed: config.speed || "",
