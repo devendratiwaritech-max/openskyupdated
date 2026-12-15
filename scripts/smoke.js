@@ -20,6 +20,7 @@ const dir = fs.mkdtempSync(
   require("node:path").join(require("node:os").tmpdir(), "opensky-test-"),
 );
 app.setPath("userData", dir);
+const preferencesPath = require("node:path").join(dir, "preferences.json");
 app.getPreferredSystemLanguages = () => ["en-US"];
 delete process.env.OPENAI_API_KEY;
 delete process.env.AI_GATEWAY_API_KEY;
@@ -40,6 +41,8 @@ const logTiming = (...args) => {
   if (!process.env.CI) console.log(...args);
 };
 require("../app/main");
+if (process.env.OPENSKY_TEST_OCCUPIED_SHORTCUT)
+  globalShortcut.register(process.env.OPENSKY_TEST_OCCUPIED_SHORTCUT, () => {});
 let whisperReady = true;
 ipcMain.removeHandler("gatewayModels");
 ipcMain.handle("gatewayModels", (_, id) => ({
@@ -130,8 +133,56 @@ app
       ).pointerMode,
       "controller",
     );
+    console.log("Changing wake shortcut");
+    await run('$("changeShortcut").click()');
+    await run(
+      '$("shortcut").dispatchEvent(new KeyboardEvent("keydown",{code:"KeyA",key:"A",shiftKey:true,bubbles:true,cancelable:true}))',
+    );
+    assert.equal(
+      await run('sky.invoke("settings").then(p=>p.wakeShortcut)'),
+      "Control+Space",
+    );
+    assert.equal(await run('$("shortcut").disabled'), false);
+    await run(
+      'sky.invoke("wakeShortcut","Shift+A").then(()=>false,()=>true)',
+    ).then((rejected) => assert(rejected, "Shift-only shortcut was accepted"));
+    assert.equal(await run('$("changeShortcut").disabled'), false);
+    assert.equal(await run('$("shortcut").disabled'), false);
+    await run(
+      '$("shortcut").dispatchEvent(new KeyboardEvent("keydown",{code:"KeyK",key:"k",ctrlKey:true,shiftKey:true,bubbles:true,cancelable:true}))',
+    );
+    assert.equal(
+      await run(
+        'sky.shortcut({code:"KeyK",key:"k",ctrlKey:true,shiftKey:true})',
+      ),
+      "Control+Shift+K",
+    );
+    await check(
+      'sky.invoke("settings").then(p=>p.shortcut==="Ctrl + Shift + K")',
+    );
+    console.log("Shortcut saved", await run('$("shortcut").textContent'));
+    assert.equal(await run('$("shortcut").textContent'), "Ctrl + Shift + K");
+    assert.equal(
+      JSON.parse(
+        fs.readFileSync(
+          require("node:path").join(dir, "preferences.json"),
+          "utf8",
+        ),
+      ).wakeShortcut,
+      "Control+Shift+K",
+    );
+    await run('$("changeShortcut").click()');
+    await run(
+      '$("shortcut").dispatchEvent(new KeyboardEvent("keydown",{code:"Escape",key:"Escape",bubbles:true,cancelable:true}))',
+    );
+    assert.equal(await run('$("changeShortcut").hidden'), false);
+    assert.equal(await run('$("shortcut").disabled'), true);
+    await run('$("resetShortcut").click()');
+    await check(
+      'sky.invoke("settings").then(p=>p.wakeShortcut==="Control+Space")',
+    );
     await run('$("tabConnection").click()');
-    console.log("Controller preference saved without a provider");
+    console.log("Controller and custom wake shortcut preferences saved");
     for (let i = 0; i < 100 && bar.getBounds().height <= 300; i++)
       await wait(50);
     assert(bar.getBounds().height > 300);
@@ -663,6 +714,22 @@ app
     );
     console.log("Korean settings and microphone recovery passed");
     console.log("Synthetic capture, crop and recording passed");
+    // A restart must not rewrite a saved choice merely because another app
+    // temporarily owns it. The real second process tests that exact boundary.
+    if (process.env.OPENSKY_TEST_OCCUPIED_SHORTCUT) {
+      const saved = JSON.parse(fs.readFileSync(preferencesPath, "utf8"));
+      assert.equal(saved.wakeShortcut, "Control+Shift+K");
+      assert.equal(
+        await run('sky.invoke("settings").then(p=>p.wakeShortcut)'),
+        "Control+Space",
+      );
+      assert.equal(saved.pointerMode, "controller");
+      assert.equal(
+        fs.readFileSync(preferencesPath, "utf8"),
+        process.env.OPENSKY_TEST_PREFERENCES,
+      );
+      console.log("Unavailable saved shortcut survives restart");
+    }
     app.exit(process.exitCode || 0);
   })
   .catch((e) => {

@@ -11,6 +11,7 @@ const {
 } = require("../app/languages");
 const phrases = require("../app/phrases.json");
 const { defaults, saveConfig } = require("../app/providers");
+const { translate } = require("../app/i18n");
 const { transcribe } = require("../app/local-services");
 
 test("only supported language IDs reach prompts and saved preferences", () => {
@@ -167,6 +168,20 @@ const root = join(__dirname, "../docs/languages");
 const guides = readdirSync(root).filter(
   (f) => f.endsWith(".md") && f !== "README.md",
 );
+
+test("wake shortcut controls and errors are localized", () => {
+  for (const text of [
+    "Choose Change, then press a new global shortcut. Escape cancels.",
+    "Press a combination such as Ctrl+Shift+K. Escape cancels.",
+    "Press a letter, number, or function key with Ctrl, Alt, Shift, or Command.",
+    "That shortcut is unavailable. It may be reserved by the system or used by another app.",
+  ]) {
+    assert.equal(translate("en", text), text);
+    assert.notEqual(translate("ko", text), text);
+  }
+  assert.notEqual(translate("ko", "Change"), "Change");
+  assert.notEqual(translate("ko", "Reset"), "Reset");
+});
 
 test("the language index links every translated README and its examples work", () => {
   const index = readFileSync(join(root, "README.md"), "utf8");

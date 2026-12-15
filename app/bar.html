@@ -253,8 +253,28 @@
         </section>
         <section id="optionsPage" hidden>
           <div class="row">
-            <label>Show Opensky</label><kbd id="shortcut"></kbd>
+            <label id="shortcutLabel">Show Opensky</label>
+            <button
+              type="button"
+              id="changeShortcut"
+              aria-describedby="shortcutHint"
+            >
+              Change
+            </button>
           </div>
+          <div class="row">
+            <button
+              type="button"
+              id="shortcut"
+              class="shortcut"
+              aria-labelledby="shortcutLabel"
+              aria-describedby="shortcutHint"
+            ></button>
+            <button type="button" id="resetShortcut">Reset</button>
+          </div>
+          <p id="shortcutHint">
+            Choose Change, then press a new global shortcut. Escape cancels.
+          </p>
           <label class="row" for="pointerMode">
             Pointer tolerance
             <select id="pointerMode" aria-describedby="pointerHint">

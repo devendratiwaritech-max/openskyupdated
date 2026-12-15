@@ -378,6 +378,18 @@ nav [aria-pressed="true"] {
   padding: 6px 8px;
   font-weight: 500;
 }
+.shortcut {
+  border: 1px solid var(--line);
+  margin-left: auto;
+  padding: 4px 10px;
+  color: var(--ink);
+  font:
+    13px ui-monospace,
+    monospace;
+}
+.shortcut:focus {
+  border-color: var(--blue);
+}
 .languagePicker {
   display: flex;
   align-items: center;

@@ -41,6 +41,16 @@ let prefs,
   first = false,
   checking = false;
 const tested = new Set();
+const fromKeyboardEvent = (event) =>
+  sky.shortcut({
+    key: event.key,
+    code: event.code,
+    ctrlKey: event.ctrlKey,
+    altKey: event.altKey,
+    shiftKey: event.shiftKey,
+    metaKey: event.metaKey,
+    isComposing: event.isComposing,
+  });
 const selected = () => $("provider").value;
 const modelId = () =>
   $("model").hidden ? $("modelList").value : $("model").value.trim();
@@ -159,6 +169,8 @@ function tabs(name) {
   warning();
   buttons();
   if (page === "Permissions") refreshPermissions();
+  else if (page === "Options")
+    sky.send("resize", document.querySelector("main").offsetHeight + 32);
 }
 for (const tab of ["Connection", "Permissions", "Options"])
   $("tab" + tab).onclick = () => tabs(tab);
@@ -656,7 +668,12 @@ async function openSettings(saved, reconnect = false) {
     : tr("Manage your connection and desktop access.");
   $("command").hidden = $("identity").hidden = true;
   $("settings").hidden = false;
+  $("shortcut").blur();
   $("shortcut").textContent = prefs.shortcut;
+  $("shortcut").disabled = true;
+  $("shortcutHint").textContent = tr(
+    "Choose Change, then press a new global shortcut. Escape cancels.",
+  );
   $("pointerMode").value = prefs.pointerMode;
   $("appVersion").textContent = "Opensky " + prefs.version;
   $("updateRow").hidden = !prefs.packaged;
@@ -775,6 +792,58 @@ $("checkUpdates").onclick = async () => {
     await sky.invoke("checkUpdates");
   } catch (e) {
     warning(message(e));
+  }
+};
+$("changeShortcut").onclick = () => {
+  $("shortcut").disabled = false;
+  $("shortcut").focus();
+  $("shortcutHint").textContent = tr(
+    "Press a combination such as Ctrl+Shift+K. Escape cancels.",
+  );
+};
+$("shortcut").onkeydown = async (event) => {
+  event.preventDefault();
+  event.stopPropagation();
+  const accelerator = fromKeyboardEvent(event);
+  if (accelerator === undefined) {
+    $("shortcutHint").textContent = tr(
+      "Press a letter, number, or function key with Ctrl, Alt, Shift, or Command.",
+    );
+    return;
+  }
+  const button = $("shortcut");
+  button.disabled = true;
+  if (accelerator !== null) {
+    try {
+      const label = await sky.invoke("wakeShortcut", accelerator);
+      prefs.shortcut = label;
+      shortcut = tr(label);
+      button.textContent = shortcut;
+    } catch (e) {
+      warning(message(e));
+      button.textContent = shortcut;
+    } finally {
+      button.disabled = true;
+    }
+  }
+  $("changeShortcut").focus();
+  $("shortcutHint").textContent = tr(
+    "Choose Change, then press a new global shortcut. Escape cancels.",
+  );
+};
+$("shortcut").onblur = () => {
+  $("shortcut").disabled = true;
+};
+$("resetShortcut").onclick = async () => {
+  $("resetShortcut").disabled = true;
+  try {
+    prefs.shortcut = await sky.invoke("wakeShortcut", "Control+Space");
+    shortcut = tr(prefs.shortcut);
+    $("shortcut").textContent = shortcut;
+  } catch (e) {
+    warning(message(e));
+  } finally {
+    $("resetShortcut").disabled = false;
   }
 };
 $("pointerMode").onchange = async () => {
