@@ -150,7 +150,8 @@ class LocalVision {
             throw Error(
               "The Studio model changed. Refresh your connection in Settings.",
             );
-        } else await verifyOllama(this.model, this.request, signal);
+        } else if (this.verify) await this.verify(signal);
+        else await verifyOllama(this.model, this.request, signal);
         if (signal.aborted) return;
         const frame = await this.frame();
         if (signal.aborted) return;

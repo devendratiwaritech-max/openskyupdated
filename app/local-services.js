@@ -1,4 +1,10 @@
 const { whisperLanguage } = require("./languages");
+const {
+  cliProviders,
+  cliCommand,
+  cliModels,
+  hints: cliHints,
+} = require("./cli");
 // The only configurable part of a local endpoint is its TCP port. Never follow
 // redirects, send API credentials or route local requests through a hosted fallback.
 const ports = { studio: 8080, whisper: 8178, minicpm: 9060, ollama: 11434 };
@@ -93,6 +99,18 @@ async function ready(name, request = fetch, signal) {
   }
 }
 async function discover(provider, request = fetch) {
+  if (cliProviders.includes(provider)) {
+    const speech = await ready("whisper", request).then(
+      () => true,
+      () => false,
+    );
+    const command = cliCommand(provider);
+    return {
+      models: command ? [cliModels[provider]] : [],
+      error: command ? "" : cliHints[provider],
+      speech,
+    };
+  }
   if (!["ollama", "studio", "minicpm"].includes(provider))
     throw Error("Unknown local provider.");
   const speech =

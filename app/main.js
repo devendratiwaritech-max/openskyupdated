@@ -32,6 +32,7 @@ const { LocalCommands, folders, programs, validate } = require("./commands");
 const Live = require("./realtime");
 const { Gemini } = require("./gemini");
 const LocalVision = require("./local-vision");
+const CliVision = require("./cli-vision");
 const MiniCPM = require("./minicpm");
 const { Vercel, gatewayModels } = require("./vercel");
 const { ready, discover } = require("./local-services");
@@ -596,6 +597,8 @@ function connect() {
     routerlive: Gemini,
     ollama: LocalVision,
     studio: LocalVision,
+    opencode: CliVision,
+    geminicli: CliVision,
     minicpm: MiniCPM,
     openrouter: OpenRouter,
     vercel: Vercel,
@@ -701,7 +704,9 @@ ipcMain.on("audio", (_, bytes) => {
 ipcMain.handle("voice", async (_, automatic = false) => {
   const requested = epoch;
   if (
-    ["studio", "ollama", "vercel"].includes(provider()) &&
+    ["studio", "ollama", "vercel", "opencode", "geminicli"].includes(
+      provider(),
+    ) &&
     !whisperLanguage(config.language)
   )
     throw Error(
