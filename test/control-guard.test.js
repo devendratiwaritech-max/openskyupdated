@@ -345,3 +345,74 @@ test("open aliases resolve to listed programs and still run without review", () 
     assert.equal(needsReview(step), false, text);
   }
 });
+
+test("long plans check the view before each group and after a wait", () => {
+  const { needsCheckpoint, maxSteps, tool } = require("../app/commands");
+  assert.equal(maxSteps, process.env.OPENSKY_EXTENDED_BATCHES === "1" ? 50 : 8);
+  assert.equal(tool.parameters.properties.steps.maxItems, maxSteps);
+  const steps = Array.from({ length: 50 }, () => ({
+    action: "press",
+    text: "down",
+  }));
+  steps[3] = { action: "wait" };
+  steps[7] = { action: "wait" };
+  const indices = (plan) =>
+    plan.flatMap((_, i) => (needsCheckpoint(plan, i) ? [i] : []));
+  assert.deepEqual(indices(steps), [0, 4, 8, 16, 24, 32, 40, 48]);
+  assert.deepEqual(indices(steps.slice(0, 8)), []);
+});
+
+test("a stable checkpoint replaces the control map without a review or model hint", async () => {
+  let reads = 0,
+    checks = 0;
+  const { guard, events } = setup({
+    snapshot: () => view({ ...button, id: String(++reads) }),
+  });
+  await guard.observe("before", true);
+  const previous = guard.observation;
+  await guard.checkpoint(async () => {
+    checks++;
+  });
+  assert.equal(checks, 2);
+  assert.notEqual(guard.observation, previous);
+  assert.equal((await guard.observation.map)[0].target.control.id, "2");
+  assert.deepEqual(events, []);
+});
+
+test("a checkpoint cannot adopt a missing, changed or superseded screen", async () => {
+  for (const frame of ["", "other"]) {
+    const { guard } = setup({ screen: [frame] });
+    await guard.observe("before");
+    await assert.rejects(guard.checkpoint(noop), /target changed/);
+    assert.equal(guard.observation.frame, "before");
+  }
+  const { guard } = setup();
+  await assert.rejects(guard.checkpoint(noop), /target changed/);
+  await guard.observe("before");
+  guard.read = async () => {
+    await guard.observe("replacement");
+    return "before";
+  };
+  await assert.rejects(guard.checkpoint(noop), /target changed/);
+  assert.equal(guard.observation.frame, "replacement");
+});
+
+test("Stop and pointer takeover during a checkpoint keep the next group from running", async () => {
+  const { guard } = setup();
+  await guard.observe("before");
+  const original = guard.observation;
+  let checks = 0;
+  await assert.rejects(
+    guard.checkpoint(async () => {
+      if (++checks === 2) throw Error("You took control");
+    }),
+    /took control/,
+  );
+  assert.equal(guard.observation, original);
+  guard.read = async () => {
+    guard.reset();
+    return "before";
+  };
+  await assert.rejects(guard.checkpoint(noop), { name: "AbortError" });
+  assert.equal(guard.observation, null);
+});

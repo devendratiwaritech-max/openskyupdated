@@ -28,7 +28,13 @@ const {
   languageInstructions,
   whisperLanguage,
 } = require("./languages");
-const { LocalCommands, folders, programs, validate } = require("./commands");
+const {
+  LocalCommands,
+  folders,
+  programs,
+  validate,
+  needsCheckpoint,
+} = require("./commands");
 const Live = require("./realtime");
 const { Gemini } = require("./gemini");
 const LocalVision = require("./local-vision");
@@ -516,6 +522,12 @@ async function execute(steps, localOnly) {
     let s = step;
     const a = s.action;
     if (token !== epoch) throw Error("Cancelled");
+    // Stay in this execution epoch. Splitting the call into multiple act()
+    // invocations would reset the cursor baseline and allow interleaving.
+    if (!localOnly && needsCheckpoint(steps, index)) {
+      await guard.checkpoint(check);
+      if (token !== epoch) throw Error("Cancelled");
+    }
     const pointerInput = a.includes("click") || a === "scroll";
     let observed;
     if (!["label", "line", "box", "open", "record"].includes(a))
@@ -537,7 +549,8 @@ async function execute(steps, localOnly) {
       if (localOnly) return;
       if (token !== epoch) throw Error("Cancelled");
       const feedback = await guard.after(s, index < steps.length - 1);
-      if (feedback) result = [result, feedback].filter(Boolean).join(" ");
+      if (feedback && !result.endsWith(feedback))
+        result = [result, feedback].filter(Boolean).join(" ");
     };
     if (before.pressed) {
       await delay(55);

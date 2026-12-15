@@ -116,6 +116,27 @@ class Guard {
     this.cached = null;
     return cached && performance.now() - cached.at < 180 ? cached.frame : null;
   }
+  // Check the whole frame between groups. A new map must not silently
+  // rebind a plan to a different target while the desktop is changing.
+  async checkpoint(check) {
+    const { signal, observation } = this;
+    if (!observation?.frame || this.unverified) stale();
+    await check();
+    signal.throwIfAborted();
+    const frame = await this.read();
+    signal.throwIfAborted();
+    await check();
+    signal.throwIfAborted();
+    if (
+      observation !== this.observation ||
+      !frame ||
+      !this.patchMatches(observation.frame, frame, { action: "wait" })
+    )
+      stale();
+    this.cached = null;
+    await this.observe(frame);
+    signal.throwIfAborted();
+  }
   async before(step, check) {
     const { signal, observation } = this;
     this.cached = null;
