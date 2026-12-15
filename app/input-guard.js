@@ -44,18 +44,44 @@ function watchMovement(mode) {
 
 // Windows sends a click wherever the cursor is. Use the user's tolerance to
 // decide whether to retry a drifting pointer, never to accept a nearby click.
-function alignWindowsPointer(target, current, screen, move, mode) {
+// Use the same coordinate space as SetCursorPos. A round trip through
+// logical pixels can be lossy with fractional display scaling.
+function alignWindowsPointer(
+  target,
+  current,
+  screen,
+  move,
+  mode,
+  readPhysical,
+) {
   const atTarget = (p) => p.x === target.x && p.y === target.y;
-  if (atTarget(current)) return;
   const physical = screen.dipToScreenPoint(target);
+  const exact = (logical) =>
+    readPhysical ? distance(physical, readPhysical()) === 0 : atTarget(logical);
+  if (exact(current)) return;
   move(physical);
   const observed = screen.getCursorScreenPoint();
-  if (atTarget(observed)) return;
+  if (exact(observed)) return;
   if (mode && !movedDuringAction(mode, target, observed)) {
     move(physical);
-    if (atTarget(screen.getCursorScreenPoint())) return;
+    if (exact(screen.getCursorScreenPoint())) return;
   }
   throw Error("Paused · The pointer moved off target");
+}
+
+async function settlePointer(
+  physical,
+  read,
+  check,
+  wait,
+  now = () => performance.now(),
+) {
+  const deadline = now() + 80;
+  for (let i = 0; i < 3 && distance(physical, read()) !== 0; i++) {
+    await wait(12);
+    await check();
+    if (now() > deadline) throw Error("Paused \u00b7 Pointer check timed out");
+  }
 }
 
 function windowsTyping(held) {
@@ -68,10 +94,31 @@ function windowsTyping(held) {
   return false;
 }
 
+// Only during the initial handoff. Later focus changes must still pause work.
+function releaseWindowsBar(bar, driver, previous) {
+  bar.blur();
+  if (previous) driver.focus(previous);
+  if (bar.isFocused() && bar.isVisible()) {
+    bar.hide();
+    bar.showInactive();
+  }
+}
+
+function pauseReason(moved, driver, bar) {
+  if (moved) return "Paused \u00b7 Pointer moved";
+  if (driver.mouseDown?.()) return "Paused \u00b7 Mouse button held";
+  if (driver.typing()) return "Paused \u00b7 Keyboard input detected";
+  if (bar.isFocused()) return "Paused \u00b7 Opensky bar has focus";
+  return null;
+}
+
 module.exports = {
+  releaseWindowsBar,
+  pauseReason,
   pointerMode,
   movedDuringAction,
   watchMovement,
   alignWindowsPointer,
+  settlePointer,
   windowsTyping,
 };

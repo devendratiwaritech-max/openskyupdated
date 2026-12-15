@@ -103,6 +103,7 @@ function quartz() {
 }
 function windows() {
   const lib = ffi.load("user32.dll");
+  const readCursor = lib.func("int GetCursorPos(void *)");
   const move = lib.func("int SetCursorPos(int, int)");
   const mouse = lib.func(
     "void mouse_event(uint32_t, uint32_t, uint32_t, uint32_t, uintptr_t)",
@@ -122,6 +123,13 @@ function windows() {
     active,
     focus,
     typing: () => windowsTyping(held),
+    mouseDown: () => [1, 2, 4, 5, 6].some((vk) => held(vk) < 0),
+    physicalCursor() {
+      const point = Buffer.alloc(8);
+      if (!readCursor(point))
+        throw Error("Could not read the Windows pointer.");
+      return { x: point.readInt32LE(0), y: point.readInt32LE(4) };
+    },
     move: (p) => {
       if (!move(p.x, p.y)) throw Error("Windows could not move the pointer.");
     },
