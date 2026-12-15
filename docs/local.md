@@ -1,8 +1,8 @@
 # Run Opensky locally
 
-If you want to say “scroll down” or point to a button without a cloud account, start with **Ollama and Whisper**. If you already use [MonstarX Studio](https://github.com/saadkamal/monstarx-studio), load a vision model there and skip Ollama. For live questions about a changing screen, try **MiniCPM Live**.
+If you want to say “scroll down” or point to a button without a cloud account, start with **Ollama and Whisper**. If you already use [MonstarX Studio](https://github.com/saadkamal/monstarx-studio), load a vision model there and skip Ollama. If you are signed in to [OpenCode CLI](https://opencode.ai/docs/cli/) or [Gemini CLI](https://geminicli.com/docs/), choose those instead. For live questions about a changing screen, try **MiniCPM Live**.
 
-Once the models are downloaded, all three routes can run with the internet disconnected. There’s no API key or per-minute charge. The local servers run separately from Opensky. Choose one route and follow its setup below.
+Once the models are downloaded, the local server routes can run with the internet disconnected. There’s no API key or per-minute charge in Opensky. The local servers run separately from Opensky. Choose one route and follow its setup below.
 
 ## Ollama
 
@@ -19,6 +19,17 @@ Opensky checks the model’s local metadata and vision support before sending an
 3. Save and try `highlight the Save button`. For a first test, use a window with sample data.
 
 For fast responses, keep Qwen4 in memory if it fits. In the latest Studio source the 10 GB Memory Saver preset can also read screenshots with compatible Qwen4 weights. It was much slower on my Mac. The 5 GB preset is for text. With Studio 0.6.0, switch Memory Saver off for images.
+
+## OpenCode CLI and Gemini CLI
+
+Opensky can ask a CLI you already use for a desktop plan. It runs the CLI once per step, passes a screenshot and your request, then performs the proposed actions itself after validation. The CLI is asked for a plan only; you can restrict its tools further in the CLI's own settings. Gemini CLI is launched in read-only approval mode.
+
+1. Install and sign in to the CLI you want to use. OpenCode uses the providers configured in its own settings; Gemini CLI uses your Google sign-in.
+2. Open **Settings → Connection** in Opensky. Under **On this computer**, select **OpenCode CLI** or **Gemini CLI** and click **Refresh**. Opensky checks that the CLI is installed and offers a model (`anthropic/claude-sonnet-4-5` for OpenCode, `auto` for Gemini CLI). Choose **Custom model…** for another model ID your CLI supports.
+3. Save and try `point to the mute button`. Opensky writes each screenshot to a temporary file, calls the CLI, and checks the screen again before the next batch of actions.
+4. For voice, start [Whisper](#add-voice-with-whisper) and click **Refresh**. Speech is transcribed on this computer; only the transcript and screenshot reach the CLI's model.
+
+Opensky stores no CLI key of its own, but a CLI call needs network access for the model you selected. Screenshots go to that CLI and its provider, so check their terms before sharing a sensitive window. Opensky removes the temporary image after each call, and **Stop** kills any running CLI process. If the CLI is not found, install it or make sure its launcher is available on your `PATH`, then refresh the connection.
 
 ## Add voice with Whisper
 

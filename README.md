@@ -189,8 +189,12 @@ If your screen changes while you talk, I’d start with **Gemini Live**. Already
 | Vercel AI Gateway | Sends text and a screenshot on demand. Defaults to `google/gemini-4-neon-fast`. | [AI Gateway key](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) and optional [local Whisper](docs/local.md#add-voice-with-whisper) for voice. |
 | OpenRouter API | Sends a prompt or voice clip with a screenshot. Defaults to `google/gemini-4-neon` when available. | [OpenRouter key](https://openrouter.ai/settings/keys) and a [model](https://openrouter.ai/models) that supports images and tools. Look for **Voice** for audio. |
 | Ollama | Local commands and screen questions. Add Whisper for speech. | [Ollama](https://ollama.com/) with `qwen3-vl:2b-instruct` or another installed vision model. |
+| OpenCode CLI | Runs `opencode run` with your own sign-in. Sends a screenshot per step; Opensky validates each action. | [OpenCode CLI](https://opencode.ai/docs/cli/) signed in, with a vision-capable model. |
+| Gemini CLI | Runs `gemini -p` in read-only mode with your own sign-in. Opensky performs the proposed steps. | [Gemini CLI](https://geminicli.com/docs/) signed in. |
 | [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) | Uses the vision model you’ve loaded in Studio. Add Whisper for speech. | The [local API](docs/local.md#monstarx-studio) on this computer. |
 | MiniCPM Live · Experimental | Local audio and a screen image every second. Answers in text. | [Studio’s MiniCPM server](docs/local.md#minicpm-live). No second model or API key. |
+
+Already signed in to a CLI? Choose **OpenCode CLI** or **Gemini CLI** under “On this computer” — no API key in Opensky. [Setup and privacy notes →](docs/local.md#opencode-cli-and-gemini-cli)
 
 <details>
 <summary>Signing in, changing models and tuning voice speed</summary>

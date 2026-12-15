@@ -6,6 +6,8 @@ const names = {
   openrouter: "OpenRouter",
   vercel: "Vercel AI Gateway",
   ollama: "Ollama",
+  opencode: "OpenCode CLI",
+  geminicli: "Gemini CLI",
   studio: "MonstarX Studio",
   minicpm: "Local live",
 };
@@ -23,12 +25,16 @@ const descriptions = {
     "OpenRouter bills your API account. Your prompts, screen images and voice clips may go to third-party model providers.",
   ollama:
     "Choose a local vision model. Turn off Ollama cloud features. Whisper runs on this computer for voice commands.",
+  opencode:
+    "Runs OpenCode CLI on this computer with your own sign-in. Opensky sends a screenshot and your request per step, then checks the screen before the next batch. Whisper handles speech locally.",
+  geminicli:
+    "Runs Gemini CLI on this computer with your own sign-in. The model only proposes desktop steps in read-only mode; Opensky performs them after validation. Whisper handles speech locally.",
   studio:
     "Load a vision model in MonstarX Studio, then refresh. Whisper handles spoken commands locally. No API key needed.",
   minicpm:
     "While listening, MiniCPM receives your mic and a screen image every second, even in silence. It writes temporary files on this computer. Replies are read-only. Type built-in commands to act.",
 };
-const localProviders = ["studio", "minicpm", "ollama"];
+const localProviders = ["studio", "minicpm", "ollama", "opencode", "geminicli"];
 let localSpeech = false;
 let prefs,
   page,
@@ -41,7 +47,8 @@ const tested = new Set();
 const selected = () => $("provider").value;
 const modelId = () =>
   $("model").hidden ? $("modelList").value : $("model").value.trim();
-const usesWhisper = () => ["studio", "ollama", "vercel"].includes(selected());
+const usesWhisper = () =>
+  ["studio", "ollama", "vercel", "opencode", "geminicli"].includes(selected());
 const languageEntry = () =>
   prefs.languages.find(({ id }) => id === $("language").value);
 const speechBlocked = () => usesWhisper() && languageEntry()?.whisper === false;
@@ -49,7 +56,8 @@ const canSpeak = () =>
   !speechBlocked() &&
   (choices.some((m) => m.id === modelId() && m.audio) ||
     selected() === "api" ||
-    (["ollama", "vercel"].includes(selected()) && localSpeech));
+    (["ollama", "vercel", "opencode", "geminicli"].includes(selected()) &&
+      localSpeech));
 
 function loadLanguages() {
   $("language").replaceChildren(
@@ -193,7 +201,11 @@ function populate(list, custom = false) {
   if (custom) menu.add(new Option("Custom model…", "custom"));
   menu.hidden = false;
   if (list.some((m) => m.id === saved)) menu.value = saved;
-  else if (custom && saved && (selected() !== "ollama" || !list.length))
+  else if (
+    custom &&
+    saved &&
+    (!["ollama", "opencode", "geminicli"].includes(selected()) || !list.length)
+  )
     menu.value = "custom";
   $("model").value = saved || "";
   $("model").hidden = menu.value !== "custom";
@@ -300,7 +312,7 @@ async function loadProvider(login = false, detect = false, refresh = false) {
           : "Text only · Start Whisper to use voice");
     populate(
       models.map((id) => ({ id, audio: mini || localSpeech })),
-      id === "ollama",
+      ["ollama", "opencode", "geminicli"].includes(id),
     );
     if (!models.length && id !== "ollama")
       $("modelList").replaceChildren(new Option("No model connected", ""));

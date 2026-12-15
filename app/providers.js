@@ -1,5 +1,6 @@
 const { languageCode } = require("./languages");
 const { localModel, studioId } = require("./local-services");
+const { cliModels } = require("./cli");
 const names = {
   api: "OpenAI",
   vercel: "Vercel AI Gateway",
@@ -35,6 +36,7 @@ const defaults = {
   studio: "",
   minicpm: "MiniCPM-o 4.5",
   chatgpt: "",
+  ...cliModels,
 };
 
 // Keep an explicit choice, including a subscription or local model, across launches.
