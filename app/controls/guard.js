@@ -51,6 +51,9 @@ class Guard {
     patchMatches,
     showLabel,
     delay = wait,
+    // Read on every action so the saved setting applies without a restart.
+    // Only the approval panel is optional. Target and takeover checks still run.
+    reviewActions = () => true,
   }) {
     Object.assign(this, {
       access,
@@ -60,6 +63,7 @@ class Guard {
       patchMatches,
       showLabel,
       delay,
+      reviewActions,
     });
     this.reset();
   }
@@ -140,7 +144,7 @@ class Guard {
     if (!observation) this.observation = { frame, map: null };
     signal.throwIfAborted();
     if (!frame) stale();
-    if (review) {
+    if (review && this.reviewActions() !== false) {
       if (!(await this.approve({ step, item, frame, signal })))
         throw Error("Action cancelled");
       signal.throwIfAborted();

@@ -41,6 +41,8 @@ const defaults = {
   minicpm: "MiniCPM-o 4.5",
   chatgpt: "",
 };
+// Matches maxlength on the Custom instructions field in bar.html.
+const preferencesLimit = 9000;
 
 // Keep an explicit choice, including a subscription or local model, across launches.
 function availableKey(config, env = process.env) {
@@ -121,6 +123,10 @@ function saveConfig(config, prefs, storage, env = process.env) {
     provider: id,
     models: { ...config.models, [id]: model },
     slow: !!prefs.slow,
+    reviewActions:
+      typeof prefs.reviewActions === "boolean"
+        ? prefs.reviewActions
+        : config.reviewActions !== false,
     shareControls: id !== "minicpm" && prefs.shareControls === true,
     localVoice:
       id === "chatgpt" && typeof prefs.localVoice === "boolean"
@@ -133,7 +139,7 @@ function saveConfig(config, prefs, storage, env = process.env) {
           : ""
         : config.speed,
     language: languageCode(prefs.language ?? config.language),
-    preferences: prefs.preferences.slice(0, 3000),
+    preferences: prefs.preferences.slice(0, preferencesLimit),
     onboarded: true,
     autoListen: !!prefs.autoListen,
   };
@@ -225,4 +231,5 @@ module.exports = {
   routerModels,
   liveModels,
   defaults,
+  preferencesLimit,
 };

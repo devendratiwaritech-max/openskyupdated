@@ -24,6 +24,7 @@ function setup({
   allow = true,
   press = () => true,
   matches = () => true,
+  reviewActions,
 } = {}) {
   const events = [];
   const guard = new Guard({
@@ -50,6 +51,7 @@ function setup({
     },
     showLabel: (s) => events.push(s),
     delay: noop,
+    reviewActions,
   });
   return { guard, events };
 }
@@ -119,6 +121,27 @@ test("sharing is explicit, and changing a custom destination revokes it", () => 
       {},
     ).shareControls,
     false,
+  );
+});
+test("action review is saved on by default and only an explicit choice turns it off", () => {
+  const prefs = { provider: "chatgpt", model: "vision", preferences: "" };
+  const initial = saveConfig({}, prefs, {}, {});
+  assert.equal(initial.reviewActions, true);
+  const off = saveConfig(initial, { ...prefs, reviewActions: false }, {}, {});
+  assert.equal(off.reviewActions, false);
+  // A save that omits the field, or sends a non-boolean, keeps the last choice.
+  for (const value of [undefined, "true", 1, null])
+    assert.equal(
+      saveConfig(off, { ...prefs, reviewActions: value }, {}, {}).reviewActions,
+      false,
+    );
+  assert.equal(
+    saveConfig({}, { ...prefs, reviewActions: "false" }, {}, {}).reviewActions,
+    true,
+  );
+  assert.equal(
+    saveConfig(off, { ...prefs, reviewActions: true }, {}, {}).reviewActions,
+    true,
   );
 });
 test("local detection starts with no wait for the helper, labels are optional", async () => {
@@ -244,6 +267,73 @@ test("an approval applies once to the original target and cannot come from model
   ])
     assert(needsReview(step));
   assert(!needsReview({ action: "scroll", dy: 100 }));
+});
+test("review is on by default and is read again before every action", async () => {
+  for (const reviewActions of [undefined, () => true, () => undefined]) {
+    const { guard, events } = setup({ reviewActions });
+    await guard.observe("before");
+    assert.deepEqual(await guard.before(click, noop), { pressed: true });
+    assert.deepEqual(events, ["ask", "press"]);
+  }
+  let enabled = false;
+  const { guard, events } = setup({ reviewActions: () => enabled });
+  await guard.observe("before");
+  await guard.before({ action: "type", text: "text" }, noop);
+  enabled = true;
+  await guard.observe("before");
+  await guard.before({ action: "type", text: "text" }, noop);
+  assert.deepEqual(events, ["ask"]);
+});
+test("turning review off skips only the approval panel", async () => {
+  const reviewActions = () => false;
+  const steps = [
+    { action: "press", text: "enter" },
+    { action: "type", text: "text" },
+    { action: "copy_region" },
+    { action: "record" },
+  ];
+  {
+    const { guard, events } = setup({ reviewActions });
+    await guard.observe("before");
+    assert.deepEqual(await guard.before(click, noop), { pressed: true });
+    for (const step of steps) {
+      await guard.observe("before");
+      assert.deepEqual(await guard.before(step, noop), { frame: "before" });
+    }
+    assert.deepEqual(events, ["press"]);
+  }
+  // The target must still look as it did when the action was proposed.
+  for (const step of [click, ...steps]) {
+    const { guard, events } = setup({ reviewActions, screen: ["changed"] });
+    await guard.observe("before");
+    await assert.rejects(guard.before(step, noop), /target changed/);
+    assert.deepEqual(events, []);
+  }
+  // Moving the pointer or focusing Opensky still pauses before any input.
+  const takeover = async () => {
+    throw Error("Paused · You took control");
+  };
+  for (const step of [click, ...steps]) {
+    const { guard, events } = setup({ reviewActions });
+    await guard.observe("before");
+    await assert.rejects(guard.before(step, takeover), /You took control/);
+    assert.deepEqual(events, []);
+  }
+  // A repeat with no visible effect is still blocked.
+  const { guard, events } = setup({ reviewActions });
+  await guard.observe("before");
+  await guard.before(click, noop);
+  assert.match(await guard.after(click, false), /No visible change/);
+  await guard.observe("before");
+  await assert.rejects(
+    guard.before({ ...click, x: 501 }, noop),
+    /no visible effect/,
+  );
+  assert.deepEqual(events, ["press"]);
+  // Cancelling the command still stops a pending action.
+  guard.reset();
+  const pending = guard.before(click, async () => guard.reset());
+  await assert.rejects(pending, { name: "AbortError" });
 });
 test("if an approved target changes, or a native press fails, never retry with the pointer", async () => {
   for (const options of [

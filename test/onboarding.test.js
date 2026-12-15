@@ -8,6 +8,7 @@ const {
   credentials,
   routerModels,
   codexModels,
+  preferencesLimit,
 } = require("../app/providers");
 const { permissions, requestMicrophone } = require("../app/permissions");
 const { Visibility } = require("../app/visibility");
@@ -66,6 +67,20 @@ test("ChatGPT local voice is opt-in and survives switching providers", () => {
       .localVoice,
     false,
   );
+});
+test("custom instructions keep 9000 characters and the field allows the same", () => {
+  assert.equal(preferencesLimit, 9000);
+  const prefs = { provider: "chatgpt", model: "mock" };
+  const full = "a".repeat(preferencesLimit);
+  const save = (preferences) =>
+    saveConfig({}, { ...prefs, preferences }, storage, {}).preferences;
+  assert.equal(save(full), full);
+  assert.equal(save(full + "b"), full);
+  const { readFileSync } = require("node:fs");
+  const { join } = require("node:path");
+  const html = readFileSync(join(__dirname, "../app/bar.html"), "utf8");
+  const field = html.match(/<textarea[^>]*id="preferences"[^>]*>/)[0];
+  assert.match(field, new RegExp(`maxlength="${preferencesLimit}"`));
 });
 test("provider secrets, overrides and model selections stay independent", () => {
   const a = saveConfig({}, sample, storage, {});
