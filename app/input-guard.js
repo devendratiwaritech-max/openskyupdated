@@ -68,7 +68,26 @@ function windowsTyping(held) {
   return false;
 }
 
+// Only during the initial handoff. Later focus changes must still pause work.
+function releaseWindowsBar(bar, driver, previous) {
+  bar.blur();
+  if (previous) driver.focus(previous);
+  if (bar.isFocused() && bar.isVisible()) {
+    bar.hide();
+    bar.showInactive();
+  }
+}
+
+function pauseReason(moved, driver, bar) {
+  if (moved) return "Paused \u00b7 Pointer moved";
+  if (driver.typing()) return "Paused \u00b7 Keyboard input detected";
+  if (bar.isFocused()) return "Paused \u00b7 Opensky bar has focus";
+  return null;
+}
+
 module.exports = {
+  releaseWindowsBar,
+  pauseReason,
   pointerMode,
   movedDuringAction,
   watchMovement,

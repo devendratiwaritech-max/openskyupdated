@@ -142,3 +142,49 @@ test("Windows retries transient stick drift once and requires an exact final cur
     assert.deepEqual(moves, Array(attempts).fill(point(-1000, 600)));
   }
 });
+
+const { releaseWindowsBar, pauseReason } = require("../app/input-guard");
+
+test("release lingering Windows focus once and honor subsequent manual focus", () => {
+  let focused = true;
+  const calls = [];
+  const bar = {
+    blur: () => calls.push("blur"),
+    isFocused: () => focused,
+    isVisible: () => true,
+    hide: () => {
+      focused = false;
+      calls.push("hide");
+    },
+    showInactive: () => calls.push("inactive"),
+  };
+  const driver = { focus: (id) => calls.push(id), typing: () => false };
+  releaseWindowsBar(bar, driver, 42);
+  assert.deepEqual(calls, ["blur", 42, "hide", "inactive"]);
+  assert.equal(pauseReason(false, driver, bar), null);
+  focused = true;
+  assert.match(pauseReason(false, driver, bar), /focus/);
+  assert.equal(focused, true);
+});
+
+test("successful blur or a hidden bar never forces a redisplay", () => {
+  for (const focused of [true, false]) {
+    releaseWindowsBar(
+      {
+        blur() {},
+        isFocused: () => focused,
+        isVisible: () => !focused,
+        hide: assert.fail,
+        showInactive: assert.fail,
+      },
+      {},
+      null,
+    );
+  }
+});
+
+test("keyboard and pointer takeovers remain distinct from focus", () => {
+  const bar = { isFocused: () => false };
+  assert.match(pauseReason(false, { typing: () => true }, bar), /Keyboard/);
+  assert.match(pauseReason(true, { typing: () => false }, bar), /Pointer/);
+});

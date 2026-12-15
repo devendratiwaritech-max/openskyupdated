@@ -54,6 +54,8 @@ const {
   pointerMode,
   movedDuringAction,
   watchMovement,
+  releaseWindowsBar,
+  pauseReason,
   alignWindowsPointer,
 } = require("./input-guard");
 const { language, translate } = require("./i18n");
@@ -263,6 +265,8 @@ async function release() {
     bar.showInactive();
     return;
   }
+  if (process.platform === "win32")
+    return releaseWindowsBar(bar, driver, previous);
   bar.blur();
   if (previous) driver.focus?.(previous);
 }
@@ -355,9 +359,10 @@ function arm() {
       }
       if (id !== monitor) return;
       if (bar.isDestroyed()) return disarm();
-      if (moved(current) || driver.typing() || bar.isFocused()) {
+      const reason = pauseReason(moved(current), driver, bar);
+      if (reason) {
         live?.interrupt();
-        finish("Paused · You took control");
+        finish(reason);
       }
     },
     driver.hypr ? 140 : 45,
@@ -449,12 +454,12 @@ async function act(steps, localOnly = false) {
   const check = async () => {
     const current = await cursor();
     if (token !== epoch) throw Error("Cancelled");
-    if (
-      movedDuringAction(mode, last, current) ||
-      bar.isFocused() ||
-      driver.typing()
-    )
-      throw Error("Paused · You took control");
+    const reason = pauseReason(
+      movedDuringAction(mode, last, current),
+      driver,
+      bar,
+    );
+    if (reason) throw Error(reason);
     return current;
   };
   for (const s of validate(steps)) {
