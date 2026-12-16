@@ -48,6 +48,7 @@ const {
   defaults,
 } = require("./providers");
 const { Updates } = require("./updates");
+const { WakeShortcut } = require("./wake-shortcut");
 const { permissions, requestMicrophone } = require("./permissions");
 const { compact, BarBounds } = require("./bar-bounds");
 const { Visibility, watchActiveWindow } = require("./visibility");
@@ -133,7 +134,8 @@ let bar,
   escapeTimer,
   idleTimer,
   clearMarks,
-  stopActiveWatch;
+  stopActiveWatch,
+  wakeShortcut;
 let config = {},
   configPath,
   shortcut;
@@ -179,6 +181,20 @@ const updates = new Updates({
 });
 ipcMain.handle("checkUpdates", () => updates.check());
 // Like update checks, pointer tolerance is available without a provider.
+ipcMain.handle("wakeShortcut", (_, accelerator) => {
+  if (!wakeShortcut?.replace(accelerator))
+    throw Error(
+      tr(
+        "That shortcut is unavailable. It may be reserved by the system or used by another app.",
+      ),
+    );
+  const next = { ...config, wakeShortcut: accelerator };
+  fs.writeFileSync(configPath, JSON.stringify(next), { mode: 0o600 });
+  config = next;
+  shortcut = tr(wakeShortcut.label);
+  ui("shortcut", shortcut);
+  return shortcut;
+});
 ipcMain.handle("pointerMode", (_, mode) => {
   if (mode !== pointerMode(mode)) throw Error("Unknown pointer tolerance.");
   const next = { ...config, pointerMode: mode };
@@ -212,6 +228,7 @@ function settings() {
     pointerMode: pointerMode(config.pointerMode),
     speed: config.speed || "",
     shortcut,
+    wakeShortcut: wakeShortcut?.accelerator || "Control+Space",
     autoListen: !!config.autoListen,
     localVoice: !!config.localVoice,
     onboarded: !!config.onboarded,
@@ -1044,11 +1061,11 @@ else
         bar.hide();
       } else show();
     };
-    shortcut = globalShortcut.register("Control+Space", toggle)
-      ? "Ctrl + Space"
-      : globalShortcut.register("Alt+Space", toggle)
-        ? "Alt + Space"
-        : tr("Tray only");
+    wakeShortcut = new WakeShortcut(globalShortcut, toggle);
+    wakeShortcut.start(config.wakeShortcut);
+    // Fallback is an in-memory choice. Preserve an unavailable saved shortcut
+    // and leave the preferences file untouched until the user explicitly edits it.
+    shortcut = tr(wakeShortcut.label);
     tray = new Tray(
       nativeImage
         .createFromPath(path.join(__dirname, "../assets/tray.png"))

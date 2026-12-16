@@ -278,6 +278,16 @@ const korean = {
   "Connecting to Gemini Live…": "Gemini Live 연결 중…",
   "Preparing OpenRouter…": "OpenRouter 연결 준비 중…",
   "Loading MiniCPM Live…": "MiniCPM Live 불러오는 중…",
+  Change: "변경",
+  Reset: "초기화",
+  "Choose Change, then press a new global shortcut. Escape cancels.":
+    "변경을 선택한 뒤 새 전역 단축키를 누르세요. Esc로 취소할 수 있습니다.",
+  "Press a combination such as Ctrl+Shift+K. Escape cancels.":
+    "Ctrl+Shift+K와 같은 조합을 누르세요. Esc로 취소할 수 있습니다.",
+  "Press a letter, number, or function key with Ctrl, Alt, Shift, or Command.":
+    "Ctrl, Alt, Shift 또는 Command와 함께 문자, 숫자 또는 기능 키를 누르세요.",
+  "That shortcut is unavailable. It may be reserved by the system or used by another app.":
+    "해당 단축키를 사용할 수 없습니다. 시스템에 예약되어 있거나 다른 앱에서 사용 중일 수 있습니다.",
 };
 
 const simplifiedChinese = {

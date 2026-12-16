@@ -10,16 +10,21 @@ const {
   app,
   BrowserWindow,
   clipboard,
+  globalShortcut,
   ipcMain,
   nativeImage,
 } = require("electron");
 const { setTimeout: wait } = require("node:timers/promises");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
-const dir = fs.mkdtempSync(
-  require("node:path").join(require("node:os").tmpdir(), "opensky-test-"),
-);
+const dir =
+  process.env.OPENSKY_TEST_USER_DATA ||
+  fs.mkdtempSync(
+    require("node:path").join(require("node:os").tmpdir(), "opensky-test-"),
+  );
 app.setPath("userData", dir);
+const preferencesPath = require("node:path").join(dir, "preferences.json");
+
 app.getPreferredSystemLanguages = () => ["en-US"];
 delete process.env.OPENAI_API_KEY;
 delete process.env.AI_GATEWAY_API_KEY;
@@ -39,6 +44,16 @@ const start = performance.now();
 const logTiming = (...args) => {
   if (!process.env.CI) console.log(...args);
 };
+if (process.env.OPENSKY_TEST_USER_DATA) {
+  // Register test interference first: main's synchronous ready handler restores
+  // the saved shortcut afterwards and must fall back without rewriting the file.
+  const occupied =
+    process.env.OPENSKY_TEST_OCCUPIED_SHORTCUT || "Control+Shift+K";
+  app.whenReady().then(() => {
+    if (!globalShortcut.register(occupied, () => {}))
+      throw Error("Could not occupy test shortcut");
+  });
+}
 require("../app/main");
 let whisperReady = true;
 ipcMain.removeHandler("gatewayModels");
@@ -110,6 +125,21 @@ app
       await run('sky.invoke("settings").then(p=>p.shareControls)'),
       false,
     );
+    if (process.env.OPENSKY_TEST_USER_DATA) {
+      if (process.env.OPENSKY_TEST_PREFERENCES)
+        assert.equal(
+          fs.readFileSync(preferencesPath, "utf8"),
+          process.env.OPENSKY_TEST_PREFERENCES,
+        );
+      else assert.equal(fs.existsSync(preferencesPath), false);
+      const settings = await run('sky.invoke("settings")');
+      assert.equal(settings.wakeShortcut, "Control+Space");
+      if (process.env.OPENSKY_TEST_OCCUPIED_SHORTCUT)
+        assert.equal(settings.pointerMode, "controller");
+      console.log("Startup leaves preferences unchanged");
+      app.exit(0);
+      return;
+    }
     assert.equal(
       await run('$("pointerMode").value'),
       process.platform === "win32" ? "standard" : "sensitive",
@@ -130,8 +160,58 @@ app
       ).pointerMode,
       "controller",
     );
+    console.log("Changing wake shortcut");
+    await run('$("changeShortcut").click()');
+    await run(
+      '$("shortcut").dispatchEvent(new KeyboardEvent("keydown",{code:"KeyA",key:"A",shiftKey:true,bubbles:true,cancelable:true}))',
+    );
+    assert.equal(
+      await run('sky.invoke("settings").then(p=>p.wakeShortcut)'),
+      "Control+Space",
+    );
+    assert.equal(await run('$("shortcut").disabled'), false);
+    await run(
+      'sky.invoke("wakeShortcut","Shift+A").then(()=>false,()=>true)',
+    ).then((rejected) => assert(rejected, "Shift-only shortcut was accepted"));
+    assert.equal(await run('$("changeShortcut").disabled'), false);
+    assert.equal(await run('$("shortcut").disabled'), false);
+    await run(
+      '$("shortcut").dispatchEvent(new KeyboardEvent("keydown",{code:"KeyK",key:"k",ctrlKey:true,shiftKey:true,bubbles:true,cancelable:true}))',
+    );
+    assert.equal(
+      await run(
+        'sky.shortcut({code:"KeyK",key:"k",ctrlKey:true,shiftKey:true})',
+      ),
+      "Control+Shift+K",
+    );
+    await check(
+      '$("shortcut").textContent==="Ctrl + Shift + K" && $("shortcut").disabled',
+    );
+    assert.equal(
+      await run('sky.invoke("settings").then(p=>p.shortcut)'),
+      "Ctrl + Shift + K",
+    );
+    assert.equal(
+      JSON.parse(
+        fs.readFileSync(
+          require("node:path").join(dir, "preferences.json"),
+          "utf8",
+        ),
+      ).wakeShortcut,
+      "Control+Shift+K",
+    );
+    await run('$("changeShortcut").click()');
+    await run(
+      '$("shortcut").dispatchEvent(new KeyboardEvent("keydown",{code:"Escape",key:"Escape",bubbles:true,cancelable:true}))',
+    );
+    assert.equal(await run('$("changeShortcut").hidden'), false);
+    assert.equal(await run('$("shortcut").disabled'), true);
+    await run('$("resetShortcut").click()');
+    await check(
+      'sky.invoke("settings").then(p=>p.wakeShortcut==="Control+Space")',
+    );
     await run('$("tabConnection").click()');
-    console.log("Controller preference saved without a provider");
+    console.log("Controller and custom wake shortcut preferences saved");
     for (let i = 0; i < 100 && bar.getBounds().height <= 300; i++)
       await wait(50);
     assert(bar.getBounds().height > 300);
@@ -663,6 +743,8 @@ app
     );
     console.log("Korean settings and microphone recovery passed");
     console.log("Synthetic capture, crop and recording passed");
+    // The direct Electron restart test has its own isolated profile and exits
+    // earlier, so these variables cannot change the ordinary smoke workflow.
     app.exit(process.exitCode || 0);
   })
   .catch((e) => {
