@@ -61,6 +61,20 @@ test("LocalVision surfaces clean errors for JSON null and non-JSON 200 responses
   }
 });
 
+test("LocalVision explains a local model timeout instead of the abort message", async () => {
+  const { client, errors, done } = setup({}, async (url) => {
+    if (url.endsWith("/v1/models")) return studioInfo();
+    throw new DOMException(
+      "The operation was aborted due to timeout",
+      "TimeoutError",
+    );
+  });
+  await client.ask("describe");
+  assert.equal(errors.length, 1);
+  assert.match(errors[0], /local model took more than 120 seconds/);
+  assert.deepEqual(done, []);
+});
+
 test("LocalVision accepts completed replies with or without a stop reason", async () => {
   const message = { content: "[120,190]" };
   for (const reply of [
@@ -208,4 +222,33 @@ test("LocalVision stops after a second rejected batch without acting", async () 
   await client.ask("open youtube");
   assert.deepEqual(acted, []);
   assert.deepEqual(errors, ["Unsupported app"]);
+});
+
+test("LocalVision keeps a cancelled turn silent and translates timeouts", async () => {
+  const timedOut = async (url) => {
+    if (url.endsWith("/v1/models")) return studioInfo();
+    throw new DOMException(
+      "The operation was aborted due to timeout",
+      "TimeoutError",
+    );
+  };
+  const { translate } = require("../app/i18n");
+  const zh = setup(
+    { tr: (text, values) => translate("zh-Hans", text, values) },
+    timedOut,
+  );
+  await zh.client.ask("describe");
+  assert.deepEqual(zh.errors, [
+    "本地模型超过 120 秒未回复。请换用更小的模型或缩短请求。",
+  ]);
+
+  const { client, errors, done } = setup({}, async (url, options) => {
+    if (url.endsWith("/v1/models")) return studioInfo();
+    client.interrupt();
+    assert.equal(options.signal.aborted, true);
+    return timedOut(url);
+  });
+  await client.ask("describe");
+  assert.deepEqual(errors, []);
+  assert.deepEqual(done, []);
 });

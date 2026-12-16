@@ -1,12 +1,22 @@
-[← மொழிகள்](README.md) · [English](../../README.md)
+[← மொழிகள்](README.md) · தமிழ் · [English](../../README.md)
 
-[![Opensky](../banner.png)](https://saadkamal.github.io/opensky/)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+</p>
 
-# Opensky · தமிழ்
+# Opensky — OpenAI Skydive-க்கான சிறந்த திறந்த மூல மாற்று
 
-[பதிவிறக்கம்](#download) · [விரைவாகத் தொடங்குங்கள்](#quick-start) · [இணைப்பும் மாதிரியும்](#connections) · [உங்கள் கணினியிலேயே இயக்குதல்](#local) · [பதில் வேகம்](#latency) · [செலவு](#costs) · [மூலக் குறியீட்டிலிருந்து உருவாக்குதல்](#build-from-source)
+**Opensky என்பது macOS, Windows மற்றும் Linux கணினிகளுக்கான இலவச AI உதவியாளர்.** செயலிகளைத் திறக்கவும் வெவ்வேறு சாளரங்களில் கிளிக் செய்யவும் தட்டச்சு செய்யவும் குரல் அல்லது எழுத்து மூலம் கேட்கலாம். Codex வழியாக [ChatGPT](#connections)-ஐப் பயன்படுத்துங்கள் அல்லது [Gemini Live](#connections)-ஐத் தேர்ந்தெடுங்கள். இணையமின்றி வேலை செய்ய [Ollama](#local) மற்றும் [Whisper](#local)-ஐப் பயன்படுத்துங்கள்.
 
-Opensky என்பது macOS, Windows, Linux கணினிகளைப் பேச்சு அல்லது எழுத்து மூலம் இயக்க உதவும் சோதனைநிலைத் திறந்த மூலச் செயலி. காணொளி அழைப்பில் “ஒலியை நிறுத்தும் பொத்தானைக் காட்டு” என்றும், படத்தொகுப்பில் “வளையங்கள் உள்ள படத்தைப் பதிவிறக்கு” என்றும் சொல்லிப் பாருங்கள். இது செயலிகளைத் திறக்கும், கிளிக் செய்யும், தட்டச்சு செய்யும், பல சாளரங்களில் வேலை செய்யும். [OpenAI Skydive](https://openai.com/index/meet-skydive/) செயல்விளக்கத்தின் வேகம் பொதுவில் கிடைக்கும் API மூலம் காத்திருப்பைக் குறைக்க முடியுமா எனச் சோதிக்கத் தூண்டியது. Codex இல் [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) உதவியுடன் செயலி, சோதனைகள், மூன்று தளங்களுக்கான நிறுவிகளை உருவாக்கினேன். இயக்கும்போது மாதிரியை நீங்கள் தேர்வு செய்யலாம்.
+**[பதிவிறக்கம்](#download)** · [குரல் மூலம் பொருள் வாங்குதல் · 33 s](https://saadkamal.github.io/opensky/#demo) · [விரைவாகத் தொடங்குங்கள்](#quick-start) · [Opensky மற்றும் OpenAI Skydive ஒப்பீடு](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="குரல் மூலம் பொருள் வாங்குதல் · 33 s"></a>
+</p>
+
+**“விமர்சனங்களைக் காட்ட முடியுமா?”** இளஞ்சிவப்பு கேமராவின் பக்கத்தில் உள்ள ஒரே விமர்சனம் வெள்ளை நிற மாடலைப் பற்றியது என்பதை Opensky சுட்டிக்காட்டுகிறது.
+
+[இணைப்பும் மாதிரியும்](#connections) · [உங்கள் கணினியிலேயே இயக்குதல்](#local) · [பதில் வேகம்](#latency) · [செலவு](#costs) · [மூலக் குறியீட்டிலிருந்து உருவாக்குதல்](#build-from-source)
 
 <a id="download"></a>
 
@@ -24,7 +34,9 @@ Opensky என்பது macOS, Windows, Linux கணினிகளைப் 
 | Windows · x64 · 0.7.0 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | நிறுவியை இயக்கவும். ZIP என்றால் முழுக் கோப்புறையையும் பிரித்த பின் `Opensky.exe` இயக்கவும். |
 | Linux · x64 · 0.7.0 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | AppImage இயக்க `chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** · [டெஸ்க்டாப் கருவிகளை](../linux.md) நிறுவி, கோப்புகளைப் பிரித்து `./opensky` இயக்கவும். |
 
-Mac மற்றும் Windows கோப்புகள் மின்னணுக் கையொப்பம் பெற்றவை. Mac செயலியையும் வட்டு படிமத்தையும் Apple சான்றளித்துள்ளது. Omarchy / Hyprland ஆதரவு சோதனை நிலையில் உள்ளது. ஒரே ஒரு திரை இயங்க வேண்டும். X11 இல் `xdotool` பயன்படுகிறது.
+Mac மற்றும் Windows கோப்புகள் மின்னணுக் கையொப்பம் பெற்றவை. Mac செயலியையும் வட்டு படிமத்தையும் Apple சான்றளித்துள்ளது. Omarchy / Hyprland பயன்படுத்தும்போது ஒரே ஒரு திரையை மட்டும் இயக்கவும். X11 இல் `xdotool` பயன்படுகிறது.
+
+[GNOME / Wayland · மூலக் குறியீட்டிலிருந்து உருவாக்குதல்](../linux.md#gnome-on-wayland)
 
 ## குரல் மூலம் பொருள் வாங்குதல்
 
@@ -40,7 +52,7 @@ JB Hi-Fi தளத்தில் இளஞ்சிவப்பு Instax Mini 
 
 ## விரைவாகத் தொடங்குங்கள்
 
-கணக்கு இல்லாமல் முயற்சிக்க **Skip for now** தேர்ந்தெடுத்து `label வணக்கம்` எனத் தட்டச்சிட்டு <kbd>Enter</kbd> அழுத்தவும். திரையில் சிறிது நேரம் ஒரு குறியீடு தோன்றும்.
+கணக்கு இல்லாமல் முயற்சிக்க **Skip for now** தேர்ந்தெடுத்து `label வணக்கம்` எனத் தட்டச்சிட்டு <kbd>Enter</kbd> அழுத்தவும். திரையில் சிறிது நேரம் ஒரு குறியீடு தோன்றும். பதிவிறக்கக் கோப்புறையைத் திறக்க `open downloads` எனத் தட்டச்சு செய்யுங்கள்.
 
 1. பேச அல்லது திரையைப் பற்றிக் கேட்க **Connection** திறக்கவும். Google AI Studio விசை இருந்தால் முதலில் **Gemini 4 Live** கிடைக்கும். ஏற்கெனவே அமைத்த சேவை அல்லது Codex இல் ChatGPT உள்நுழைவையும் செயலி கண்டுபிடிக்கும். குரலுக்கு **Voice** அல்லது **Live audio + video** உள்ள மாதிரி வேண்டும்.
 2. **Continue → Check all permissions** தேர்வு செய்யவும். Mac இல் **Accessibility**, **Screen Recording** அனுமதித்து, கேட்டால் செயலியை மீண்டும் திறக்கவும். Windows இல் நிர்வாகி அனுமதியுடன் இயங்கும் சாளரங்களைக் கட்டுப்படுத்த இயலாது. Linux இல் டெஸ்க்டாப் கருவிகள் சரிபார்க்கப்படும். குரலுக்கு **Microphone** அனுமதி கொடுக்கவும்.
@@ -69,6 +81,24 @@ macOS படங்களில் மாதிரித் தரவு உள�
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+
+<a id="compare"></a>
+
+## Opensky மற்றும் OpenAI Skydive ஒப்பீடு
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| பதிவிறக்கம் | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| இணைப்பும் மாதிரியும் | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [செலவு](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**ChatGPT தேவையா?** இல்லை. செயலியில் உள்ள கட்டளைகளுக்குக் கணக்கு தேவையில்லை. கிளவுட் சேவைகளுக்குத் தனியாகக் கட்டணம் விதிக்கப்படலாம்.
+
+**இணையம் இல்லாமல் குரல் மூலம் இயக்க முடியுமா?** முடியும். படங்களைப் புரிந்துகொள்ளும் மாடலையும் Whisper இன் பன்மொழிப் பதிப்பையும் பதிவிறக்குங்கள். இரண்டையும் உங்கள் கணினியில் இயக்கி, Ollama இன் கிளவுட் வசதிகளை முடக்குங்கள். [உங்கள் கணினியிலேயே இயக்குதல்](#local)
+
+**Opensky-யிடம் என்ன கேட்கலாம்?** “மைக்ரோஃபோனை முடக்கும் பொத்தானைக் காட்டு.”
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -172,6 +202,8 @@ Opensky இலவசம். உள்ளமைக்கப்பட்ட கட
 <a id="build-from-source"></a>
 
 ## மூலக் குறியீட்டிலிருந்து உருவாக்குதல்
+
+Codex இல் [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) உதவியுடன் செயலி, சோதனைகள், மூன்று தளங்களுக்கான நிறுவிகளை உருவாக்கினேன்.
 
 Node.js 24 மற்றும் npm தேவை. Linux இல் முதலில் [டெஸ்க்டாப் கருவிகளை](../linux.md) நிறுவவும்.
 

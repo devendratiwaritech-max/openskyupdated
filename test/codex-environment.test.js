@@ -22,6 +22,8 @@ test("Codex starts without any provider API key in its environment", (t) => {
     "GEMINI_API_KEY",
     "AI_GATEWAY_API_KEY",
     "OPENSKY_CUSTOM_API_KEY",
+    "DEEPSEEK_API_KEY",
+    "Another_Api_Key",
   ];
   const saved = { ...process.env };
   for (const key of keys) process.env[key] = "sample-" + key;

@@ -177,8 +177,21 @@ test("the language index links every translated README and its examples work", (
       assert.ok(index.includes("](" + file + ")"), file);
       assert.equal(languageCode(id), id);
       assert.ok(page.includes("Settings") && page.includes("Language"), file);
-      const greeting = /`(label [^`]+)`/.exec(page);
-      assert.equal(local(greeting[1], id).action, "label");
+      const sample = page
+        .split("\n")
+        .find((line) => line.includes("Skip for now"));
+      assert.ok(sample, file);
+      const greeting = /`(label [^`]+)`/.exec(sample);
+      assert.equal(local(greeting[1], id).action, "label", file);
+      assert.ok(sample.includes("`open downloads`"), file);
+      assert.deepEqual(
+        local("open downloads", id),
+        {
+          action: "open",
+          text: "downloads",
+        },
+        file,
+      );
       if (phrases[id]) {
         assert.ok(
           [...page.matchAll(/`([^`]+)`/g)].some(
@@ -195,9 +208,24 @@ test("the language index links every translated README and its examples work", (
   }
 });
 
-test("README demo cards link the play previews to their own players", () => {
+test("translated contents links point to sections in the same guide", () => {
+  for (const file of guides) {
+    const page = readFileSync(join(root, file), "utf8");
+    const ids = [...page.matchAll(/<a id="([^"]+)">/g)].map((m) => m[1]);
+    assert.equal(new Set(ids).size, ids.length, file);
+    for (const [, fragment] of page.matchAll(/\]\(#([^)]+)\)/g))
+      assert.ok(ids.includes(fragment), file + " → #" + fragment);
+  }
+});
+
+test("README animations and play previews link to their own players", () => {
   for (const file of ["../../README.md", ...guides]) {
     const page = readFileSync(join(root, file), "utf8");
+    assert.match(
+      page,
+      /href="https:\/\/saadkamal\.github\.io\/opensky\/#demo"><img src="(?:docs|\.\.)\/demo\/opensky\.gif"/,
+      file,
+    );
     for (const [demo, anchor] of [
       ["shopping", "demo"],
       ["stargazing", "stargazing"],

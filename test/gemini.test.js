@@ -3,6 +3,8 @@ const assert = require("node:assert/strict");
 const { EventEmitter } = require("node:events");
 const { setImmediate: flush } = require("node:timers/promises");
 const { Gemini } = require("../app/gemini");
+const { translate } = require("../app/i18n");
+const { typeWindowsText } = require("../app/input-guard");
 const {
   defaults,
   saveConfig,
@@ -336,6 +338,60 @@ test("an invalid later call prevents the entire group from running", async (t) =
   assert.match(errors[0], /Unsupported action/);
   assert.equal(ws.readyState, 3);
 });
+test("Windows typing pauses spare the live deadline only during input", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const text = "x".repeat(5000);
+  const steps = [{ action: "type", text }];
+  for (const provider of ["gemini", "routerlive"]) {
+    let typed = 0;
+    const { bot, errors } = setup(t, provider, {
+      act: ([step]) => {
+        const { signal } = bot.turn.controller;
+        return typeWindowsText(
+          step.text,
+          { active: () => 1n, type: () => typed++ },
+          () => signal.throwIfAborted(),
+          (ms) => {
+            bot.typingPause(ms);
+            t.mock.timers.tick(ms);
+          },
+        );
+      },
+    });
+    await start(bot);
+    await bot.ask("write");
+    await bot.receive({ calls: [{ ...call, args: { steps } }] });
+    assert.equal(typed, text.length);
+    t.mock.timers.tick(29999);
+    assert.deepEqual(errors, []);
+    t.mock.timers.tick(1);
+    assert.match(errors[0], /timed out/);
+  }
+});
+
+test("a stalled action gets only the typing pause already incurred", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const stalled = Promise.withResolvers();
+  const { bot, errors } = setup(t, "gemini", {
+    act: () => {
+      bot.typingPause(15);
+      return stalled.promise;
+    },
+  });
+  await start(bot);
+  await bot.ask("write");
+  t.mock.timers.tick(29000);
+  const steps = [{ action: "type", text: "x".repeat(5000) }];
+  const pending = bot.receive({ calls: [{ ...call, args: { steps } }] });
+  t.mock.timers.tick(1000);
+  t.mock.timers.tick(14);
+  assert.deepEqual(errors, []);
+  t.mock.timers.tick(1);
+  assert.match(errors[0], /timed out/);
+  stalled.resolve();
+  await pending;
+});
+
 test("tool cancellation aborts in-flight work and late tool feedback", async (t) => {
   let release;
   const { bot, cancelled, errors } = setup(t, "gemini", {
@@ -389,14 +445,208 @@ test("Google refreshes only an idle session and ignores old socket messages", as
   ws.message({ toolCall: { functionCalls: [call] } });
   assert.deepEqual(actions, []);
 });
-test("connection errors never echo upstream data or API keys", async (t) => {
+test("Gemini Live retries a reset before the socket opens, without replaying input", async (t) => {
   const { bot } = setup(t);
-  const p = bot.voiceReady();
-  bot.ws.emit("error", Error(bot.ws.url));
-  await assert.rejects(
-    p,
-    (e) => e.message.includes("failed") && !e.message.includes("google-test"),
+  const ready = bot.voiceReady();
+  const first = bot.ws;
+  bot.Socket = class extends Socket {
+    constructor(...args) {
+      super(...args);
+      queueMicrotask(() => {
+        this.open();
+        this.message({ setupComplete: {} });
+      });
+    }
+  };
+  first.emit("error", Object.assign(Error(first.url), { code: "ECONNRESET" }));
+  await ready;
+  assert.deepEqual(first.sent, []);
+  assert.equal(bot.ws.sent.length, 1);
+  assert.ok(bot.ws.sent[0].setup);
+});
+for (const reason of ["ECONNRESET", "503"]) {
+  test(`typed Gemini request keeps its original deadline after ${reason}`, async (t) => {
+    t.mock.timers.enable({ apis: ["setTimeout"] });
+    const { bot, errors } = setup(t);
+    const asking = bot.ask("What color?");
+    const first = bot.ws;
+    const retry = Promise.withResolvers();
+    bot.Socket = class extends Socket {
+      constructor(...args) {
+        super(...args);
+        retry.resolve(this);
+      }
+    };
+    t.mock.timers.tick(1000);
+    if (reason === "503")
+      first.emit("unexpected-response", null, { statusCode: 503, resume() {} });
+    else first.emit("error", Object.assign(Error(), { code: reason }));
+
+    t.mock.timers.tick(400);
+    const second = await retry.promise;
+    second.open();
+    second.message({ setupComplete: {} });
+    await asking;
+    assert.deepEqual(first.sent, []);
+    assert.equal(second.sent.length, 2);
+    assert.ok(second.sent[0].setup);
+    assert.deepEqual(second.sent[1].clientContent.turns[0].parts.at(-1), {
+      text: "What color?",
+    });
+
+    t.mock.timers.tick(28599);
+    assert.deepEqual(errors, []);
+    t.mock.timers.tick(1);
+    assert.deepEqual(errors, ["Gemini Live timed out. Start again to retry."]);
+    assert.equal(bot.turn, null);
+    assert.equal(second.readyState, 3);
+  });
+}
+test("a 503 and a connection reset share one retry", async (t) => {
+  const { bot } = setup(t);
+  const ready = bot.voiceReady();
+  let attempts = 0;
+  bot.Socket = class extends Socket {
+    constructor(...args) {
+      super(...args);
+      attempts++;
+      queueMicrotask(() =>
+        this.emit(
+          "error",
+          Object.assign(Error(this.url), { code: "ECONNRESET" }),
+        ),
+      );
+    }
+  };
+  bot.ws.emit("unexpected-response", null, { statusCode: 503, resume() {} });
+  await assert.rejects(ready, /connection was reset/);
+  assert.equal(attempts, 1);
+});
+test("Stop cancels a pending handshake retry", async (t) => {
+  const { bot } = setup(t);
+  const ready = bot.voiceReady();
+  bot.ws.emit(
+    "error",
+    Object.assign(Error(bot.ws.url), { code: "ECONNRESET" }),
   );
+  bot.close();
+  await ready;
+  assert.equal(bot.ws, null);
+});
+test("a reset after opening does not retry and never echoes the key", async (t) => {
+  const { bot } = setup(t);
+  const ready = bot.voiceReady();
+  bot.ws.open();
+  bot.ws.emit(
+    "error",
+    Object.assign(Error(bot.ws.url), { code: "ECONNRESET" }),
+  );
+  await assert.rejects(ready, {
+    message:
+      "Gemini Live connection was reset. Check your network and try again.",
+  });
+});
+test("a DNS failure does not suggest changing the API key", async (t) => {
+  const { bot } = setup(t);
+  const ready = bot.voiceReady();
+  bot.ws.emit("error", Object.assign(Error(bot.ws.url), { code: "ENOTFOUND" }));
+  await assert.rejects(ready, {
+    message:
+      "Could not resolve the Gemini Live server. Check your network and DNS.",
+  });
+});
+test("Gemini Live reports handshake timeouts without exposing the URL", async (t) => {
+  for (const provider of ["gemini", "routerlive"]) {
+    for (const code of [undefined, "ETIMEDOUT"]) {
+      const { bot } = setup(t, provider);
+      const pending = bot.voiceReady();
+      const socket = bot.ws;
+      const error = code
+        ? Object.assign(Error(socket.url), { code })
+        : Error("Opening handshake has timed out");
+      socket.emit("error", error);
+      await assert.rejects(pending, {
+        message: "Gemini Live connection timed out.",
+      });
+      assert.equal(socket.readyState, 3);
+      assert.deepEqual(socket.sent, []);
+    }
+  }
+});
+test("Gemini Live opening errors use fixed messages without keys or upstream text", async (t) => {
+  const unreachable =
+    "Could not reach Gemini Live. Check your network or proxy settings.";
+  const certificate =
+    "Could not verify the Gemini Live server certificate. Check your device clock or contact your network administrator.";
+  const unknown = "Gemini Live connection failed. Try again.";
+  for (const [provider, locale] of [
+    ["gemini", "en"],
+    ["routerlive", "ko"],
+    ["gemini", "zh-Hans"],
+    ["routerlive", "zh-Hant"],
+  ]) {
+    const tr = (text) => translate(locale, text);
+    for (const [code, message] of [
+      [
+        "ECONNREFUSED",
+        "The Gemini Live connection was refused. Check your network or proxy settings.",
+      ],
+      ["ENETDOWN", unreachable],
+      ["ENETUNREACH", unreachable],
+      ["EHOSTUNREACH", unreachable],
+      ["CERT_HAS_EXPIRED", certificate],
+      ["UNABLE_TO_GET_ISSUER_CERT_LOCALLY", certificate],
+      ["SELF_SIGNED_CERT_IN_CHAIN", certificate],
+      ["UNABLE_TO_VERIFY_LEAF_SIGNATURE", certificate],
+      ["ERR_TLS_CERT_ALTNAME_INVALID", certificate],
+      ["CERT_UNKNOWN", unknown],
+      [undefined, unknown],
+    ]) {
+      const { bot } = setup(t, provider, { tr });
+      const pending = bot.voiceReady();
+      const socket = bot.ws;
+      const raw =
+        "ECONNREFUSED " + socket.url + " " + socket.headers?.Authorization;
+      socket.emit("error", Object.assign(Error(raw), { code }));
+      await assert.rejects(pending, { message: tr(message) });
+      if (locale !== "en") assert.notEqual(tr(message), message);
+      assert.equal(socket.readyState, 3);
+      assert.deepEqual(socket.sent, []);
+    }
+  }
+});
+test("Gemini Live ignores late opening errors after Stop", async (t) => {
+  for (const provider of ["gemini", "routerlive"]) {
+    const { bot, errors } = setup(t, provider);
+    const pending = bot.voiceReady();
+    const socket = bot.ws;
+    bot.close();
+    socket.emit(
+      "error",
+      Object.assign(Error(socket.url), { code: "ECONNREFUSED" }),
+    );
+    await pending;
+    assert.equal(bot.ws, null);
+    assert.deepEqual(errors, []);
+  }
+});
+test("an error on an established socket is not an opening failure", async (t) => {
+  const { bot, errors } = setup(t);
+  const socket = await start(bot);
+  socket.emit("error", Object.assign(Error(socket.url), { code: "ENETDOWN" }));
+  assert.deepEqual(errors, [
+    "Gemini Live connection failed. Check your network and API key.",
+  ]);
+});
+test("Gemini Live keeps key guidance for authentication failures", async (t) => {
+  for (const provider of ["gemini", "routerlive"]) {
+    for (const statusCode of [401, 403]) {
+      const { bot } = setup(t, provider);
+      const pending = bot.voiceReady();
+      bot.ws.emit("unexpected-response", null, { statusCode, resume() {} });
+      await assert.rejects(pending, /key/);
+    }
+  }
 });
 test("Google transcript fragments constrain the call like one transcript", async (t) => {
   const scroll = [

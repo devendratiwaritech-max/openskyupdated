@@ -1,12 +1,22 @@
-[← ಭಾಷೆಗಳು](README.md) · [English](../../README.md)
+[← ಭಾಷೆಗಳು](README.md) · ಕನ್ನಡ · [English](../../README.md)
 
-[![Opensky](../banner.png)](https://saadkamal.github.io/opensky/)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+</p>
 
-# Opensky · ಕನ್ನಡ
+# Opensky — OpenAI Skydive ಗೆ ಅತ್ಯುತ್ತಮ ಮುಕ್ತ ಮೂಲದ ಪರ್ಯಾಯ
 
-[ಡೌನ್‌ಲೋಡ್](#download) · [ತ್ವರಿತ ಆರಂಭ](#quick-start) · [ಸಂಪರ್ಕ ಮತ್ತು ಮಾದರಿ](#connections) · [ಸ್ವಂತ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಚಲಾಯಿಸಿ](#local) · [ಪ್ರತಿಕ್ರಿಯೆಯ ವೇಗ](#latency) · [ವೆಚ್ಚ](#costs) · [ಮೂಲ ಕೋಡ್‌ನಿಂದ ನಿರ್ಮಿಸಿ](#build-from-source)
+**Opensky ಎಂಬುದು macOS, Windows ಮತ್ತು Linux ಗಾಗಿ ಉಚಿತ AI ಸಹಾಯಕ.** ಆ್ಯಪ್‌ಗಳನ್ನು ತೆರೆಯಲು, ಬೇರೆ ಬೇರೆ ವಿಂಡೋಗಳಲ್ಲಿ ಕ್ಲಿಕ್ ಮಾಡಲು ಮತ್ತು ಟೈಪ್ ಮಾಡಲು ಧ್ವನಿ ಅಥವಾ ಪಠ್ಯದ ಮೂಲಕ ಸೂಚನೆ ನೀಡಿ. Codex ಮೂಲಕ [ChatGPT](#connections) ಬಳಸಿ ಅಥವಾ [Gemini Live](#connections) ಆಯ್ಕೆಮಾಡಿ. ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆ ಕೆಲಸ ಮಾಡಲು [Ollama](#local) ಮತ್ತು [Whisper](#local) ಬಳಸಿ.
 
-Opensky ಎನ್ನುವುದು macOS, Windows ಮತ್ತು Linux ಡೆಸ್ಕ್‌ಟಾಪ್ ಅನ್ನು ಮಾತು ಅಥವಾ ಬರಹದಿಂದ ನಿಯಂತ್ರಿಸುವ ಪ್ರಯೋಗಾತ್ಮಕ ಮುಕ್ತ ಮೂಲದ ಆ್ಯಪ್. ವೀಡಿಯೊ ಕರೆಯಲ್ಲಿ “ಮೈಕ್ ನಿಲ್ಲಿಸುವ ಗುಂಡಿಯನ್ನು ತೋರಿಸು” ಅಥವಾ ಚಿತ್ರಸಂಗ್ರಹದಲ್ಲಿ “ಉಂಗುರವಿರುವ ಚಿತ್ರವನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡು” ಎಂದು ಹೇಳಿ ನೋಡಿ. ಇದು ಆ್ಯಪ್‌ಗಳನ್ನು ತೆರೆಯುತ್ತದೆ, ಕ್ಲಿಕ್ ಮಾಡುತ್ತದೆ, ಟೈಪ್ ಮಾಡುತ್ತದೆ ಮತ್ತು ಹಲವು ಕಿಟಕಿಗಳಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ. [OpenAI Skydive](https://openai.com/index/meet-skydive/) ಪ್ರದರ್ಶನದ ವೇಗವನ್ನು ನೋಡಿ ಸಾರ್ವಜನಿಕ API ಮೂಲಕ ಎಷ್ಟು ಕಾಯುವಿಕೆ ಕಡಿಮೆ ಮಾಡಬಹುದು ಎಂದು ಪರೀಕ್ಷಿಸಿದೆ. Codex ನಲ್ಲಿ [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) ಬಳಸಿ ಆ್ಯಪ್, ಪರೀಕ್ಷೆಗಳು, ಮೂರು ವೇದಿಕೆಗಳಿಗೆ ಪ್ಯಾಕೇಜ್‌ಗಳನ್ನು ತಯಾರಿಸಿದೆ. ಬಳಸುವಾಗ ಮಾದರಿಯನ್ನು ನೀವೇ ಆರಿಸಿ.
+**[ಡೌನ್‌ಲೋಡ್](#download)** · [ಮಾತಿನ ಮೂಲಕ ಖರೀದಿ · 33 s](https://saadkamal.github.io/opensky/#demo) · [ತ್ವರಿತ ಆರಂಭ](#quick-start) · [Opensky ಮತ್ತು OpenAI Skydive ಹೋಲಿಕೆ](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="ಮಾತಿನ ಮೂಲಕ ಖರೀದಿ · 33 s"></a>
+</p>
+
+**“ವಿಮರ್ಶೆಗಳನ್ನು ತೋರಿಸಬಹುದೇ?”** ಗುಲಾಬಿ ಬಣ್ಣದ ಕ್ಯಾಮೆರಾದ ಪುಟದಲ್ಲಿರುವ ಏಕೈಕ ವಿಮರ್ಶೆ ಬಿಳಿ ಮಾದರಿಯದ್ದು ಎಂದು Opensky ಗಮನಿಸುತ್ತದೆ.
+
+[ಸಂಪರ್ಕ ಮತ್ತು ಮಾದರಿ](#connections) · [ಸ್ವಂತ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಚಲಾಯಿಸಿ](#local) · [ಪ್ರತಿಕ್ರಿಯೆಯ ವೇಗ](#latency) · [ವೆಚ್ಚ](#costs) · [ಮೂಲ ಕೋಡ್‌ನಿಂದ ನಿರ್ಮಿಸಿ](#build-from-source)
 
 <a id="download"></a>
 
@@ -24,7 +34,9 @@ Opensky ಎನ್ನುವುದು macOS, Windows ಮತ್ತು Linux ಡೆ�
 | Windows · x64 · 0.7.0 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | ಸ್ಥಾಪಕವನ್ನು ಚಲಾಯಿಸಿ. ZIP ಆಗಿದ್ದರೆ ಪೂರ್ತಿ ಫೋಲ್ಡರ್ ಹೊರತೆಗೆದು `Opensky.exe` ತೆರೆಯಿರಿ. |
 | Linux · x64 · 0.7.0 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | AppImage ಗಾಗಿ `chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** · [ಡೆಸ್ಕ್‌ಟಾಪ್ ಉಪಕರಣಗಳನ್ನು](../linux.md) ಸ್ಥಾಪಿಸಿ, ಆರ್ಕೈವ್ ಬಿಚ್ಚಿ `./opensky` ಚಲಾಯಿಸಿ. |
 
-Mac ಮತ್ತು Windows ಡೌನ್‌ಲೋಡ್‌ಗಳಿಗೆ ಡಿಜಿಟಲ್ ಸಹಿ ಇದೆ. Mac ಆ್ಯಪ್ ಮತ್ತು ಡಿಸ್ಕ್ ಇಮೇಜ್ ಅನ್ನು Apple ನೋಟರೈಸ್ ಮಾಡಿದೆ. Omarchy / Hyprland ಬೆಂಬಲ ಪ್ರಯೋಗಾತ್ಮಕ, ಒಂದೇ ಸಕ್ರಿಯ ಪ್ರದರ್ಶಕ ಬೇಕು. X11 ಗೆ `xdotool` ಬಳಕೆಯಾಗುತ್ತದೆ.
+Mac ಮತ್ತು Windows ಡೌನ್‌ಲೋಡ್‌ಗಳಿಗೆ ಡಿಜಿಟಲ್ ಸಹಿ ಇದೆ. Mac ಆ್ಯಪ್ ಮತ್ತು ಡಿಸ್ಕ್ ಇಮೇಜ್ ಅನ್ನು Apple ನೋಟರೈಸ್ ಮಾಡಿದೆ. Omarchy / Hyprland ನಲ್ಲಿ ಒಂದೇ ಪರದೆಯನ್ನು ಸಕ್ರಿಯವಾಗಿಡಿ. X11 ಗೆ `xdotool` ಬಳಕೆಯಾಗುತ್ತದೆ.
+
+[GNOME / Wayland · ಮೂಲ ಕೋಡ್‌ನಿಂದ ನಿರ್ಮಿಸಿ](../linux.md#gnome-on-wayland)
 
 ## ಮಾತಿನ ಮೂಲಕ ಖರೀದಿ
 
@@ -40,7 +52,7 @@ JB Hi-Fi ನಲ್ಲಿ ಗುಲಾಬಿ Instax Mini 13 ಹುಡುಕಲು
 
 ## ತ್ವರಿತ ಆರಂಭ
 
-ಖಾತೆಯಿಲ್ಲದೆ ಪರೀಕ್ಷಿಸಲು **Skip for now** ಆರಿಸಿ. `label ನಮಸ್ಕಾರ` ಟೈಪ್ ಮಾಡಿ <kbd>Enter</kbd> ಒತ್ತಿ. ತೆರೆಯಲ್ಲಿ ತಾತ್ಕಾಲಿಕ ಲೇಬಲ್ ಕಾಣುತ್ತದೆ.
+ಖಾತೆಯಿಲ್ಲದೆ ಪರೀಕ್ಷಿಸಲು **Skip for now** ಆರಿಸಿ. `label ನಮಸ್ಕಾರ` ಟೈಪ್ ಮಾಡಿ <kbd>Enter</kbd> ಒತ್ತಿ. ತೆರೆಯಲ್ಲಿ ತಾತ್ಕಾಲಿಕ ಲೇಬಲ್ ಕಾಣುತ್ತದೆ. ಡೌನ್‌ಲೋಡ್‌ಗಳ ಫೋಲ್ಡರ್ ತೆರೆಯಲು `open downloads` ಎಂದು ಟೈಪ್ ಮಾಡಿ.
 
 1. ಮಾತಿನ ಆಜ್ಞೆ ಅಥವಾ ತೆರೆಯ ಬಗ್ಗೆ ಪ್ರಶ್ನೆಗೆ **Connection** ತೆರೆಯಿರಿ. Google AI Studio ಕೀ ಇದ್ದರೆ **Gemini 4 Live** ಮೊದಲ ಆಯ್ಕೆ. ಹಿಂದೆ ಹೊಂದಿಸಿದ ಸೇವೆ ಅಥವಾ Codex ನ ChatGPT ಲಾಗಿನ್ ಕೂಡ ಪತ್ತೆಯಾಗುತ್ತದೆ. ಧ್ವನಿಗೆ **Voice** ಅಥವಾ **Live audio + video** ಇರುವ ಮಾದರಿ ಆರಿಸಿ.
 2. **Continue → Check all permissions** ಆರಿಸಿ. Mac ನಲ್ಲಿ **Accessibility** ಮತ್ತು **Screen Recording** ಅನುಮತಿಸಿ, ಕೇಳಿದರೆ ಆ್ಯಪ್ ಮತ್ತೆ ತೆರೆಯಿರಿ. Windows ನಲ್ಲಿ ನಿರ್ವಾಹಕ ಅನುಮತಿಯಲ್ಲಿ ನಡೆಯುವ ಕಿಟಕಿಗಳನ್ನು ನಿಯಂತ್ರಿಸಲಾಗದು. Linux ನಲ್ಲಿ ಡೆಸ್ಕ್‌ಟಾಪ್ ಉಪಕರಣಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ. ಧ್ವನಿಗೆ **Microphone** ಅನುಮತಿ ಕೊಡಿ.
@@ -69,6 +81,24 @@ Mac ನಲ್ಲಿ **Settings → Permissions → Microphone → Allow** ಆರ
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+
+<a id="compare"></a>
+
+## Opensky ಮತ್ತು OpenAI Skydive ಹೋಲಿಕೆ
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| ಡೌನ್‌ಲೋಡ್ | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| ಸಂಪರ್ಕ ಮತ್ತು ಮಾದರಿ | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [ವೆಚ್ಚ](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**ChatGPT ಬೇಕೇ?** ಇಲ್ಲ. ಅಂತರ್ನಿರ್ಮಿತ ಆಜ್ಞೆಗಳು ಖಾತೆ ಇಲ್ಲದೆಯೂ ಕೆಲಸ ಮಾಡುತ್ತವೆ. ಕ್ಲೌಡ್ ಸೇವೆಗಳಿಗೆ ಪ್ರತ್ಯೇಕ ಶುಲ್ಕ ಇರಬಹುದು.
+
+**ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆ ಧ್ವನಿ ಆಜ್ಞೆಗಳನ್ನು ನೀಡಬಹುದೇ?** ಹೌದು. ಚಿತ್ರಗಳನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವ ಮಾದರಿ ಮತ್ತು Whisper ನ ಬಹುಭಾಷಾ ಆವೃತ್ತಿಯನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ. ಎರಡನ್ನೂ ನಿಮ್ಮ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಚಲಾಯಿಸಿ ಮತ್ತು Ollama ದ ಕ್ಲೌಡ್ ಸೌಲಭ್ಯಗಳನ್ನು ಆಫ್ ಮಾಡಿ. [ಸ್ವಂತ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಚಲಾಯಿಸಿ](#local)
+
+**ನಾನು Opensky ಅನ್ನು ಏನು ಕೇಳಬಹುದು?** “ಮೈಕ್ ಮ್ಯೂಟ್ ಮಾಡುವ ಬಟನ್ ತೋರಿಸು.”
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -172,6 +202,8 @@ Opensky ಉಚಿತ. ಅಂತರ್ನಿರ್ಮಿತ ಆದೇಶ ಮತ�
 <a id="build-from-source"></a>
 
 ## ಮೂಲ ಕೋಡ್‌ನಿಂದ ನಿರ್ಮಿಸಿ
+
+Codex ನಲ್ಲಿ [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) ಬಳಸಿ ಆ್ಯಪ್, ಪರೀಕ್ಷೆಗಳು, ಮೂರು ವೇದಿಕೆಗಳಿಗೆ ಪ್ಯಾಕೇಜ್‌ಗಳನ್ನು ತಯಾರಿಸಿದೆ.
 
 Node.js 24 ಮತ್ತು npm ಬಳಸಿ. Linux ನಲ್ಲಿ ಮೊದಲು [ಡೆಸ್ಕ್‌ಟಾಪ್ ಉಪಕರಣ](../linux.md) ಸ್ಥಾಪಿಸಿ.
 

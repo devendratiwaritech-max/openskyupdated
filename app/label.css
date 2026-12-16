@@ -1,3 +1,16 @@
+.number {
+  width: 32px;
+  height: 28px;
+  transform: translate(-50%, -50%);
+  background: #104cc1;
+  border: 2px solid white;
+  border-radius: 9px;
+  color: white;
+  font: 700 16px/24px system-ui;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  box-shadow: 0 1px 3px #071733aa;
+}
 .label {
   filter: drop-shadow(0 1px 1px #fff);
   position: absolute;

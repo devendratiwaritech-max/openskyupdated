@@ -1,12 +1,24 @@
-[← ቋንቋዎች](README.md) · [English](../../README.md)
+[← ቋንቋዎች](README.md) · አማርኛ · [English](../../README.md)
 
-[![Opensky](../banner.png)](https://saadkamal.github.io/opensky/)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+</p>
 
-# Opensky · አማርኛ
+# Opensky — ለOpenAI Skydive ምርጡ ክፍት ምንጭ አማራጭ
 
-Opensky ከ[OpenAI Skydive](https://openai.com/index/meet-skydive/) ሐሳብ በመነሳት የተሠራ ክፍት ምንጭ ያለው የሙከራ ፕሮግራም ነው። በድምፅ ወይም በጽሑፍ ትዕዛዝ በመስጠት ኮምፒውተርዎን ማንቀሳቀስ ይችላሉ።
+**Opensky በmacOS፣ Windows እና Linux ላይ የሚሠራ ነፃ የAI ረዳት ነው።** መተግበሪያዎችን እንዲከፍት፣ እንዲጫን ወይም በተለያዩ መስኮቶች እንዲጽፍ በድምፅ ወይም በጽሑፍ ይጠይቁት። [ChatGPT](#connections)ን በCodex በኩል ወይም [Gemini Live](#connections)ን ይጠቀሙ። ያለ በይነመረብ ለመሥራት [Ollama](#local) እና [Whisper](#local)ን ይምረጡ።
 
-Opensky በmacOS፣ Windows እና Linux ላይ መተግበሪያ ይከፍታል፣ አዝራሮችን ይጫናል፣ በመስኮቶችም ይጽፋል። በቪዲዮ ጥሪ ላይ «ድምፅ ማጥፊያውን አሳየኝ» ይበሉ። የSkydive ማሳያ ፍጥነት በሕዝብ API ምን ያህል መቅረብ እንደሚቻል ለመሞከር አነሳስቷል። ፕሮግራሙ፣ ፈተናዎቹና ጥቅሎቹ በCodex ውስጥ በ[GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) ተገንብተዋል። የሚጠቀሙትን ሞዴል እርስዎ ይመርጣሉ።
+**[ማውረድ](#download)** · [በድምፅ መግዛት · 33 s](https://saadkamal.github.io/opensky/#demo) · [የመጀመሪያ ማዋቀር](#quick-start) · [Opensky እና OpenAI Skydive](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="በድምፅ መግዛት · 33 s"></a>
+</p>
+
+**“የገዢዎችን አስተያየት ልታሳየኝ ትችላለህ?”** Opensky በሮዝ ካሜራው ገጽ ላይ ያለው ብቸኛው አስተያየት ስለ ነጩ ካሜራ መሆኑን ጠቁሟል።
+
+[የአካባቢ ትዕዛዞች](#commands) · [ግንኙነት መምረጥ](#connections) · [በኮምፒውተርዎ ላይ ሞዴል ማስኬድ](#local) · [የምላሽ ፍጥነት](#latency) · [ወጪ](#costs) · [ከምንጭ ኮድ መገንባት](#build-from-source)
+
+<a id="download"></a>
 
 ## ማውረድ
 
@@ -18,15 +30,19 @@ Opensky በmacOS፣ Windows እና Linux ላይ መተግበሪያ ይከፍታ�
 | Windows · x64 · 0.7.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | `Setup.exe` ያስኪዱ። ZIP ከመረጡ ሙሉ ማኅደሩን ፈትተው `Opensky.exe` ይክፈቱ። |
 | Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | [የዴስክቶፕ መሣሪያዎችን](../linux.md) ይጫኑ፣ ፋይሉን ይፍቱና `./opensky` ያስኪዱ። ለAppImage (`chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`). |
 
-የMac እና Windows ጥቅሎች በዲጂታል ተፈርመዋል። Apple የMac ፕሮግራሙንና የዲስክ ምስሉን አረጋግጧል። X11 ላይ `xdotool` ያስፈልጋል። Omarchy ላይ ተንሳፋፊ አሞሌና አቋራጮችን ለማዘጋጀት የHyprland መመሪያውን ይከተሉ። ይህ ድጋፍ የሙከራ ደረጃ ሲሆን አንድ ንቁ ማሳያ ይጠይቃል።
+የMac እና Windows ጥቅሎች በዲጂታል ተፈርመዋል። Apple የMac ፕሮግራሙንና የዲስክ ምስሉን አረጋግጧል። X11 ላይ `xdotool` ያስፈልጋል። Omarchy ላይ ተንሳፋፊ አሞሌና አቋራጮችን ለማዘጋጀት የHyprland መመሪያውን ይከተሉ። Hyprland አንድ ንቁ ማሳያ ይጠይቃል።
+
+[GNOME / Wayland · ከምንጭ ኮድ መገንባት](../linux.md#gnome-on-wayland)
 
 **Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 ዝማኔዎችን በ**Settings → Preferences → Check for Updates** ወይም በስርዓት ትሪው ይፈትሹ። ከፈለጉ **Check GitHub daily for updates** ያብሩ። Mac እና Linux AppImage ዝማኔውን ከፕሮግራሙ ይጭናሉ። የtar.gz ጥቅልን በእጅ ያዘምኑ።
 
+<a id="quick-start"></a>
+
 ## የመጀመሪያ ማዋቀር
 
-1. ያለ መለያ ለመሞከር **Skip for now** ይምረጡ። `label ሰላም` ጽፈው <kbd>Enter</kbd> ይጫኑ። «ሰላም» የሚል ጽሑፍ በማያ ገጹ ላይ ይታያል።
+1. ያለ መለያ ለመሞከር **Skip for now** ይምረጡ። `label ሰላም` ጽፈው <kbd>Enter</kbd> ይጫኑ። «ሰላም» የሚል ጽሑፍ በማያ ገጹ ላይ ይታያል። የወረዱ ፋይሎችን አቃፊ ለመክፈት `open downloads` ብለው ይጻፉ።
 2. ለድምፅና ለማያ ገጽ ጥያቄ **Settings → Connection** ይክፈቱ። **Voice** ወይም **Live audio + video** ያለውን ሞዴል ይምረጡ። Google AI Studio ቁልፍ ካለ Gemini 4 Live የመጀመሪያ ምርጫ ነው። ነባር ግንኙነት ወይም የCodex ChatGPT መግቢያ ሊገኝ ይችላል። **Continue → Check all permissions** ይጫኑ። በMac **Accessibility** እና **Screen Recording** ይፍቀዱና ካስፈለገ ዳግም ይክፈቱ። ለድምፅ **Microphone** ይፍቀዱ። Windows ላይ በአስተዳዳሪ ፈቃድ የተከፈቱ መስኮቶች አይቆጣጠሩም። Linux የዴስክቶፕ መሣሪያዎችን ይፈትሻል።
 3. **Start listening** ወይም **Use text only** ይምረጡ። ለጽሑፍ ሞዴል **Save changes** ይጫኑ። አገልግሎቱና ሞዴሉ ከግቤት ሳጥኑ በታች ይታያሉ። አሞሌውን በ<kbd>Ctrl</kbd> + <kbd>Space</kbd> ወይም በስርዓት ትሪው **Show Opensky** ይክፈቱ። በሥራ ላይ ይደበቃል። አቋራጩ ከተያዘ **Preferences** ይመልከቱ።
 
@@ -37,6 +53,8 @@ Opensky በmacOS፣ Windows እና Linux ላይ መተግበሪያ ይከፍታ�
 **Settings → Connection → Language** ይክፈቱ። ቋንቋ ለመቀየር **Automatic**፣ ለአጭር ትዕዛዝና ምላሽ አማርኛ ይምረጡ። `ወደ ታች ሸብልል` ያለ ሞዴል ይሸብልላል። ረዘም ያለ ጥያቄ አማርኛ የሚረዳ ሞዴል ይፈልጋል።
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [Whisper · 12](../benchmarks/whisper.md)
+
+<a id="commands"></a>
 
 ## የአካባቢ ትዕዛዞች
 
@@ -77,6 +95,26 @@ Opensky በmacOS፣ Windows እና Linux ላይ መተግበሪያ ይከፍታ�
 
 [Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
 
+<a id="compare"></a>
+
+## Opensky እና OpenAI Skydive
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| ማውረድ | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| ግንኙነት መምረጥ | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [ወጪ](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**ChatGPT ያስፈልገኛል?** አይ። አብረው የተካተቱት ትዕዛዞች ያለ መለያ ይሠራሉ። የደመና አገልግሎቶች ክፍያ ሊጠይቁ ይችላሉ።
+
+**ያለ በይነመረብ በድምፅ ማዘዝ እችላለሁ?** አዎ። ምስሎችን የሚያውቅ ሞዴል እና ብዙ ቋንቋዎችን የሚደግፈውን Whisper ያውርዱ። ሁለቱንም በኮምፒውተርዎ ላይ ያስኪዱና የOllama የደመና ባህሪያትን ያጥፉ። [በኮምፒውተርዎ ላይ ሞዴል ማስኬድ](#local)
+
+**ምን ብዬ መጠየቅ እችላለሁ?** “ማይክሮፎኑን የማጠፊያ ቁልፍ አሳየኝ።”
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+
+<a id="connections"></a>
+
 ## ግንኙነት መምረጥ
 
 | ግንኙነት | አጠቃቀምና መስፈርት |
@@ -90,6 +128,8 @@ Opensky በmacOS፣ Windows እና Linux ላይ መተግበሪያ ይከፍታ�
 `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 
 ቁልፎችን በ**Settings → Connection** ወይም ከመነሳቱ በፊት በአካባቢ ተለዋዋጮች ያስገቡ። ሁለቱ OpenRouter አንድ ቁልፍ ይጋራሉ። አቅራቢ ሲለወጥ ራስሰር ማዳመጥ ይጠፋል። [Ollama](https://ollama.com/download) ጫኑ፣ የደመና ባህሪያቱን ያጥፉ፣ `ollama pull qwen3-vl:2b-instruct` ያስኪዱና **Ollama** ላይ `127.0.0.1:11434` ሞዴሉን ይምረጡ። Mac ወይም Windows ላይ [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) ውስጥ Qwen4 የመሰለ ሞዴል ይጫኑ፣ የኔትወርክ መጋራት ያጥፉና `127.0.0.1:8080` በሚገኝበት API **Refresh** ይጫኑ።
+
+<a id="local"></a>
 
 ## በኮምፒውተርዎ ላይ ሞዴል ማስኬድ
 
@@ -117,6 +157,8 @@ Gemini Live እና MiniCPM Live ጸጥ ሲሉም ድምፅና ዋና ማያ ያ�
 
 [SECURITY.md](../../SECURITY.md) · [Linux / Omarchy](../linux.md)
 
+<a id="latency"></a>
+
 ## የምላሽ ፍጥነት
 
 በሙከራ ማያ ገጽ ንግግር መካከል ቀለሙ ከሰማያዊ ወደ ቀይ ተለወጠ። ስምንቱም ምላሾች ቀይ አሉ። መካከለኛው የግንኙነት እና ከድምፅ መጨረሻ እስከ እርምጃ ጥያቄ ጊዜ በGemini 4 Live 0.83 እና 1.31 s፣ በOpenRouter Gemini 3.8 Live 3.47 እና 1.16 s ነበር። ጠቅታው አልተቆጠረም። Gemini Live [በሰከንድ አንድ ምስል](https://aistudio.google.com/docs/live-api/capabilities#sending-video) ይልካል። [Skydive](https://learn.chatgpt.com/docs/features/skydive) ሙከራ ለውጥን ከማየት እስከ ጠቅታ ይለካል።
@@ -132,6 +174,8 @@ Gemini Live እና MiniCPM Live ጸጥ ሲሉም ድምፅና ዋና ማያ ያ�
 | Qwen3-VL 8B · Ollama | 4.94 s | 7/7 |
 
 [Opensky](https://saadkamal.github.io/opensky/inside-opensky/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
+
+<a id="costs"></a>
 
 ## ወጪ
 
@@ -152,7 +196,11 @@ Opensky ነፃ ነው። የአካባቢ ትዕዛዝና ሞዴል የAPI ክፍ
 
 የሞዴል ዝርዝር ባዶ ከሆነ አገልጋዩን ያስነሱና **Refresh** ይጫኑ። **Text only** ከታየ Whisper እና የማይክ ፈቃድ ይፈትሹ። Mac ላይ ፈቃድ ከሰጡ በኋላ ዳግም ይክፈቱ። Linux ላይ መሣሪያዎችን ይፈትሹ እና ቁልፍ ለመቆጠብ Secret Service ወይም KWallet ይክፈቱ። ጠቅታ ከተሳሳተ ያቁሙ። MiniCPM ካልተጫነ ሌሎች ትልልቅ ሞዴሎችን ያስወግዱ።
 
+<a id="build-from-source"></a>
+
 ## ከምንጭ ኮድ መገንባት
+
+ፕሮግራሙ፣ ፈተናዎቹና ጥቅሎቹ በCodex ውስጥ በ[GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) ተገንብተዋል።
 
 Node.js 24 እና npm ይጠቀሙ። በLinux በቅድሚያ [የዴስክቶፕ መሣሪያዎችን](../linux.md) ይጫኑ።
 

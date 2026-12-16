@@ -260,3 +260,29 @@ test("download progress ignores non-finite percentages and clamps valid ones", a
     ],
   );
 });
+
+test("an updater error while the restart prompt is open invalidates its confirmation", async () => {
+  const { client, engine, events } = fixture([0, 1, 1]);
+  let fail;
+  engine.on = (event, listener) => {
+    if (event === "error") fail = listener;
+  };
+  await client.check();
+  assert.ok(client.ready);
+
+  const prompt = Promise.withResolvers();
+  const show = client.dialog.showMessageBox;
+  client.dialog.showMessageBox = (options) =>
+    options.buttons[0] === "Restart and install"
+      ? prompt.promise
+      : show(options);
+  const restart = client.check();
+  fail(Error("Update unavailable"));
+  prompt.resolve({ response: 0 });
+  await restart;
+
+  assert.equal(client.ready, null);
+  assert.ok(events.includes("View releases"));
+  assert.ok(!events.includes("stop"));
+  assert.ok(!events.includes("install"));
+});

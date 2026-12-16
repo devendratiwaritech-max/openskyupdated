@@ -8,7 +8,7 @@ Say **“Scroll down.”** Now say **“Point to the mute button.”**
 
 They sound like equally small requests. On my Mac, the first one took about a third of a second after I stopped talking. The second needs a picture. When I timed that part separately on seven controls in Opensky’s own interface, even the quickest local model I tried took over a second.
 
-That difference changed how I built [Opensky](https://github.com/saadkamal/opensky), my open-source experiment in controlling a Mac, Windows or Linux desktop by voice or text. Before I send anything to a model, I want to know whether the computer already has enough information to do the job.
+That difference changed how I built [Opensky](https://github.com/saadkamal/opensky), an open-source app for controlling a Mac, Windows or Linux desktop by voice or text. Before I send anything to a model, I want to know whether the computer already has enough information to do the job.
 
 I got interested in this after watching [OpenAI’s Skydive demo](https://openai.com/index/meet-skydive/). The part I kept coming back to was the timing. If a menu opens while I’m still describing what I want, can the assistant see the new choices? And if I reach for the mouse halfway through, will it get out of my way?
 
@@ -36,7 +36,7 @@ The bar is a small Electron window. Its renderer handles the input, microphone a
 
 I use one coordinate system across providers. The top left is `[0, 0]` and the bottom right is `[1000, 1000]`. A point halfway across and a quarter of the way down is `[500, 250]`, whatever the screenshot resolution. Opensky maps that back to the primary display and handles OS scaling before it moves the pointer.
 
-The last few inches are platform-specific. [Mac and Windows](https://github.com/saadkamal/opensky/blob/v0.6.0/app/native.js) use native input APIs through Koffi. [Linux](https://github.com/saadkamal/opensky/blob/v0.6.0/app/linux.js) uses `xdotool` on X11. On [Omarchy](https://github.com/saadkamal/opensky/blob/main/docs/linux.md), the experimental Hyprland integration uses `grim` for capture and compositor commands for input. I’d stick to one active display there.
+The last few inches are platform-specific. [Mac and Windows](https://github.com/saadkamal/opensky/blob/v0.6.0/app/native.js) use native input APIs through Koffi. [Linux](https://github.com/saadkamal/opensky/blob/v0.6.0/app/linux.js) uses `xdotool` on X11. On [Omarchy](https://github.com/saadkamal/opensky/blob/main/docs/linux.md), the Hyprland integration uses `grim` for capture and compositor commands for input. I’d stick to one active display there.
 
 The bar itself caused one of the most annoying bugs. It could cover the very button I wanted to click. Opensky now checks whether the target overlaps the unfocused bar, hides it if necessary and brings it back without stealing focus. The tray still has Stop. Spending 35 ms letting the bar disappear is a good trade if it means the click lands in the right window.
 

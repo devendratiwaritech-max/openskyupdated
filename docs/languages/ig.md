@@ -1,12 +1,24 @@
-[← Asụsụ](README.md) · [English](../../README.md)
+[← Asụsụ](README.md) · Igbo · [English](../../README.md)
 
-[![Opensky](../banner.png)](https://saadkamal.github.io/opensky/)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+</p>
 
-# Opensky · Igbo
+# Opensky — Ngwa kacha mma nwere koodu mepere emepe iji dochie OpenAI Skydive
 
-Opensky bụ ngwa nnwale nwere koodu mepere emepe sitere n’echiche [OpenAI Skydive](https://openai.com/index/meet-skydive/). Jiri olu ma ọ bụ ederede chịkwaa kọmputa gị.
+**Opensky bụ onye enyemaka AI n’efu maka macOS, Windows na Linux.** Jiri olu ma ọ bụ ederede gwa ya ka o meghee ngwa, pịa bọtịnụ ma ọ bụ pịnye ihe na windo dị iche iche. Jiri [ChatGPT](#connections) site na Codex ma ọ bụ họrọ [Gemini Live](#connections). Iji rụọ ọrụ na-enweghị ịntanetị, jiri [Ollama](#local) na [Whisper](#local).
 
-Opensky na-emeghe ngwa, na-pịa bọtịnụ ma na-ede n’ime windo na macOS, Windows na Linux. Na oku vidiyo, kwuo “Gosi m bọtịnụ imechi ụda”. Osọ nke ngosi Skydive kpaliri nnwale a iji hụ ihe API ọha nwere ike ime. E ji [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) na Codex wuo ngwa, nnwale na ngwugwu. Họrọ ụdị AI nke gị.
+**[Budata Opensky](#download)** · [Jiri olu zụọ ihe · 33 s](https://saadkamal.github.io/opensky/#demo) · [Malite iji ya](#quick-start) · [Ntụnyere Opensky na OpenAI Skydive](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Jiri olu zụọ ihe · 33 s"></a>
+</p>
+
+**“Ị nwere ike igosi m ihe ndị zụrụ ya kwuru?”** Opensky chọpụtara na naanị otu onye dere echiche ya na peeji nke igwefoto pink ahụ, nakwa na ọ na-ekwu maka nke na-acha ọcha.
+
+[Iwu nke kọmputa](#commands) · [Họrọ njikọ](#connections) · [Ụdị AI n’ime kọmputa](#local) · [Oge nzaghachi](#latency) · [Ụgwọ](#costs) · [Wuo ya site na koodu](#build-from-source)
+
+<a id="download"></a>
 
 ## Budata Opensky
 
@@ -18,15 +30,19 @@ Opensky na-emeghe ngwa, na-pịa bọtịnụ ma na-ede n’ime windo na macOS, 
 | Windows · x64 · 0.7.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Gbaa `Setup.exe`. Maka ZIP, wepụ nchekwa ahụ niile ma mepee `Opensky.exe`. |
 | Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | Wụnye [ngwaọrụ desktọpụ](../linux.md), wepụ faịlụ ndị ahụ ma gbaa `./opensky`. Iji gbaa AppImage (`chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`). |
 
-E ji mbinye aka dijitalụ kwado ngwugwu Mac na Windows. Apple kwadoro ngwa Mac na onyonyo diski ahụ. X11 na-eji `xdotool`. Na Omarchy gbasoo ntuziaka Hyprland maka windo na-ese n’elu na ụzọ mkpirisi. Nkwado Hyprland ka bụ nnwale ma chọrọ otu ihuenyo na-arụ ọrụ.
+E ji mbinye aka dijitalụ kwado ngwugwu Mac na Windows. Apple kwadoro ngwa Mac na onyonyo diski ahụ. X11 na-eji `xdotool`. Na Omarchy gbasoo ntuziaka Hyprland maka windo na-ese n’elu na ụzọ mkpirisi. Hyprland chọrọ otu ihuenyo na-arụ ọrụ.
+
+[GNOME / Wayland · Wuo ya site na koodu](../linux.md#gnome-on-wayland)
 
 **Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Chọọ mmelite na **Settings → Preferences → Check for Updates** ma ọ bụ n’ebe ngosi sistemụ. Ị nwekwara ike họrọ **Check GitHub daily for updates**. Mac na Linux AppImage nwere ike ịwụnye mmelite n’ime ngwa ahụ. Jiri aka melite ngwugwu tar.gz.
 
+<a id="quick-start"></a>
+
 ## Malite iji ya
 
-1. Maka nnwale n’enweghị akaụntụ, họrọ **Skip for now**. Pịnye `label Ndewo` wee pịa <kbd>Enter</kbd>. “Ndewo” ga-apụta.
+1. Maka nnwale n’enweghị akaụntụ, họrọ **Skip for now**. Pịnye `label Ndewo` wee pịa <kbd>Enter</kbd>. “Ndewo” ga-apụta. Pịnye `open downloads` iji mepee folda Downloads.
 2. Maka olu ma ọ bụ ajụjụ gbasara ihuenyo, mepee **Settings → Connection**, họrọ ụdị nwere **Voice** ma ọ bụ **Live audio + video**. Gemini 4 Live bụ nhọrọ mbụ na igodo Google AI Studio. Opensky nwekwara ike ịhụ nbanye ChatGPT site na Codex. Họrọ **Continue → Check all permissions**. Na Mac nye **Accessibility** na **Screen Recording** ikike, mepee ngwa ọzọ ma ọ bụrụ na a gwara gị. Nye **Microphone** ikike maka olu. Windows enweghị ike ijikwa windo nwere ikike nchịkwa dị elu. Linux na-enyocha ngwaọrụ desktọpụ.
 3. Họrọ **Start listening** ma ọ bụ **Use text only**. Maka ụdị ederede họrọ **Save changes**. Onye na-eweta ọrụ na ụdị AI na-apụta n’okpuru ebe ntinye. Mepee ogwe na <kbd>Ctrl</kbd> + <kbd>Space</kbd> ma ọ bụ **Show Opensky** n’ebe ngosi sistemụ. Ogwe ahụ na-ezo mgbe ngwa na-arụ ọrụ. Lelee **Preferences** ma ọ bụrụ na ụzọ mkpirisi ejirila.
 
@@ -37,6 +53,8 @@ Na Mac, họrọ **Settings → Permissions → Microphone → Allow**. Ọ bụ
 Mepee **Settings → Connection → Language**. Hapụ **Automatic** ka asụsụ gbanwee ma ọ bụ họrọ Igbo maka iwu mkpirikpi na nzaghachi. Nwalee `Pịgharịa gaa na ala` na ụdị AI na-aghọta Igbo. Iwu ndị dị n’okpuru na-arụ ọrụ na-enweghị AI.
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [Whisper · 12](../benchmarks/whisper.md)
+
+<a id="commands"></a>
 
 ## Iwu nke kọmputa
 
@@ -77,6 +95,26 @@ Na vidiyo Opensky chọtara Instax Mini 13 pink na JB Hi-Fi, mepee nyocha ndị 
 
 [Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
 
+<a id="compare"></a>
+
+## Ntụnyere Opensky na OpenAI Skydive
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| Budata Opensky | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| Họrọ njikọ | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [Ụgwọ](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**Ọ dị m mkpa iji ChatGPT?** Mba. Iwu ndị dị na ngwa ahụ na-arụ ọrụ na-enweghị akaụntụ. Ụfọdụ ọrụ igwe ojii nwere ike ịna-ana ego.
+
+**Enwere m ike iji olu nye iwu na-enweghị ịntanetị?** Ee. Budata ụdị AI na-aghọta onyonyo na Whisper nke na-anụ ọtụtụ asụsụ. Mee ka ha abụọ rụọ ọrụ na kọmputa gị ma gbanyụọ ọrụ igwe ojii nke Ollama. [Ụdị AI n’ime kọmputa](#local)
+
+**Gịnị ka m nwere ike ịgwa Opensky ka o mee?** “Gosi m bọtịnụ e ji emechi ụda igwe okwu.”
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+
+<a id="connections"></a>
+
 ## Họrọ njikọ
 
 | Njikọ | Otu o si arụ ọrụ |
@@ -90,6 +128,8 @@ Na vidiyo Opensky chọtara Instax Mini 13 pink na JB Hi-Fi, mepee nyocha ndị 
 `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 
 Tinye igodo na **Settings → Connection** ma ọ bụ n’ọnọdụ sistemụ tupu mmalite. Njikọ OpenRouter abụọ na-eji otu igodo. Ịgbanwe onye na-eweta ọrụ na-akwụsị ige ntị akpaka. Gbanyụọ ọrụ igwe ojii na [Ollama](https://ollama.com/download), gbaa `ollama pull qwen3-vl:2b-instruct`, họrọ ụdị ahụ na `127.0.0.1:11434`. Na [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) na Mac ma ọ bụ Windows, tinye ụdị na-ahụ onyonyo dịka Qwen4. Gbanyụọ ịkekọrịta netwọk, hapụ API na `127.0.0.1:8080` ma pịa **Refresh**.
+
+<a id="local"></a>
 
 ## Ụdị AI n’ime kọmputa
 
@@ -117,6 +157,8 @@ Gemini Live na MiniCPM Live na-ekekọrịta igwe okwu na ihuenyo mbụ ọbụn
 
 [SECURITY.md](../../SECURITY.md) · [Linux / Omarchy](../linux.md)
 
+<a id="latency"></a>
+
 ## Oge nzaghachi
 
 N’ule, agba azụ si na anụnụ anụnụ ghọọ ọbara ọbara n’etiti okwu. Nzaghachi asatọ niile kwuru ọbara ọbara. Oge etiti maka njikọ na site na ngwụcha okwu ruo arịrịọ mbụ bụ 0.83 na 1.31 s na Gemini 4 Live, 3.47 na 1.16 s na Gemini 3.8 Live nke OpenRouter. Ịpị n’onwe ya esoghị. Gemini nwere oke [otu onyonyo kwa sekọnd](https://aistudio.google.com/docs/live-api/capabilities#sending-video). Nnwale [Skydive](https://learn.chatgpt.com/docs/features/skydive) na-atụ oge ịhụ mgbanwe na ịpị.
@@ -132,6 +174,8 @@ Na M3 Max nwere 48 GB, Whisper dị njikere rịọrọ ịkwaga peeji 369 ms ka
 | Qwen3-VL 8B · Ollama | 4.94 s | 7/7 |
 
 [Opensky](https://saadkamal.github.io/opensky/inside-opensky/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
+
+<a id="costs"></a>
 
 ## Ụgwọ
 
@@ -152,7 +196,11 @@ Opensky bụ n’efu. Iwu kọmputa na ụdị dị n’ime ya enweghị ụgw�
 
 Ọ bụrụ na ndepụta ahụ tọgbọ chakoo, malite sava ma pịa **Refresh**. Ọ bụrụ na **Text only** apụta, nyochaa Whisper na ikike igwe okwu. Na Mac, mepee ngwa ọzọ mgbe e nyere ikike. Na Linux nyochaa ngwaọrụ desktọpụ na ebe ngosi sistemụ, mepee Secret Service ma ọ bụ KWallet iji chekwaa igodo. Kwụsị ma ịpị gaa ebe na-ezighị ezi. Wepụ ụdị AI ndị ọzọ buru ibu ma MiniCPM ghara ibido.
 
+<a id="build-from-source"></a>
+
 ## Wuo ya site na koodu
+
+E ji [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) na Codex wuo ngwa, nnwale na ngwugwu.
 
 Jiri Node.js 24 na npm. Na Linux buru ụzọ wụnye [ngwaọrụ desktọpụ](../linux.md).
 

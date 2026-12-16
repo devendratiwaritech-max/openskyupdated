@@ -1,14 +1,24 @@
-[← Jezici](README.md) · [English](../../README.md)
+[← Jezici](README.md) · hrvatski · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="100%" alt="Opensky"></a>
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
 </p>
 
-# Opensky · hrvatski
+# Opensky — Najbolja alternativa otvorenog koda za OpenAI Skydive
 
-Upravljaj računalom glasom ili pisanim naredbama. Opensky je eksperimentalna alternativa otvorenog koda nadahnuta projektom [OpenAI Skydive](https://openai.com/index/meet-skydive/).
+**Opensky je besplatan AI asistent za macOS, Windows i Linux.** Reci mu ili napiši koje aplikacije da otvori, gdje da klikne i što da upiše u različite prozore. Odaberi [ChatGPT](#connections) putem Codexa ili [Gemini Live](#connections). Za rad bez interneta koristi [Ollama](#local) i [Whisper](#local).
 
-Zamoli Opensky da ti pokaže gumb za isključivanje mikrofona u videopozivu ili da preuzme sliku s prstenovima. Na macOS-u, Windowsu i Linuxu može otvarati aplikacije, klikati, pisati i raditi u više prozora. Projekt je započeo kao pokus da se vidi koliko se javnim API-jima može približiti brzini Skydivea. Aplikacija, testovi i paketi izrađeni su uz GPT-6.3 Astra u Codexu. Sam odabireš model za svoje zahtjeve. [OpenAI Skydive](https://openai.com/index/meet-skydive/) · [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra)
+**[Preuzimanje i instalacija](#download)** · [Demonstracija · 33 s](https://saadkamal.github.io/opensky/#demo) · [Prvo pokretanje](#quick-start) · [Usporedba aplikacija Opensky i OpenAI Skydive](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Demonstracija · 33 s"></a>
+</p>
+
+**„Možeš li mi pokazati recenzije?”** Opensky primjećuje da se jedina recenzija na stranici ružičastog fotoaparata odnosi na bijeli model.
+
+[Odabir veze](#connections) · [Lokalni modeli](#local) · [Kašnjenje i arhitektura](#latency) · [Troškovi](#costs) · [Izgradnja iz izvornog koda](#build-from-source)
+
+<a id="download"></a>
 
 ## Preuzimanje i instalacija
 
@@ -24,7 +34,9 @@ Zamoli Opensky da ti pokaže gumb za isključivanje mikrofona u videopozivu ili 
 
 Provjeri ažuriranja u **Settings → Preferences → Check for Updates** ili iz područja obavijesti. Možeš uključiti dnevnu provjeru na GitHubu. Instalacija iz aplikacije radi na macOS-u i s Linux AppImageom. Arhivu `tar.gz` ažuriraj ručno.
 
-Datoteke za macOS i Windows digitalno su potpisane. Apple je potvrdio aplikaciju za Mac i sliku diska svojim sustavom notarizacije. Na Linuxu, instalirajte alat X11 ispod ili slijedite Omarchy vodič za eksperimentalnu podršku Hyprland s jednim aktivnim prikazom. Ostali Wayland desktopovi nisu podržani. `xdotool` (X11) · [Omarchy / Hyprland](../linux.md)
+Datoteke za macOS i Windows digitalno su potpisane. Apple je potvrdio aplikaciju za Mac i sliku diska svojim sustavom notarizacije. Za X11 instaliraj `xdotool`. Na sustavu Omarchy s Hyprlandom ostavi aktivan samo jedan zaslon. [Omarchy / Hyprland](../linux.md)
+
+[GNOME / Wayland · Izgradnja iz izvornog koda](../linux.md#gnome-on-wayland)
 
 ## Demonstracija
 
@@ -36,9 +48,11 @@ U demonstraciji Opensky pronalazi ružičasti Instax Mini 13 u trgovini JB Hi-Fi
 
 [Druga demonstracija · 3:40 · 2048 → LibreOffice → Excalidraw → pozadina](https://saadkamal.github.io/opensky/#stargazing)
 
+<a id="quick-start"></a>
+
 ## Prvo pokretanje
 
-Za probu bez računa odaberi **Skip for now**, upiši `label Bok` i pritisni <kbd>Enter</kbd>. Nakratko ćeš vidjeti pozdrav.
+Za probu bez računa odaberi **Skip for now**, upiši `label Bok` i pritisni <kbd>Enter</kbd>. Nakratko ćeš vidjeti pozdrav. Upiši `open downloads` za otvaranje mape s preuzetim datotekama.
 
 1. **Connection** — Odaberi pružatelja i model tijekom postavljanja ili u **Settings**. Opensky može prepoznati postojeće postavke ili prijavu na ChatGPT putem Codexa. Bez postavki prvo nudi Gemini 4 Live. Za govor potraži **Voice** ili **Live audio + video**.
 2. **Continue → Check all permissions** — Na Macu dopusti **Accessibility** i **Screen Recording**. Ponovno pokreni Opensky ako sustav to zatraži. Za govor dopusti **Microphone**. Na Windowsu Opensky ne upravlja prozorima s povišenim ovlastima. Na Linuxu provjerava potrebne alate.
@@ -85,6 +99,26 @@ Duže zahtjeve zavise od modela. Za offline govor koristite višejezični Whispe
 
 Ovi snimci prikazuju primjerične podatke o macOS-u. Provjera dozvola se razlikuje po operativnom sustavu. [Preferences](../screenshots/preferences.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 
+<a id="compare"></a>
+
+## Usporedba aplikacija Opensky i OpenAI Skydive
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| Preuzimanje i instalacija | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| Odabir veze | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [Troškovi](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**Treba li mi ChatGPT?** Ne. Ugrađene naredbe rade bez računa. Usluge u oblaku mogu se dodatno naplaćivati.
+
+**Mogu li davati glasovne naredbe bez interneta?** Da. Preuzmi model za prepoznavanje slika i višejezičnu inačicu Whispera. Pokreni oba na svom računalu i isključi funkcije u oblaku u aplikaciji Ollama. [Lokalni modeli](#local)
+
+**Što mogu zatražiti od aplikacije Opensky?** „Pokaži mi gumb za isključivanje mikrofona.”
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+
+<a id="connections"></a>
+
 ## Odabir veze
 
 **Settings → Connection** — Gemini Live je korisno kada se ekran mijenja dok govorite. Ako je Codex već potpisan na ChatGPT-u, glasovni model može koristiti dopust plana bez odvojenih API kredita. Izaberite lokalnu opciju nakon preuzimanja modela kako biste radili offline.
@@ -99,7 +133,7 @@ Ovi snimci prikazuju primjerične podatke o macOS-u. Provjera dozvola se razliku
 | OpenRouter API | Šalje tekst ili glasovnu snimku sa slikom zaslona. Odaberi model koji podržava slike i pozive alata. Za glasovne naredbe potraži oznaku **Voice**. `google/gemini-4-neon` · [Katalog modela](https://openrouter.ai/models) |
 | Ollama | Koristi lokalno instaliran model koji prepoznaje slike. [Whisper](../local.md#add-voice-with-whisper) · [Ollama](https://ollama.com/) |
 | MonstarX Studio | Koristi model za obradu slika učitan u aplikaciji Studio na istom računalu. [Whisper](../local.md#add-voice-with-whisper) · [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) |
-| MiniCPM Live | Eksperimentalno obrađuje zvuk s mikrofona i sliku zaslona na računalu. Odgovara tekstom bez dodatnog modela ili API ključa. [MiniCPM Live](../local.md#minicpm-live) |
+| MiniCPM Live | Lokalno obrađuje zvuk s mikrofona i sliku zaslona. Odgovara tekstom bez dodatnog modela ili API ključa. [MiniCPM Live](../local.md#minicpm-live) |
 
 - **ChatGPT** — Opensky drži Codex spremnim između zahtjeva. Uz modele poput GPT-6.3 Astra postavke **Fast** i **Ultrafast** skraćuju stanku za prepoznavanje kraja naredbe s 360 na 260 ms, ali mogu brže potrošiti kvotu. Ako često zastaneš usred rečenice, odaberi **Use Codex settings**. Ako zahtjev ne uspije, Opensky neće automatski prijeći na naplatu putem API-ja.
 - **Gemini Live** — Gumbom mikrofona pokrećeš dijeljenje zvuka i zaslona. Gumb **Stop** prekida oba prijenosa. U tekstnom načinu rada slike se šalju na zahtjev, a odgovori se pojavljuju na traci.
@@ -107,13 +141,15 @@ Ovi snimci prikazuju primjerične podatke o macOS-u. Provjera dozvola se razliku
 - **Vercel AI Gateway** — U **Settings → Connection** zalijepi API ključ i odaberi model koji prihvaća slike i pozive alata. Za govor pokreni Whisper i klikni **Refresh**. Zvuk ostaje na računalu. Kada je model potreban, Vercel i odabrani pružatelj dobivaju prijepis i snimke zaslona. `provider/model` · **Refresh** · [Gemini 4 Neon Fast](https://vercel.com/ai-gateway/models/google/gemini-4-neon-fast)
 - Zalijepi API ključ u **Settings** ili postavi odgovarajuću varijablu okoline prije pokretanja. Obje opcije OpenRouter koriste isti ključ. Promjenom pružatelja prekida se automatsko slušanje. `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 
+<a id="local"></a>
+
 ## Lokalni modeli
 
 Prvo preuzmi datoteke modela. Lokalne usluge rade odvojeno od Opensky-ja i mogu raditi bez interneta ili API pristojbi nakon postavljanja. Opensky se povezuje s lokalnim strojem i ne prelazi na pružatelja cloud-a ako lokalni server ne uspije. [Potpuni lokalni vodič za postavljanje](../local.md)
 
 - **Ollama** — Pokreni Ollama i isključi njegove funkcije u oblaku. Preuzmi model koji prihvaća slike, odaberi ga u **Settings → Connection → Ollama** i spremi postavke. `ollama pull qwen3-vl:2b-instruct` · `127.0.0.1:11434`
 - **MonstarX Studio** — U MonstarX Studio na Macu ili Windowsu učitaj model koji prihvaća slike, primjerice 4-bitni Qwen4 35B-A3B. Ostavi mrežno dijeljenje isključeno. Nakon promjene modela u Openskyju klikni **Refresh**. Za slike u Studiju 0.6.0 isključi **Memory Saver**. `127.0.0.1:8080`
-- **Whisper** — Naredbe ispod izgrađuju whisper.cpp i preuzimaju višejezični model `base` (148 MB). Model `small` zauzima 488 MB. Potrebni su Node.js 22.18 ili noviji, CMake, C++ alati, curl i tar. Poslužitelj je testiran na Apple Siliconu. Izdanja za Windows i Linux su eksperimentalna. `127.0.0.1:8178`
+- **Whisper** — Naredbe ispod izgrađuju whisper.cpp i preuzimaju višejezični model `base` (148 MB). Model `small` zauzima 488 MB. Potrebni su Node.js 22.18 ili noviji, CMake, C++ alati, curl i tar. Poslužitelj je testiran na Apple Siliconu. Pomoćne poslužitelje za Windows i Linux još treba testirati. `127.0.0.1:8178`
 
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
@@ -130,6 +166,8 @@ Ostavi poslužitelj pokrenut. U **Settings → Connection** odaberi Ollama, Mons
 npm run setup:opensky -- minicpm
 npm run opensky -- minicpm --memory-saver
 ```
+
+<a id="latency"></a>
 
 ## Kašnjenje i arhitektura
 
@@ -158,6 +196,8 @@ Sljedeći testovi tražili su od modela vida da ukazuju na sedam kontrola. Vrije
 
 U drugom je testu MiniCPM Live prepoznao novu boju u svih šest pokušaja s učitanim modelom. Medijan do tekstnog odgovora bio je 1,31 s. U zasebnoj sesiji **Memory Saver** smanjio je najveću izmjerenu potrošnju memorije poslužitelja s 11,47 na 9,89 GiB. [Brzina i preciznost lokalnih modela](../latency.md#local-models) · [Izvorni rezultati](../benchmarks/)
 
+<a id="costs"></a>
+
 ## Troškovi
 
 Opensky je besplatan. Ugrađene naredbe i lokalni modeli nemaju API naknade. ChatGPT troši tvoju kvotu za Codex. Procjene u američkim dolarima polaze od 30 glasovnih naredbi od šest sekundi po satu, jedne radnje i naknadnog zahtjeva po naredbi te nove sesije nakon svake tri naredbe.
@@ -182,7 +222,11 @@ Oba retka Gemini Live računaju istih 30 naredbi. Račun ovisi o tome koliko dug
 
 <a name="build-from-source"></a>
 
+<a id="build-from-source"></a>
+
 ## Izgradnja iz izvornog koda
+
+Aplikacija, testovi i paketi izrađeni su uz [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) u Codexu.
 
 Koristite Node.js 24 i npm. Na Linuxu, prvo instaliraj desktop alate. [Linux vodič](../linux.md)
 

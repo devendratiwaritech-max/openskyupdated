@@ -84,7 +84,7 @@ const desktop = String.raw`
 import os, sys
 from types import SimpleNamespace as NS
 scene = os.environ['SCENE']
-pid = os.getppid() + 1
+pid = os.getppid() + (2 if scene == 'replaced' else 1)
 window = NS(id=17, get_wm_class=lambda: ('demo', 'Demo'))
 window.get_property = lambda *args: NS(value=[pid])
 backdrop = NS(get_property=lambda *args: NS(value=[17]))
@@ -151,14 +151,18 @@ fake_bus = NS(call_blocking=invoke)
 sys.modules['dbus'] = NS(SessionBus=lambda: fake_bus, bus=NS(BusConnection=lambda _: fake_bus))
 `;
 
-const python = process.platform === "win32" ? "python" : "python3";
-const skip =
-  spawnSync(python, ["-I", "-c", "pass"]).status !== 0 &&
-  "Python 3 unavailable";
+// Resolve the interpreter once. A fresh Windows launcher per helper changes
+// getppid() and can write warnings to the fixture's invocation log on stderr.
+const probe = spawnSync(
+  process.platform === "win32" ? "python" : "python3",
+  ["-I", "-c", "import json, sys; print(json.dumps(sys.executable))"],
+  { encoding: "utf8" },
+);
+const python = probe.status === 0 ? JSON.parse(probe.stdout) : null;
 
 test(
   "Linux filters the focused tree, rechecks the live hit and invokes a button once",
-  { skip },
+  { skip: !python && "Python 3 unavailable" },
   async () => {
     let scene = "normal";
     const calls = [],
@@ -223,6 +227,7 @@ test(
       "overlay",
       "ambiguous",
       "self",
+      "replaced",
       "moved",
       "disabled",
       "renamed",

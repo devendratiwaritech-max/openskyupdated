@@ -1,14 +1,22 @@
-[← Valodas](README.md) · [English](../../README.md)
+[← Valodas](README.md) · Latviešu · [English](../../README.md)
 
-[![Opensky](../banner.png)](https://saadkamal.github.io/opensky/)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+</p>
 
-# Opensky · Latviešu
+# Opensky — Labākā atvērtā pirmkoda alternatīva OpenAI Skydive
 
-Vadiet datoru ar balsi vai rakstiskām komandām. Opensky ir eksperimentāla atvērtā pirmkoda alternatīva, kas tapusi, iedvesmojoties no [OpenAI Skydive](https://openai.com/index/meet-skydive/).
+**Opensky ir bezmaksas mākslīgā intelekta palīgs macOS, Windows un Linux datoriem.** Ar balsi vai tekstu lūdziet atvērt lietotnes, noklikšķināt uz pogām vai ievadīt tekstu dažādos logos. Izmantojiet [ChatGPT](#models) ar Codex starpniecību vai izvēlieties [Gemini Live](#models). Bezsaistē izmantojiet [Ollama](#local) un [Whisper](#local).
 
-Palūdziet Opensky parādīt videozvana mikrofona izslēgšanas pogu vai lejupielādēt attēlu ar gredzeniem. macOS, Windows un Linux vidē programma var atvērt lietotnes, klikšķināt, rakstīt un darboties vairākos logos. Projekts sākās kā mēģinājums noskaidrot, cik tuvu Skydive demonstrācijas ātrumam var pietuvoties ar publiskām API. Lietotne, testi un pakotnes veidotas programmā Codex ar [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra). Modeli saviem pieprasījumiem izvēlaties pats.
+**[Lejupielāde](#install)** · [Iepirkšanās ar balss komandām · 33 s](https://saadkamal.github.io/opensky/#demo) · [Pirmie soļi](#start) · [Opensky un OpenAI Skydive salīdzinājums](#compare)
 
-[Lejupielāde](#install) · [Pirmie soļi](#start) · [Vietējās komandas](#commands) · [Savienojumi un modeļi](#models) · [Darbs bezsaistē](#local) · [Cik ātri reaģē Opensky?](#latency) · [Izmaksas](#cost) · [Palaišana no pirmkoda](#build-from-source)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Iepirkšanās ar balss komandām · 33 s"></a>
+</p>
+
+**“Vai vari parādīt atsauksmes?”** Opensky pamana, ka vienīgā atsauksme rozā fotoaparāta lapā ir par balto modeli.
+
+[Vietējās komandas](#commands) · [Savienojumi un modeļi](#models) · [Darbs bezsaistē](#local) · [Cik ātri reaģē Opensky?](#latency) · [Izmaksas](#cost) · [Palaišana no pirmkoda](#build-from-source)
 
 <a id="install"></a>
 
@@ -22,7 +30,9 @@ Palūdziet Opensky parādīt videozvana mikrofona izslēgšanas pogu vai lejupie
 | Windows · x64 | [**Setup.exe**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Windows vidē palaidiet `Setup.exe`. Ja izmantojat ZIP, izpakojiet visu mapi un palaidiet `Opensky.exe`. |
 | Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | **AppImage** · `chmod +x Opensky-0.7.0-linux-x64.AppImage` → `./Opensky-0.7.0-linux-x64.AppImage` · **tar.gz** · Linux vidē instalējiet nepieciešamos rīkus, izpakojiet arhīvu un palaidiet `./opensky`. |
 
-Mac un Windows lejupielādes ir digitāli parakstītas. Apple ir pārbaudījis un apstiprinājis Mac lietotni un diska attēlu. X11 vidē instalējiet `xdotool`. Eksperimentālajam Hyprland atbalstam nepieciešams tikai viens aktīvs ekrāns. [Omarchy / Hyprland](../linux.md)
+Mac un Windows lejupielādes ir digitāli parakstītas. Apple ir pārbaudījis un apstiprinājis Mac lietotni un diska attēlu. X11 vidē instalējiet `xdotool`. Lietojot Hyprland, atstāj aktīvu tikai vienu ekrānu. [Omarchy / Hyprland](../linux.md)
+
+[GNOME / Wayland · Palaišana no pirmkoda](../linux.md#gnome-on-wayland)
 
 Windows, Mac un Linux AppImage versijā izvēlieties **Check for Updates** sistēmas teknē vai sadaļā **Settings → Preferences**. Pēc izvēles pārbaudi GitHub var veikt ik dienu. Arhīvs tar.gz jāatjaunina manuāli.
 
@@ -46,7 +56,7 @@ Demonstrācijā Opensky atrod rozā Instax Mini 13 veikalā JB Hi-Fi, atver atsa
 
 ## Pirmie soļi
 
-Lai izmēģinātu bez konta, izvēlieties **Skip for now**, ierakstiet `label Sveiki` un nospiediet <kbd>Enter</kbd>. Ekrānā īslaicīgi parādīsies sveiciens.
+Lai izmēģinātu bez konta, izvēlieties **Skip for now**, ierakstiet `label Sveiki` un nospiediet <kbd>Enter</kbd>. Ekrānā īslaicīgi parādīsies sveiciens. Lai atvērtu lejupielāžu mapi, ierakstiet `open downloads`.
 
 1. **Settings → Connection**. Ja ir Google AI Studio atslēga, pirmā izvēle ir Gemini 4 Live. Opensky atpazīst arī ChatGPT sesiju programmā Codex. Balss vadībai meklējiet **Voice** vai **Live audio + video**.
 2. **Continue → Check all permissions**. Sadaļā **Permissions** pārbaudiet atļaujas **Desktop control** (Mac datorā **Accessibility**) un **Screen capture**. Atļauja **Microphone** vajadzīga tikai balss komandām. Mākoņpakalpojumu sniedzēji var saņemt ekrānuzņēmumus un mikrofona skaņu. Mac datorā pēc pieprasījuma palaidiet lietotni atkārtoti. Windows vidē nevar vadīt logus ar administratora tiesībām. Linux vidē Opensky pārbauda nepieciešamos rīkus.
@@ -91,6 +101,24 @@ Vispirms pārtrauciet kopīgošanu ar **Stop**. Ievadiet pa vienai komandai. Atp
 
 Izmēģiniet arī šīs komandas angļu valodā. [`open downloads` · `next tab` · `zoom in` · `a little more`](../commands.md)
 
+<a id="compare"></a>
+
+## Opensky un OpenAI Skydive salīdzinājums
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| Lejupielāde | [macOS · Windows · Linux](#install) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| Savienojumi un modeļi | [ChatGPT · Gemini Live · OpenRouter](#models) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [Izmaksas](#cost) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**Vai vajadzīgs ChatGPT?** Nē. Iebūvētās komandas darbojas bez konta. Par mākoņpakalpojumiem var būt jāmaksā atsevišķi.
+
+**Vai balss vadība darbojas bez interneta?** Jā. Lejupielādē modeli, kas saprot attēlus, un Whisper daudzvalodu versiju. Palaid abus savā datorā un izslēdz Ollama mākoņa funkcijas. [Darbs bezsaistē](#local)
+
+**Ko varu lūgt Opensky?** “Parādi mikrofona izslēgšanas pogu.”
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+
 <a id="models"></a>
 
 ## Savienojumi un modeļi
@@ -123,7 +151,7 @@ ollama pull qwen3-vl:2b-instruct
 
 **MonstarX Studio**. Mac vai Windows vidē ielādējiet attēlu modeli, izslēdziet kopīgošanu tīklā un Opensky nospiediet **Refresh**. Studio 0.6.0 attēliem izslēdziet **Memory Saver**. Jaunākā pirmkoda 10 GB profils atbalsta attēlus ar saderīgiem Qwen4 svariem. 5 GB profils ir tikai tekstam.
 
-**Whisper**. Daudzvalodu modelim `base` (148 MB) vajag Node.js 24, CMake, C++ rīkus, curl un tar. Studio skriptus pārbaudīju Apple Silicon datorā. Windows un Linux atbalsts ir eksperimentāls.
+**Whisper**. Daudzvalodu modelim `base` (148 MB) vajag Node.js 24, CMake, C++ rīkus, curl un tar. Studio skriptus pārbaudīju Apple Silicon datorā. Palīgserveri vēl jāpārbauda operētājsistēmās Windows un Linux.
 
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
@@ -197,6 +225,8 @@ Abās Gemini Live rindās atšķiras tikai ekrāna un mikrofona kopīgošanas il
 <a id="build-from-source"></a>
 
 ## Palaišana no pirmkoda
+
+Lietotne, testi un pakotnes veidotas programmā Codex ar [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra).
 
 Izmantojiet Node.js 24 un npm. Linux vidē vispirms instalējiet darbvirsmas rīkus.
 

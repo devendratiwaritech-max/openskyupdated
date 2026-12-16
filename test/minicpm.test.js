@@ -86,3 +86,17 @@ test("MiniCPM delivers consecutive response.done turns without response_id and r
     client.close();
   }
 });
+
+test("MiniCPM preserves whitespace between caption deltas without repeating a partial caption", async (t) => {
+  const { client, ws, done } = await connected();
+  t.after(() => client.close());
+  for (const text of ["Hello", " ", "world", "\n", "Next line"])
+    ws.receive({ type: "response.output.delta", response_id: "r1", text });
+  ws.receive({
+    type: "response.done",
+    response_id: "r1",
+    text: "Hello world\nNext line",
+  });
+
+  assert.deepEqual(done, ["Hello", "Hello world", "Hello world\nNext line"]);
+});

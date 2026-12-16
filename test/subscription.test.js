@@ -240,6 +240,31 @@ function withWhisper(recognize, Transport = VisionOnly) {
   };
   return { bot, events, signals, push };
 }
+test("ChatGPT reports a local Whisper deadline without starting another request", async () => {
+  const { bot, events, signals, push } = withWhisper(() => {
+    throw new DOMException("deadline", "TimeoutError");
+  });
+  await bot.voiceReady();
+  bot.tr = (_, { seconds }) => "Whisper: " + seconds;
+  push(10, true);
+  push(13);
+  await tick();
+  assert.equal(signals.length, 1);
+  assert.deepEqual(events, ["Whisper: 30"]);
+  assert(!bot.server.messages.some((m) => m.method === "turn/start"));
+});
+
+test("a locally transcribed workflow bypasses the model turn", async () => {
+  const { bot, events } = withWhisper(() => "List workflows.");
+  bot.workflow = async (text) => {
+    assert.equal(text, "List workflows");
+    return "No saved workflows";
+  };
+  await bot.ask(null, "data:audio/wav;base64,AA==");
+  assert.deepEqual(events, ["No saved workflows"]);
+  assert(!bot.server.messages.some((m) => m.method === "turn/start"));
+});
+
 test("ChatGPT can mark a locally transcribed target without a frame or model turn", async () => {
   const { bot, events } = withWhisper(() => "Point to the Play button.");
   bot.point = async (text) => text === "Point to the Play button";
@@ -249,13 +274,20 @@ test("ChatGPT can mark a locally transcribed target without a frame or model tur
 });
 
 test("a vision-only ChatGPT connection can navigate by voice without a screenshot or model turn", async () => {
-  const { bot, events, signals, push } = withWhisper(
-    (n) => ["Scroll down.", "A little more.", "New tab."][n - 1],
-  );
+  const lines = [
+    "Scroll down.",
+    "A little more.",
+    "New tab.",
+    "Press the left arrow key.",
+    "Press right arrow.",
+    "Press the up arrow.",
+    "Press down arrow key.",
+  ];
+  const { bot, events, signals, push } = withWhisper((n) => lines[n - 1]);
   await bot.voiceReady();
   assert.equal(bot.hasAudio, false);
   assert.equal(bot.rate, 16000);
-  for (let i = 1; i <= 3; i++) {
+  for (let i = 1; i <= lines.length; i++) {
     push(10, true);
     push(12);
     await tick();
@@ -268,6 +300,10 @@ test("a vision-only ChatGPT connection can navigate by voice without a screensho
     [{ action: "scroll", dy: 600 }],
     [{ action: "scroll", dy: 200 }],
     [{ action: "press", text: "primary+t" }],
+    [{ action: "press", text: "left" }],
+    [{ action: "press", text: "right" }],
+    [{ action: "press", text: "up" }],
+    [{ action: "press", text: "down" }],
   ]);
   assert(!events.includes("frame"));
   assert(!bot.server.messages.some((m) => m.method === "turn/start"));
@@ -277,6 +313,8 @@ test("other Whisper commands go to ChatGPT as text with a fresh frame, even on a
     "Click",
     "Type hello",
     "Press enter",
+    "Press shift+up",
+    "Press the left arrow twice",
     "Scroll down and stop at the map",
   ]) {
     const { bot, events, push } = withWhisper(() => text, Mock);
@@ -407,4 +445,12 @@ test("Fast requires an advertised tier and explicit selection", async () => {
     assert.equal(bot.server.messages.at(-1).p.serviceTierForTurn, expected);
     assert.equal(bot.speech.pauseBlocks, expected ? 13 : 18);
   }
+});
+
+test("ChatGPT routes numbered Whisper commands locally", async () => {
+  const { bot, events } = withWhisper(() => "Show numbers.");
+  bot.numbers = async (text) => "Local: " + text;
+  await bot.ask(null, "data:audio/wav;base64,AA==");
+  assert.deepEqual(events, ["Local: Show numbers"]);
+  assert(!bot.server.messages.some((m) => m.method === "turn/start"));
 });

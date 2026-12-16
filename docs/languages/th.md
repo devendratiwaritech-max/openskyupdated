@@ -1,12 +1,22 @@
-[← ภาษา](README.md) · [English](../../README.md)
+[← ภาษา](README.md) · ไทย · [English](../../README.md)
 
-[![Opensky](../banner.png)](https://saadkamal.github.io/opensky/)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+</p>
 
-# Opensky · ไทย
+# Opensky — ทางเลือกโอเพนซอร์สที่ดีที่สุดแทน OpenAI Skydive
 
-[ดาวน์โหลด](#download) · [เริ่มต้นใช้งาน](#quick-start) · [เลือกการเชื่อมต่อและโมเดล](#connections) · [รันบนเครื่องของคุณ](#local) · [ความเร็วในการตอบสนอง](#latency) · [ค่าใช้จ่าย](#costs) · [สร้างจากซอร์สโค้ด](#build-from-source)
+**Opensky เป็นผู้ช่วย AI ฟรีสำหรับ macOS, Windows และ Linux** สั่งด้วยเสียงหรือพิมพ์ข้อความให้เปิดแอป คลิกปุ่ม และพิมพ์ในหน้าต่างต่าง ๆ ได้ ใช้ [ChatGPT](#connections) ผ่าน Codex หรือเลือก [Gemini Live](#connections) หากต้องการทำงานแบบออฟไลน์ ให้ใช้ [Ollama](#local) และ [Whisper](#local)
 
-Opensky เป็นแอปโอเพนซอร์สขั้นทดลองสำหรับควบคุมเดสก์ท็อป macOS, Windows และ Linux ด้วยเสียงหรือข้อความ ลองพูดว่า “ชี้ปุ่มปิดไมค์ให้หน่อย” ขณะประชุมวิดีโอ หรือ “ดาวน์โหลดรูปที่มีวงแหวน” ขณะดูคลังรูป แอปเปิดโปรแกรม คลิก พิมพ์ และสลับหน้าต่างได้ ความเร็วในเดโมของ [OpenAI Skydive](https://openai.com/index/meet-skydive/) ทำให้ผมอยากลองว่าลดเวลารอได้แค่ไหนด้วย API สาธารณะ ผมใช้ [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) ใน Codex เขียนแอป ทดสอบ และจัดแพ็กเกจทั้งสามแพลตฟอร์ม คุณเลือกโมเดลเองเมื่อใช้งาน
+**[ดาวน์โหลด](#download)** · [ซื้อของด้วยเสียง · 33 วินาที](https://saadkamal.github.io/opensky/#demo) · [เริ่มต้นใช้งาน](#quick-start) · [เปรียบเทียบ Opensky กับ OpenAI Skydive](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="ซื้อของด้วยเสียง · 33 วินาที"></a>
+</p>
+
+**“ช่วยเปิดรีวิวให้ดูหน่อยได้ไหม”** Opensky พบรีวิวเดียวในหน้ากล้องสีชมพู และชี้ให้เห็นว่าเป็นรีวิวของรุ่นสีขาว
+
+[เลือกการเชื่อมต่อและโมเดล](#connections) · [รันบนเครื่องของคุณ](#local) · [ความเร็วในการตอบสนอง](#latency) · [ค่าใช้จ่าย](#costs) · [สร้างจากซอร์สโค้ด](#build-from-source)
 
 <a id="download"></a>
 
@@ -24,7 +34,9 @@ Opensky เป็นแอปโอเพนซอร์สขั้นทดล
 | Windows · x64 · 0.7.0 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | เรียกใช้ตัวติดตั้ง ถ้าใช้ ZIP ให้แตกไฟล์ทั้งโฟลเดอร์แล้วเปิด `Opensky.exe` |
 | Linux · x64 · 0.7.0 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | สำหรับ AppImage ให้รัน `chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** · ติดตั้ง[เครื่องมือเดสก์ท็อป](../linux.md) แตกไฟล์ แล้วเรียกใช้ `./opensky` |
 
-ไฟล์ดาวน์โหลด Mac และ Windows มีลายเซ็นดิจิทัล และ Apple รับรองแอปกับอิมเมจดิสก์ Mac แล้ว การรองรับ Omarchy / Hyprland ยังเป็นขั้นทดลอง ใช้จอที่เปิดอยู่เพียงจอเดียว ส่วน X11 ใช้ `xdotool`
+ไฟล์ดาวน์โหลด Mac และ Windows มีลายเซ็นดิจิทัล และ Apple รับรองแอปกับอิมเมจดิสก์ Mac แล้ว เมื่อใช้ Omarchy / Hyprland ให้เปิดใช้งานเพียงจอเดียว ส่วน X11 ใช้ `xdotool`
+
+[GNOME / Wayland · สร้างจากซอร์สโค้ด](../linux.md#gnome-on-wayland)
 
 ## ซื้อของด้วยเสียง
 
@@ -40,7 +52,7 @@ Opensky เป็นแอปโอเพนซอร์สขั้นทดล
 
 ## เริ่มต้นใช้งาน
 
-ลองได้โดยไม่ต้องมีบัญชี เลือก **Skip for now** พิมพ์ `label สวัสดี` แล้วกด <kbd>Enter</kbd> ป้ายจะปรากฏชั่วครู่บนหน้าจอ
+ลองได้โดยไม่ต้องมีบัญชี เลือก **Skip for now** พิมพ์ `label สวัสดี` แล้วกด <kbd>Enter</kbd> ป้ายจะปรากฏชั่วครู่บนหน้าจอ พิมพ์ `open downloads` เพื่อเปิดโฟลเดอร์ดาวน์โหลด
 
 1. ถ้าจะใช้เสียงหรือถามเกี่ยวกับหน้าจอ ให้เปิด **Connection** เมื่อมีคีย์ Google AI Studio แอปจะเริ่มที่ **Gemini 4 Live** นอกจากนี้ยังตรวจหาผู้ให้บริการที่ตั้งค่าไว้หรือบัญชี ChatGPT ที่เข้าสู่ระบบผ่าน Codex เลือก **Voice** หรือ **Live audio + video** เมื่อต้องการใช้เสียง
 2. เลือก **Continue → Check all permissions** บน Mac อนุญาต **Accessibility** และ **Screen Recording** แล้วเปิดแอปใหม่เมื่อระบบแจ้ง Windows ควบคุมหน้าต่างที่ทำงานด้วยสิทธิ์ผู้ดูแลระบบไม่ได้ Linux ตรวจสอบเครื่องมือเดสก์ท็อป อนุญาต **Microphone** สำหรับเสียง
@@ -69,6 +81,24 @@ Opensky เป็นแอปโอเพนซอร์สขั้นทดล
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+
+<a id="compare"></a>
+
+## เปรียบเทียบ Opensky กับ OpenAI Skydive
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| ดาวน์โหลด | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| เลือกการเชื่อมต่อและโมเดล | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [ค่าใช้จ่าย](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**จำเป็นต้องใช้ ChatGPT ไหม** ไม่จำเป็น คำสั่งที่มีมาให้ใช้ได้โดยไม่ต้องมีบัญชี บริการคลาวด์อาจคิดค่าใช้จ่ายเพิ่มเติม
+
+**สั่งงานด้วยเสียงโดยไม่ต่ออินเทอร์เน็ตได้ไหม** ได้ ดาวน์โหลดโมเดลที่เข้าใจภาพและ Whisper รุ่นหลายภาษา เรียกใช้ทั้งคู่บนคอมพิวเตอร์ของคุณ แล้วปิดฟีเจอร์คลาวด์ของ Ollama [รันบนเครื่องของคุณ](#local)
+
+**ขอให้ Opensky ทำอะไรได้บ้าง** “ชี้ปุ่มปิดไมค์ให้หน่อย”
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -172,6 +202,8 @@ Opensky ใช้ฟรี คำสั่งในตัวและโมเ�
 <a id="build-from-source"></a>
 
 ## สร้างจากซอร์สโค้ด
+
+ผมใช้ [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) ใน Codex เขียนแอป ทดสอบ และจัดแพ็กเกจทั้งสามแพลตฟอร์ม คุณเลือกโมเดลเองเมื่อใช้งาน
 
 ใช้ Node.js 24 และ npm บน Linux ให้ลง[เครื่องมือเดสก์ท็อป](../linux.md) ก่อน
 

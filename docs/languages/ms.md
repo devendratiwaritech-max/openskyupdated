@@ -1,12 +1,22 @@
-[← Bahasa](README.md) · [English](../../README.md)
+[← Bahasa](README.md) · Bahasa Melayu · [English](../../README.md)
 
-[![Opensky](../banner.png)](https://saadkamal.github.io/opensky/)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+</p>
 
-# Opensky · Bahasa Melayu
+# Opensky — Alternatif sumber terbuka terbaik untuk OpenAI Skydive
 
-[Muat turun](#download) · [Permulaan pantas](#quick-start) · [Pilih sambungan dan model](#connections) · [Jalankan secara setempat](#local) · [Kelajuan tindak balas](#latency) · [Kos penggunaan](#costs) · [Bina daripada kod sumber](#build-from-source)
+**Opensky ialah ejen AI desktop percuma untuk macOS, Windows dan Linux.** Gunakan suara atau teks untuk memintanya membuka aplikasi, mengklik butang dan menaip dalam tetingkap yang berbeza. Gunakan [ChatGPT](#connections) melalui Codex atau pilih [Gemini Live](#connections). Untuk bekerja di luar talian, gunakan [Ollama](#local) dan [Whisper](#local).
 
-Opensky ialah aplikasi sumber terbuka eksperimen untuk mengawal meja kerja macOS, Windows dan Linux dengan suara atau teks. Minta “Tunjukkan butang senyap” semasa panggilan video atau “Muat turun gambar yang ada cincin” ketika melayari galeri. Opensky boleh membuka aplikasi, mengklik, menaip dan bekerja merentas tetingkap. Projek ini mendapat ilham daripada kelajuan demo [OpenAI Skydive](https://openai.com/index/meet-skydive/) dan menguji apa yang boleh dicapai dengan API awam. Aplikasi, ujian dan pakej tiga platform dibangunkan dengan [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) dalam Codex. Anda memilih model ketika menggunakannya.
+**[Muat turun](#download)** · [Membeli-belah dengan suara · 33 s](https://saadkamal.github.io/opensky/#demo) · [Permulaan pantas](#quick-start) · [Perbandingan Opensky dengan OpenAI Skydive](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Membeli-belah dengan suara · 33 s"></a>
+</p>
+
+**“Boleh tunjukkan ulasan pembeli?”** Opensky mendapati bahawa satu-satunya ulasan pada halaman kamera merah jambu adalah untuk model putih.
+
+[Pilih sambungan dan model](#connections) · [Jalankan secara setempat](#local) · [Kelajuan tindak balas](#latency) · [Kos penggunaan](#costs) · [Bina daripada kod sumber](#build-from-source)
 
 <a id="download"></a>
 
@@ -24,7 +34,9 @@ Semak melalui **Settings → Preferences → Check for Updates** atau dulang sis
 | Windows · x64 · 0.7.0 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Jalankan pemasang. Jika menggunakan ZIP, ekstrak seluruh folder lalu buka `Opensky.exe`. |
 | Linux · x64 · 0.7.0 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | Untuk AppImage `chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** · Pasang [alatan meja kerja](../linux.md), ekstrak arkib dan jalankan `./opensky`. |
 
-Pakej Mac dan Windows telah ditandatangani. Apple juga mengesahkan aplikasi dan imej cakera Mac melalui proses notari. Sokongan Omarchy / Hyprland masih dalam percubaan dan memerlukan satu paparan aktif. X11 menggunakan `xdotool`.
+Pakej Mac dan Windows telah ditandatangani. Apple juga mengesahkan aplikasi dan imej cakera Mac melalui proses notari. Aktifkan satu paparan sahaja apabila menggunakan Omarchy / Hyprland. X11 menggunakan `xdotool`.
+
+[GNOME / Wayland · Bina daripada kod sumber](../linux.md#gnome-on-wayland)
 
 ## Membeli-belah dengan suara
 
@@ -40,7 +52,7 @@ Saya meminta Opensky mencari Instax Mini 13 merah jambu di JB Hi-Fi, membuka ula
 
 ## Permulaan pantas
 
-Untuk mencuba tanpa akaun, pilih **Skip for now**, taip `label Helo` dan tekan <kbd>Enter</kbd>. Label muncul seketika pada skrin.
+Untuk mencuba tanpa akaun, pilih **Skip for now**, taip `label Helo` dan tekan <kbd>Enter</kbd>. Label muncul seketika pada skrin. Taip `open downloads` untuk membuka folder muat turun.
 
 1. Untuk menggunakan suara atau bertanya tentang skrin, buka **Connection**. Kunci Google AI Studio menjadikan **Gemini 4 Live** pilihan awal. Opensky juga mengesan perkhidmatan yang telah disediakan atau log masuk ChatGPT dalam Codex. Cari model dengan **Voice** atau **Live audio + video** jika mahu bercakap.
 2. Pilih **Continue → Check all permissions**. Pada Mac berikan kebenaran **Accessibility** dan **Screen Recording** dan buka semula aplikasi jika diminta. Windows tidak dapat mengawal tetingkap yang menggunakan keistimewaan pentadbir. Linux menyemak alatan meja kerja. Benarkan **Microphone** untuk suara.
@@ -69,6 +81,24 @@ Imej menunjukkan macOS dengan data contoh. Semakan kebenaran berbeza mengikut pl
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+
+<a id="compare"></a>
+
+## Perbandingan Opensky dengan OpenAI Skydive
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| Muat turun | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| Pilih sambungan dan model | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [Kos penggunaan](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**Adakah saya memerlukan ChatGPT?** Tidak. Arahan terbina dalam berfungsi tanpa akaun. Perkhidmatan awan mungkin mengenakan caj tambahan.
+
+**Bolehkah saya menggunakan arahan suara di luar talian?** Boleh. Muat turun model yang memahami imej dan versi Whisper berbilang bahasa. Jalankan kedua-duanya pada komputer anda dan matikan ciri awan Ollama. [Jalankan secara setempat](#local)
+
+**Apa yang boleh saya minta daripada Opensky?** “Tunjukkan butang untuk membisukan mikrofon.”
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -172,6 +202,8 @@ Uji kedudukan klik dan skala pada dokumen kosong. Hyprland menggunakan XWayland,
 <a id="build-from-source"></a>
 
 ## Bina daripada kod sumber
+
+Aplikasi, ujian dan pakej tiga platform dibangunkan dengan [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) dalam Codex.
 
 Gunakan Node.js 24 dan npm. Pada Linux, pasang [alatan meja kerja](../linux.md) dahulu.
 

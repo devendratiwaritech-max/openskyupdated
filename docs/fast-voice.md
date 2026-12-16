@@ -40,7 +40,7 @@ I’d try Qwen3-VL 2B first. In my [seven-control test](latency.md#pointing-at-c
 
 ### Start Whisper
 
-Use Node.js 24, CMake, a C++ toolchain, curl and tar. The [Studio helper](https://github.com/saadkamal/monstarx-studio/blob/main/docs/opensky.md) runs independently of the Studio app. I tested this on Apple silicon. The helper builds for Windows and Linux are experimental.
+Use Node.js 24, CMake, a C++ toolchain, curl and tar. The [Studio helper](https://github.com/saadkamal/monstarx-studio/blob/main/docs/opensky.md) runs independently of the Studio app. I tested this on Apple silicon. The Windows and Linux helper builds still need testing on those platforms.
 
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git

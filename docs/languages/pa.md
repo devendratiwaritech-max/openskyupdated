@@ -1,12 +1,22 @@
-[← ਭਾਸ਼ਾਵਾਂ](README.md) · [English](../../README.md)
+[← ਭਾਸ਼ਾਵਾਂ](README.md) · ਪੰਜਾਬੀ · [English](../../README.md)
 
-[![Opensky](../banner.png)](https://saadkamal.github.io/opensky/)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+</p>
 
-# Opensky · ਪੰਜਾਬੀ
+# Opensky — OpenAI Skydive ਦਾ ਸਭ ਤੋਂ ਵਧੀਆ ਓਪਨ ਸੋਰਸ ਬਦਲ
 
-[ਡਾਊਨਲੋਡ](#download) · [ਛੇਤੀ ਸ਼ੁਰੂ ਕਰੋ](#quick-start) · [ਕਨੈਕਸ਼ਨ ਅਤੇ ਮਾਡਲ](#connections) · [ਆਪਣੇ ਕੰਪਿਊਟਰ ਉੱਤੇ ਚਲਾਓ](#local) · [ਜਵਾਬ ਦੀ ਰਫ਼ਤਾਰ](#latency) · [ਖ਼ਰਚਾ](#costs) · [ਸਰੋਤ ਕੋਡ ਤੋਂ ਬਣਾਓ](#build-from-source)
+**Opensky macOS, Windows ਅਤੇ Linux ਲਈ ਇੱਕ ਮੁਫ਼ਤ AI ਡੈਸਕਟਾਪ ਸਹਾਇਕ ਹੈ।** ਇਸ ਨੂੰ ਬੋਲ ਕੇ ਜਾਂ ਲਿਖ ਕੇ ਐਪਾਂ ਖੋਲ੍ਹਣ, ਵੱਖ-ਵੱਖ ਵਿੰਡੋਆਂ ਵਿੱਚ ਕਲਿੱਕ ਕਰਨ ਅਤੇ ਟਾਈਪ ਕਰਨ ਲਈ ਕਹੋ। Codex ਰਾਹੀਂ [ChatGPT](#connections) ਵਰਤੋ ਜਾਂ [Gemini Live](#connections) ਚੁਣੋ। ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਕੰਮ ਕਰਨ ਲਈ [Ollama](#local) ਅਤੇ [Whisper](#local) ਵਰਤੋ।
 
-Opensky ਇੱਕ ਪ੍ਰਯੋਗਾਤਮਕ ਖੁੱਲ੍ਹੇ ਸਰੋਤ ਵਾਲੀ ਐਪ ਹੈ। ਇਸ ਨਾਲ macOS, Windows ਤੇ Linux ਉੱਤੇ ਡੈਸਕਟਾਪ ਬੋਲ ਕੇ ਜਾਂ ਲਿਖ ਕੇ ਚਲਾਓ। ਵੀਡੀਓ ਕਾਲ ਵਿੱਚ “ਮਾਈਕ ਬੰਦ ਕਰਨ ਵਾਲਾ ਬਟਨ ਦਿਖਾਓ” ਕਹੋ ਜਾਂ ਗੈਲਰੀ ਵਿੱਚ “ਮੁੰਦਰੀਆਂ ਵਾਲੀ ਤਸਵੀਰ ਡਾਊਨਲੋਡ ਕਰੋ” ਕਹੋ। ਇਹ ਐਪਾਂ ਖੋਲ੍ਹਦੀ ਹੈ, ਕਲਿੱਕ ਕਰਦੀ ਹੈ, ਲਿਖਦੀ ਹੈ ਅਤੇ ਕਈ ਵਿੰਡੋ ਵਿੱਚ ਕੰਮ ਕਰਦੀ ਹੈ। [OpenAI Skydive](https://openai.com/index/meet-skydive/) ਦੇ ਡੈਮੋ ਦੀ ਰਫ਼ਤਾਰ ਦੇਖ ਕੇ ਮੈਂ ਪਰਖਿਆ ਕਿ ਜਨਤਕ API ਨਾਲ ਉਡੀਕ ਕਿੰਨੀ ਘਟ ਸਕਦੀ ਹੈ। Codex ਵਿੱਚ [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) ਨਾਲ ਐਪ, ਟੈਸਟ ਅਤੇ ਤਿੰਨਾਂ ਪਲੇਟਫਾਰਮਾਂ ਦੇ ਪੈਕੇਜ ਬਣਾਏ। ਚਲਾਉਣ ਵੇਲੇ ਮਾਡਲ ਤੁਸੀਂ ਚੁਣਦੇ ਹੋ।
+**[ਡਾਊਨਲੋਡ](#download)** · [ਬੋਲ ਕੇ ਖ਼ਰੀਦਦਾਰੀ · 33 s](https://saadkamal.github.io/opensky/#demo) · [ਛੇਤੀ ਸ਼ੁਰੂ ਕਰੋ](#quick-start) · [Opensky ਅਤੇ OpenAI Skydive ਦੀ ਤੁਲਨਾ](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="ਬੋਲ ਕੇ ਖ਼ਰੀਦਦਾਰੀ · 33 s"></a>
+</p>
+
+**“ਕੀ ਤੁਸੀਂ ਮੈਨੂੰ ਰਿਵਿਊ ਦਿਖਾ ਸਕਦੇ ਹੋ?”** ਗੁਲਾਬੀ ਕੈਮਰੇ ਦੇ ਪੰਨੇ ਉੱਤੇ ਇੱਕੋ ਰਿਵਿਊ ਹੈ। Opensky ਦੱਸਦਾ ਹੈ ਕਿ ਇਹ ਚਿੱਟੇ ਮਾਡਲ ਬਾਰੇ ਹੈ।
+
+[ਕਨੈਕਸ਼ਨ ਅਤੇ ਮਾਡਲ](#connections) · [ਆਪਣੇ ਕੰਪਿਊਟਰ ਉੱਤੇ ਚਲਾਓ](#local) · [ਜਵਾਬ ਦੀ ਰਫ਼ਤਾਰ](#latency) · [ਖ਼ਰਚਾ](#costs) · [ਸਰੋਤ ਕੋਡ ਤੋਂ ਬਣਾਓ](#build-from-source)
 
 <a id="download"></a>
 
@@ -24,7 +34,9 @@ Opensky ਇੱਕ ਪ੍ਰਯੋਗਾਤਮਕ ਖੁੱਲ੍ਹੇ ਸਰੋ
 | Windows · x64 · 0.7.0 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | ਇੰਸਟਾਲਰ ਚਲਾਓ। ZIP ਹੋਵੇ ਤਾਂ ਪੂਰਾ ਫੋਲਡਰ ਕੱਢ ਕੇ `Opensky.exe` ਚਲਾਓ। |
 | Linux · x64 · 0.7.0 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | AppImage ਲਈ `chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** · [ਡੈਸਕਟਾਪ ਟੂਲ](../linux.md) ਇੰਸਟਾਲ ਕਰੋ, ਆਰਕਾਈਵ ਕੱਢੋ ਅਤੇ `./opensky` ਚਲਾਓ। |
 
-Mac ਅਤੇ Windows ਦੇ ਡਾਊਨਲੋਡ ਡਿਜ਼ਿਟਲ ਤੌਰ ਉੱਤੇ ਦਸਤਖ਼ਤ ਕੀਤੇ ਹੋਏ ਹਨ। Apple ਨੇ Mac ਐਪ ਅਤੇ ਡਿਸਕ ਇਮੇਜ ਨੂੰ ਨੋਟਰੀ ਪ੍ਰਮਾਣਿਤ ਕੀਤਾ ਹੈ। Omarchy / Hyprland ਦਾ ਸਮਰਥਨ ਪ੍ਰਯੋਗਾਤਮਕ ਹੈ ਅਤੇ ਇੱਕ ਸਰਗਰਮ ਡਿਸਪਲੇਅ ਚਾਹੀਦੀ ਹੈ। X11 ਵਿੱਚ `xdotool` ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।
+Mac ਅਤੇ Windows ਦੇ ਡਾਊਨਲੋਡ ਡਿਜ਼ਿਟਲ ਤੌਰ ਉੱਤੇ ਦਸਤਖ਼ਤ ਕੀਤੇ ਹੋਏ ਹਨ। Apple ਨੇ Mac ਐਪ ਅਤੇ ਡਿਸਕ ਇਮੇਜ ਨੂੰ ਨੋਟਰੀ ਪ੍ਰਮਾਣਿਤ ਕੀਤਾ ਹੈ। Omarchy / Hyprland ਵਿੱਚ ਸਿਰਫ਼ ਇੱਕ ਡਿਸਪਲੇਅ ਚਾਲੂ ਰੱਖੋ। X11 ਵਿੱਚ `xdotool` ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।
+
+[GNOME / Wayland · ਸਰੋਤ ਕੋਡ ਤੋਂ ਬਣਾਓ](../linux.md#gnome-on-wayland)
 
 ## ਬੋਲ ਕੇ ਖ਼ਰੀਦਦਾਰੀ
 
@@ -40,7 +52,7 @@ Mac ਅਤੇ Windows ਦੇ ਡਾਊਨਲੋਡ ਡਿਜ਼ਿਟਲ ਤੌ�
 
 ## ਛੇਤੀ ਸ਼ੁਰੂ ਕਰੋ
 
-ਖਾਤੇ ਤੋਂ ਬਿਨਾਂ ਅਜ਼ਮਾਉਣ ਲਈ **Skip for now** ਚੁਣੋ, `label ਸਤ ਸ੍ਰੀ ਅਕਾਲ` ਲਿਖੋ ਅਤੇ <kbd>Enter</kbd> ਦਬਾਓ। ਸਕ੍ਰੀਨ ਉੱਤੇ ਲੇਬਲ ਥੋੜ੍ਹੀ ਦੇਰ ਦਿਖੇਗਾ।
+ਖਾਤੇ ਤੋਂ ਬਿਨਾਂ ਅਜ਼ਮਾਉਣ ਲਈ **Skip for now** ਚੁਣੋ, `label ਸਤ ਸ੍ਰੀ ਅਕਾਲ` ਲਿਖੋ ਅਤੇ <kbd>Enter</kbd> ਦਬਾਓ। ਸਕ੍ਰੀਨ ਉੱਤੇ ਲੇਬਲ ਥੋੜ੍ਹੀ ਦੇਰ ਦਿਖੇਗਾ। ਡਾਊਨਲੋਡ ਫੋਲਡਰ ਖੋਲ੍ਹਣ ਲਈ `open downloads` ਟਾਈਪ ਕਰੋ।
 
 1. ਬੋਲ ਕੇ ਜਾਂ ਸਕ੍ਰੀਨ ਬਾਰੇ ਪੁੱਛਣ ਲਈ **Connection** ਖੋਲ੍ਹੋ। Google AI Studio ਦੀ ਕੁੰਜੀ ਹੋਵੇ ਤਾਂ **Gemini 4 Live** ਪਹਿਲੀ ਚੋਣ ਹੈ। ਐਪ ਸੈੱਟ ਕੀਤੀ ਸੇਵਾ ਜਾਂ Codex ਵਿੱਚ ChatGPT ਦਾ ਲੌਗਇਨ ਵੀ ਲੱਭਦੀ ਹੈ। ਆਵਾਜ਼ ਲਈ **Voice** ਜਾਂ **Live audio + video** ਵਾਲਾ ਮਾਡਲ ਚੁਣੋ।
 2. **Continue → Check all permissions** ਚੁਣੋ। Mac ਉੱਤੇ **Accessibility** ਅਤੇ **Screen Recording** ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ, ਕਿਹਾ ਜਾਵੇ ਤਾਂ ਐਪ ਫੇਰ ਖੋਲ੍ਹੋ। Windows ਵਿੱਚ ਪ੍ਰਬੰਧਕ ਅਧਿਕਾਰਾਂ ਨਾਲ ਚੱਲ ਰਹੀਆਂ ਵਿੰਡੋ ਕੰਟਰੋਲ ਨਹੀਂ ਹੁੰਦੀਆਂ। Linux ਵਿੱਚ ਡੈਸਕਟਾਪ ਟੂਲ ਜਾਂਚੇ ਜਾਂਦੇ ਹਨ। ਆਵਾਜ਼ ਲਈ **Microphone** ਮਨਜ਼ੂਰ ਕਰੋ।
@@ -69,6 +81,24 @@ Mac ਉੱਤੇ **Settings → Permissions → Microphone → Allow** ਚੁਣ
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+
+<a id="compare"></a>
+
+## Opensky ਅਤੇ OpenAI Skydive ਦੀ ਤੁਲਨਾ
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| ਡਾਊਨਲੋਡ | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| ਕਨੈਕਸ਼ਨ ਅਤੇ ਮਾਡਲ | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [ਖ਼ਰਚਾ](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**ਕੀ ChatGPT ਜ਼ਰੂਰੀ ਹੈ?** ਨਹੀਂ। ਪਹਿਲਾਂ ਤੋਂ ਮੌਜੂਦ ਕਮਾਂਡਾਂ ਬਿਨਾਂ ਖਾਤੇ ਦੇ ਕੰਮ ਕਰਦੀਆਂ ਹਨ। ਕਲਾਊਡ ਸੇਵਾਵਾਂ ਲਈ ਵੱਖਰੀ ਫ਼ੀਸ ਲੱਗ ਸਕਦੀ ਹੈ।
+
+**ਕੀ ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਬੋਲ ਕੇ ਕੰਮ ਕਰ ਸਕਦਾ ਹਾਂ?** ਹਾਂ। ਤਸਵੀਰਾਂ ਸਮਝਣ ਵਾਲਾ ਮਾਡਲ ਅਤੇ Whisper ਦਾ ਬਹੁਭਾਸ਼ੀ ਵਰਜਨ ਡਾਊਨਲੋਡ ਕਰੋ। ਦੋਵੇਂ ਆਪਣੇ ਕੰਪਿਊਟਰ ’ਤੇ ਚਲਾਓ ਅਤੇ Ollama ਦੀਆਂ ਕਲਾਊਡ ਸਹੂਲਤਾਂ ਬੰਦ ਕਰੋ। [ਆਪਣੇ ਕੰਪਿਊਟਰ ਉੱਤੇ ਚਲਾਓ](#local)
+
+**ਮੈਂ Opensky ਨੂੰ ਕੀ ਕਹਿ ਸਕਦਾ ਹਾਂ?** “ਮਾਈਕ ਬੰਦ ਕਰਨ ਵਾਲਾ ਬਟਨ ਦਿਖਾਓ।”
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -172,6 +202,8 @@ Opensky ਮੁਫ਼ਤ ਹੈ। ਅੰਦਰੂਨੀ ਕਮਾਂਡਾਂ �
 <a id="build-from-source"></a>
 
 ## ਸਰੋਤ ਕੋਡ ਤੋਂ ਬਣਾਓ
+
+Codex ਵਿੱਚ [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) ਨਾਲ ਐਪ, ਟੈਸਟ ਅਤੇ ਤਿੰਨਾਂ ਪਲੇਟਫਾਰਮਾਂ ਦੇ ਪੈਕੇਜ ਬਣਾਏ।
 
 Node.js 24 ਅਤੇ npm ਵਰਤੋ। Linux ਉੱਤੇ ਪਹਿਲਾਂ [ਡੈਸਕਟਾਪ ਟੂਲ](../linux.md) ਇੰਸਟਾਲ ਕਰੋ।
 

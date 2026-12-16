@@ -1,3 +1,4 @@
+const { conversation } = require("./conversation");
 const { LocalCommands, validate, tool } = require("./commands");
 const { pointTarget } = require("./controls/map");
 const { instructions } = require("./realtime");
@@ -9,7 +10,9 @@ const {
   studioModel,
   verifyOllama,
   transcribe,
+  timeoutError,
 } = require("./local-services");
+const modelTimeout = 120000;
 const format = {
   type: "object",
   properties: {
@@ -56,8 +59,10 @@ class LocalVision {
       this.prepare,
       this.rate,
     );
-    this.speech.useLocalTranscription((audio, signal) =>
-      transcribe(audio, this.request, signal, this.language),
+    this.speech.useLocalTranscription(
+      (audio, signal) =>
+        transcribe(audio, this.request, signal, this.language, this.tr),
+      this.partial && ((text) => this.partial(text)),
     );
   }
   voiceReady() {
@@ -67,7 +72,7 @@ class LocalVision {
     if (this.closed) return;
     this.speech.push(bytes);
   }
-  async complete(messages, point, signal) {
+  async complete(messages, point, signal, { textOnly = false } = {}) {
     const studio = this.provider === "studio";
     const url = studio
       ? endpoint("studio") + "/v1/chat/completions"
@@ -82,7 +87,7 @@ class LocalVision {
         }
       : {
           ...common,
-          ...(point ? {} : { format }),
+          ...(point || textOnly ? {} : { format }),
           // Thinking models (qwen3.5) would spend the token budget reasoning
           // and return no answer. Models without thinking accept false.
           think: false,
@@ -91,9 +96,17 @@ class LocalVision {
     const response = await this.request(url, {
       method: "POST",
       redirect: "error",
-      signal: AbortSignal.any([signal, AbortSignal.timeout(120000)]),
+      signal: AbortSignal.any([signal, AbortSignal.timeout(modelTimeout)]),
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
+    }).catch((error) => {
+      throw timeoutError(
+        error,
+        signal,
+        modelTimeout,
+        "The local model took more than {seconds} seconds to reply. Try a smaller model or a shorter request.",
+        this.tr,
+      );
     });
     if (!response.ok)
       throw Error(
@@ -133,8 +146,21 @@ class LocalVision {
         this.status("Transcribing locally…");
         text = await this.speech.transcript(audio, signal, pending);
         if (signal.aborted) return;
+        if (text) this.partial?.(text);
         if (!text) return this.done("Listening…");
+        const workflow = this.workflow?.(text);
+        if (workflow) {
+          const result = await workflow;
+          if (!signal.aborted) this.done(result);
+          return;
+        }
         const step = this.shortcuts.match(text, this.language);
+        const numbered = this.numbers?.(text);
+        if (numbered) {
+          const result = await numbered;
+          if (!signal.aborted) this.done(result);
+          return;
+        }
         if (step) {
           const result = await this.act(validate([step]), true);
           if (signal.aborted) return;
@@ -150,27 +176,32 @@ class LocalVision {
       if (signal.aborted) return;
       const target = pointTarget(text, this.language, 160)?.label;
       const studio = this.provider === "studio";
-      const messages = target
-        ? []
-        : [
-            {
-              role: "system",
-              content:
-                instructions +
-                ' Reply with JSON only, {"answer":"short final answer","steps":[]} or {"answer":"","steps":[{"action":"scroll","dy":600}]}. ' +
-                (studio
-                  ? "Follow this schema: " + JSON.stringify(format)
-                  : "") +
-                " Preferences: " +
-                this.preferences,
-            },
-            ...this.history,
-          ];
+      const dialogue =
+        !target && conversation(text, this.history, this.preferences);
+      const messages =
+        dialogue ||
+        (target
+          ? []
+          : [
+              {
+                role: "system",
+                content:
+                  instructions +
+                  ' Reply with JSON only, {"answer":"short final answer","steps":[]} or {"answer":"","steps":[{"action":"scroll","dy":600}]}. ' +
+                  (studio
+                    ? "Follow this schema: " + JSON.stringify(format)
+                    : "") +
+                  " Preferences: " +
+                  this.preferences,
+              },
+              ...this.history,
+            ]);
       let rejected = false,
+        acted = false,
         retry;
       for (let i = 0; i < 20; i++) {
         this.arm();
-        this.status("Looking…");
+        this.status(dialogue ? "Thinking locally…" : "Looking…");
         if (studio) {
           if ((await studioModel(this.request, signal)) !== this.model)
             throw Error(
@@ -178,6 +209,14 @@ class LocalVision {
             );
         } else await verifyOllama(this.model, this.request, signal);
         if (signal.aborted) return;
+        if (dialogue) {
+          const answer = await this.complete(messages, false, signal, {
+            textOnly: true,
+          });
+          if (signal.aborted) return;
+          if (!answer.trim()) throw Error("Missing local model response.");
+          return this.answer(text, answer);
+        }
         const frame = await this.frame();
         if (signal.aborted) return;
         if (
@@ -231,13 +270,9 @@ class LocalVision {
         if (!Array.isArray(steps) || typeof answer !== "string")
           throw Error("Invalid model response.");
         if (!steps.length) {
-          this.history = [
-            ...this.history,
-            { role: "user", content: text },
-            { role: "assistant", content: answer },
-          ].slice(-8);
-          this.done(answer || "Done");
-          return;
+          if (!acted && !answer.trim())
+            throw Error("Missing local model response.");
+          return this.answer(text, answer);
         }
         messages[messages.length - 1] = { role: "user", content: prompt };
         messages.push({ role: "assistant", content });
@@ -257,6 +292,7 @@ class LocalVision {
         }
         const result = await this.act(checked);
         if (signal.aborted) return;
+        acted = true;
         if (result) messages.push({ role: "user", content: result });
       }
       throw Error("Paused after 20 steps. Ask to continue.");
@@ -268,6 +304,14 @@ class LocalVision {
             : e.message,
         );
     }
+  }
+  answer(text, answer) {
+    this.history = [
+      ...this.history,
+      { role: "user", content: text },
+      { role: "assistant", content: answer },
+    ].slice(-8);
+    this.done(answer || "Done");
   }
   interrupt() {
     this.round?.abort();

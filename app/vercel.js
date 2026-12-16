@@ -29,8 +29,10 @@ class WhisperGateway extends ChatCompletions {
 
   constructor(...args) {
     super(...args);
-    this.speech.useLocalTranscription((audio, signal) =>
-      transcribe(audio, this.request, signal, this.language),
+    this.speech.useLocalTranscription(
+      (audio, signal) =>
+        transcribe(audio, this.request, signal, this.language, this.tr),
+      this.partial && ((text) => this.partial(text)),
     );
   }
   voiceReady() {
@@ -52,4 +54,4 @@ class CustomGateway extends WhisperGateway {
   }
 }
 
-module.exports = { Vercel, CustomGateway, gatewayModels };
+module.exports = { Vercel, CustomGateway, WhisperGateway, gatewayModels };

@@ -60,11 +60,16 @@ function patchMatches(old, current, step) {
 let pending,
   counter = 0;
 const shortcut = "CommandOrControl+Shift+Enter";
-function approve({ step, item, frame, signal }, tr, locale = "en") {
+function approve(
+  { step, item, frame, signal },
+  tr,
+  { locale = "en", display, globalKeys = true, onShortcut, onVisible } = {},
+) {
   if (signal.aborted || pending) return Promise.resolve(false);
   const click = step.action.includes("click");
   const details = click
-    ? (item ? item.name + " · " : "") +
+    ? (item?.number ? "#" + item.number + " · " : "") +
+      (item ? item.name + " · " : "") +
       Math.round(step.x / 10) +
       "%, " +
       Math.round(step.y / 10) +
@@ -103,7 +108,8 @@ function approve({ step, item, frame, signal }, tr, locale = "en") {
       .toDataURL();
   }
   return new Promise((resolve) => {
-    const { x, y, width, height } = screen.getPrimaryDisplay().workArea;
+    const { x, y, width, height } = (display || screen.getPrimaryDisplay())
+      .workArea;
     const panel = new BrowserWindow({
       focusable: false,
       frame: false,
@@ -119,6 +125,8 @@ function approve({ step, item, frame, signal }, tr, locale = "en") {
       webPreferences: {
         sandbox: true,
         contextIsolation: true,
+        // The hidden panel must decode the preview before it can be shown.
+        backgroundThrottling: false,
         preload: path.join(__dirname, "review-preload.js"),
       },
     });
@@ -131,9 +139,16 @@ function approve({ step, item, frame, signal }, tr, locale = "en") {
     };
     const painted = (event) => {
       if (!trusted(event) || ready || pending !== panel) return;
+      onVisible?.(true);
       panel.showInactive();
       ready = true;
-      registered = globalShortcut.register(shortcut, () => finish(true));
+      registered =
+        globalKeys &&
+        globalShortcut.register(shortcut, () => {
+          if (pending !== panel || signal.aborted) return;
+          onShortcut?.();
+          finish(true);
+        });
       if (registered)
         panel.webContents.send(
           "binding",
@@ -151,6 +166,7 @@ function approve({ step, item, frame, signal }, tr, locale = "en") {
       ipcMain.off("opensky:painted", painted);
       if (registered) globalShortcut.unregister(shortcut);
       if (!panel.isDestroyed()) panel.destroy();
+      if (ready) onVisible?.(false);
       resolve(answer && ready && !signal.aborted);
     };
     const cancel = () => finish(false);
@@ -182,7 +198,9 @@ function approve({ step, item, frame, signal }, tr, locale = "en") {
           title: tr("Review this action"),
           cancel: tr("Cancel"),
           allow: tr("Allow once"),
-          note: tr("Check the active app before continuing. Esc cancels."),
+          note: globalKeys
+            ? tr("Check the active app before continuing. Esc cancels.")
+            : tr("Check the active app before continuing."),
         });
       })
       .catch(cancel);

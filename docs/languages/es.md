@@ -1,14 +1,22 @@
-[← Idiomas](README.md) · [English](../../README.md)
+[← Idiomas](README.md) · Español · [English](../../README.md)
 
-[![Opensky](../banner.png)](https://saadkamal.github.io/opensky/)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+</p>
 
-# Opensky · Español
+# Opensky — La mejor alternativa de código abierto a OpenAI Skydive
 
-Controla el escritorio por voz o por escrito. Opensky es una alternativa experimental de código abierto inspirada en [OpenAI Skydive](https://openai.com/index/meet-skydive/).
+**Opensky es un agente de IA gratuito para el escritorio de macOS, Windows y Linux.** Pídele por voz o por escrito que abra aplicaciones, haga clic o escriba en distintas ventanas. Usa [ChatGPT](#models) a través de Codex o elige [Gemini Live](#models). Con [Ollama](#local) y [Whisper](#local) puedes trabajar sin conexión.
 
-Pídele a Opensky que te señale el botón para silenciarte en una videollamada o que descargue la imagen con los anillos. Puede abrir aplicaciones, hacer clic, escribir y trabajar en varias ventanas de macOS, Windows y Linux. El proyecto nació para comprobar cuánto podían acercarse las API públicas a la velocidad de la demostración de Skydive. La aplicación, las pruebas y los paquetes se crearon con [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) en Codex. Tú eliges el modelo que procesa tus peticiones.
+**[Descargar](#install)** · [De compras por voz · 33 s](https://saadkamal.github.io/opensky/#demo) · [Primeros pasos](#start) · [Opensky frente a OpenAI Skydive](#compare)
 
-[Descargar](#install) · [Primeros pasos](#start) · [Comandos locales](#commands) · [Conexiones y modelos](#models) · [Cómo trabajar sin conexión](#local) · [¿Cuánto tarda en responder?](#latency) · [Costes](#cost) · [Ejecutar desde el código fuente](#build-from-source)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="De compras por voz · 33 s"></a>
+</p>
+
+**«¿Me enseñas las reseñas?»** Opensky encuentra una sola reseña en la página de la cámara rosa y avisa de que corresponde al modelo blanco.
+
+[Comandos locales](#commands) · [Conexiones y modelos](#models) · [Cómo trabajar sin conexión](#local) · [¿Cuánto tarda en responder?](#latency) · [Costes](#cost) · [Ejecutar desde el código fuente](#build-from-source)
 
 <a id="install"></a>
 
@@ -22,7 +30,9 @@ Pídele a Opensky que te señale el botón para silenciarte en una videollamada 
 | Windows · x64 | [**Setup.exe**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | En Windows, ejecuta `Setup.exe`. Si usas el ZIP, extrae la carpeta completa antes de abrir `Opensky.exe`. |
 | Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | **AppImage** · `chmod +x Opensky-0.7.0-linux-x64.AppImage` → `./Opensky-0.7.0-linux-x64.AppImage` · **tar.gz** · En Linux, instala las herramientas, descomprime el archivo y ejecuta `./opensky`. |
 
-Hemos firmado las descargas para Mac y Windows. Apple ha notarizado la aplicación para Mac y la imagen de disco. Para X11 instala `xdotool`. El soporte experimental de Hyprland requiere una sola pantalla activa. [Omarchy / Hyprland](../linux.md)
+Hemos firmado las descargas para Mac y Windows. Apple ha notarizado la aplicación para Mac y la imagen de disco. Para X11 instala `xdotool`. Para usar Hyprland, deja una sola pantalla activa. [Omarchy / Hyprland](../linux.md)
+
+[GNOME / Wayland · Ejecutar desde el código fuente](../linux.md#gnome-on-wayland)
 
 En Windows, Mac y la AppImage de Linux, elige **Check for Updates** en la bandeja o en **Settings → Preferences**. Puedes activar las comprobaciones diarias en GitHub. El archivo tar.gz se actualiza a mano.
 
@@ -46,7 +56,7 @@ En la demostración, Opensky encuentra una Instax Mini 13 rosa en JB Hi-Fi, abre
 
 ## Primeros pasos
 
-Sin cuenta, elige **Skip for now**, escribe `label Hola` y pulsa <kbd>Enter</kbd>. Verás el saludo.
+Sin cuenta, elige **Skip for now**, escribe `label Hola` y pulsa <kbd>Enter</kbd>. Verás el saludo. Escribe `open downloads` para abrir la carpeta de descargas.
 
 1. **Settings → Connection**. Con una clave de Google AI Studio, Opensky propone Gemini 4 Live. También detecta una sesión de ChatGPT en Codex. Para hablar, busca **Voice** o **Live audio + video**.
 2. **Continue → Check all permissions**. En **Permissions**, revisa **Desktop control** (**Accessibility** en Mac) y **Screen capture**. **Microphone** es opcional. Los servicios en la nube pueden recibir capturas de pantalla y audio. Reinicia la aplicación en Mac si se te pide. Windows impide controlar ventanas con privilegios de administrador. Linux comprueba las herramientas instaladas.
@@ -91,6 +101,24 @@ Pulsa **Stop** para cerrar cualquier sesión en directo. Escribe un comando a la
 
 Prueba estos atajos en inglés. [`open downloads` · `next tab` · `zoom in` · `a little more`](../commands.md)
 
+<a id="compare"></a>
+
+## Opensky frente a OpenAI Skydive
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| Descargar | [macOS · Windows · Linux](#install) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| Conexiones y modelos | [ChatGPT · Gemini Live · OpenRouter](#models) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [Costes](#cost) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**¿Necesito ChatGPT?** No. Los comandos integrados funcionan sin cuenta. Los servicios en la nube pueden tener un coste adicional.
+
+**¿Puedo usar la voz sin conexión?** Sí. Descarga un modelo de visión y la versión multilingüe de Whisper. Ejecuta ambos en tu ordenador y desactiva las funciones en la nube de Ollama. [Cómo trabajar sin conexión](#local)
+
+**¿Qué puedo pedirle a Opensky?** «Señálame el botón para silenciar el micrófono.»
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+
 <a id="models"></a>
 
 ## Conexiones y modelos
@@ -123,7 +151,7 @@ ollama pull qwen3-vl:2b-instruct
 
 **MonstarX Studio**. En Mac o Windows, carga un modelo visual, desactiva el uso compartido en red y pulsa **Refresh** en Opensky. En Studio 0.6.0 desactiva **Memory Saver** para imágenes. El perfil de 10 GB del código actual permite usar imágenes con pesos compatibles de Qwen4. El de 5 GB solo admite texto.
 
-**Whisper**. Para usar el modelo multilingüe `base` (148 MB) necesitas Node.js 24, CMake, herramientas de C++, curl y tar. Probé los asistentes de Studio en Apple Silicon. En Windows y Linux son experimentales.
+**Whisper**. Para usar el modelo multilingüe `base` (148 MB) necesitas Node.js 24, CMake, herramientas de C++, curl y tar. Probé los asistentes de Studio en Apple Silicon. Las versiones para Windows y Linux aún necesitan más pruebas.
 
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
@@ -197,6 +225,8 @@ En las dos filas de Gemini Live solo cambia el tiempo que compartes la pantalla 
 <a id="build-from-source"></a>
 
 ## Ejecutar desde el código fuente
+
+La aplicación, las pruebas y los paquetes se crearon con [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) en Codex.
 
 Usa Node.js 24 y npm. En Linux instala primero las herramientas del escritorio.
 

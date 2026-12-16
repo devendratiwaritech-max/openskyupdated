@@ -12,6 +12,7 @@ const {
   clipboard,
   ipcMain,
   nativeImage,
+  session,
 } = require("electron");
 const { setTimeout: wait } = require("node:timers/promises");
 const assert = require("node:assert/strict");
@@ -20,14 +21,43 @@ const dir = fs.mkdtempSync(
   require("node:path").join(require("node:os").tmpdir(), "opensky-test-"),
 );
 app.setPath("userData", dir);
+// Keep a login entry out of the real desktop config while the smoke test runs.
+const xdg = require("node:path").join(dir, "xdg");
+process.env.XDG_CONFIG_HOME = xdg;
 app.getPreferredSystemLanguages = () => ["en-US"];
 delete process.env.OPENAI_API_KEY;
 delete process.env.AI_GATEWAY_API_KEY;
+delete process.env.DEEPSEEK_API_KEY;
 process.env.OPENSKY_CUSTOM_API_KEY = "synthetic-gateway-key";
 process.env.OPENSKY_CUSTOM_BASE_URL = "https://gateway.example.com/team/v1/";
 delete process.env.OPENROUTER_API_KEY;
+delete process.env.TRUSTEDROUTER_API_KEY;
 delete process.env.GEMINI_API_KEY;
 delete process.env.HYPRLAND_INSTANCE_SIGNATURE;
+// The screen is simulated here. Don’t ask GNOME to share the real one.
+delete process.env.WAYLAND_DISPLAY;
+delete process.env.OPENSKY_WAYLAND_LOCAL;
+if (process.platform === "linux") {
+  const probe = require("node:path").join(__dirname, "smoke-wayland.js");
+  for (const scenario of ["stale-hyprland", "no-display", "niri"]) {
+    const { status, stderr, stdout } = require("node:child_process").spawnSync(
+      process.execPath,
+      [probe, dir, scenario],
+      { encoding: "utf8", timeout: 8000 },
+    );
+    assert.equal(status, scenario === "niri" ? 0 : 1, scenario + "\n" + stderr);
+    if (scenario === "niri") assert.match(stdout, /Local commands only/);
+    else assert.match(stderr, /OPENSKY_WAYLAND_LOCAL requires/);
+  }
+  console.log("Wayland local-only startup passed");
+}
+// Keep a reference to the same driver the command handler uses so tests
+// can intercept all input, including the Linux factory's return value.
+const driver =
+  process.platform === "linux"
+    ? require("../app/linux").linux()
+    : require("../app/native");
+if (process.platform === "linux") require("../app/linux").linux = () => driver;
 require("../app/codex").Server = class {
   async account() {
     return false;
@@ -39,7 +69,26 @@ const start = performance.now();
 const logTiming = (...args) => {
   if (!process.env.CI) console.log(...args);
 };
+// Deny display capture during the login-start check and count the requests.
+// Wrapping here, before app/main registers its handler, keeps the real screen
+// out of reach until a manual launch is expected to share it.
+let denyDisplay = false;
+let displayRequests = 0;
+let displayWrapped = false;
+app.whenReady().then(() => {
+  const target = session.defaultSession;
+  const register = target.setDisplayMediaRequestHandler.bind(target);
+  target.setDisplayMediaRequestHandler = (handler) => {
+    displayWrapped = true;
+    return register((request, callback) => {
+      if (!denyDisplay) return handler(request, callback);
+      displayRequests++;
+      callback({});
+    });
+  };
+});
 require("../app/main");
+assert.equal(process.env.OPENSKY_CUSTOM_API_KEY, undefined);
 let whisperReady = true;
 ipcMain.removeHandler("gatewayModels");
 ipcMain.handle("gatewayModels", (_, id) => ({
@@ -47,8 +96,11 @@ ipcMain.handle("gatewayModels", (_, id) => ({
     { id: "google/vision" },
     { id: "google/gemini-4-neon-fast" },
     { id: "openai/gpt-5.4-mini" },
+    ...(id === "trustedrouter" ? [{ id: "anthropic/claude-haiku-5.5" }] : []),
   ],
-  speech: id === "custom" || (id === "chatgpt" && whisperReady),
+  speech:
+    id === "custom" ||
+    (["chatgpt", "trustedrouter"].includes(id) && whisperReady),
 }));
 ipcMain.removeHandler("localModels");
 ipcMain.removeHandler("localSetup");
@@ -78,6 +130,19 @@ app
       await wait(50);
     }
     assert(bar, "Command window did not appear");
+    // A login launch or a request for a different mode must leave this
+    // session hidden. An explicit second launch in the same mode reveals it.
+    bar.hide();
+    const secondLaunch = (args, waylandOnly) =>
+      app.emit("second-instance", {}, ["opensky", ...args], dir, {
+        waylandOnly,
+      });
+    secondLaunch(["--login"], false);
+    assert(!bar.isVisible());
+    secondLaunch([], true);
+    assert(!bar.isVisible());
+    secondLaunch([], false);
+    assert(bar.isVisible());
     await require("./smoke-controls")(bar);
     const run = (code) => bar.webContents.executeJavaScript(code);
     const check = async (code) => {
@@ -102,9 +167,44 @@ app
     await check(
       '$("language").value==="auto" && $("language").options.length>150',
     );
+    // Exercise the native height limit with a Preferences page that must scroll.
+    await run('$("tabOptions").click()');
+    assert.equal(await run('$("reviewMode").value'), "all");
+    assert(
+      await run(`(() => {
+        const select = $("reviewMode");
+        const hint = document.getElementById(select.getAttribute("aria-describedby"));
+        return select.offsetWidth > 0 && hint.offsetHeight > 0 &&
+          select.closest("label").getBoundingClientRect().right <= innerWidth &&
+          hint.textContent.includes("clipboard");
+      })()`),
+    );
+    const { screen } = require("electron");
+    const matchDisplay = screen.getDisplayMatching;
+    const display = screen.getDisplayMatching(bar.getBounds());
+    try {
+      screen.getDisplayMatching = () => ({
+        ...display,
+        workArea: { ...display.workArea, height: 514 },
+      });
+      await run(
+        'document.querySelector("#optionsPage details").open = true; resizeBar()',
+      );
+      await check("innerWidth === 480 && Math.abs(innerHeight - 514) <= 1");
+      await run('$("settings").scrollTop = $("settings").scrollHeight');
+      assert(
+        await run(
+          '$("settings").scrollTop > 0 && $("save").getBoundingClientRect().bottom <= innerHeight',
+        ),
+      );
+    } finally {
+      screen.getDisplayMatching = matchDisplay;
+      await run(
+        'document.querySelector("#optionsPage details").open = false; resizeBar()',
+      );
+    }
     // People using local commands can skip onboarding entirely. This
     // preference must work without a saved connection or an API key.
-    await run('$("tabOptions").click()');
     assert.equal(await run('$("shareControls").checked'), false);
     assert.equal(
       await run('sky.invoke("settings").then(p=>p.shareControls)'),
@@ -129,6 +229,56 @@ app
         ),
       ).pointerMode,
       "controller",
+    );
+    // The login entry is opt-in and must be removable again. Linux writes an
+    // autostart file; other platforms use Electron login items and skip here.
+    assert.equal(await run('$("startAtLogin").checked'), false);
+    if (process.platform === "linux") {
+      const entry = require("node:path").join(
+        xdg,
+        "autostart",
+        "opensky.desktop",
+      );
+      assert.equal(await run('$("startAtLogin").disabled'), false);
+      await run('$("startAtLogin").checked=true;$("startAtLogin").onchange()');
+      await check('!$("startAtLogin").disabled');
+      assert.equal(
+        await run('sky.invoke("settings").then(p=>p.startAtLogin)'),
+        true,
+      );
+      assert.match(fs.readFileSync(entry, "utf8"), / --login$/m);
+      await run('$("startAtLogin").checked=false;$("startAtLogin").onchange()');
+      await check('!$("startAtLogin").disabled');
+      assert.equal(
+        await run('sky.invoke("settings").then(p=>p.startAtLogin)'),
+        false,
+      );
+      assert.equal(fs.existsSync(entry), false);
+      // A path that is not a folder must not stop the rest of Settings loading.
+      const blocking = require("node:path").join(xdg, "autostart");
+      fs.rmSync(blocking, { recursive: true, force: true });
+      fs.writeFileSync(blocking, "not a folder");
+      const broken = await run('sky.invoke("settings")');
+      assert.equal(broken.startAtLogin, false);
+      assert.match(broken.startAtLoginError, /autostart/);
+      await run("openSettings()");
+      assert.equal(await run('$("startAtLogin").disabled'), true);
+      assert.match(await run('$("loginError").textContent'), /autostart/);
+      await run('$("back").click()');
+      fs.rmSync(blocking);
+      const healed = await run('sky.invoke("settings")');
+      assert.equal(healed.startAtLoginError, "");
+      await run("openSettings()");
+      assert.equal(await run('$("startAtLogin").disabled'), false);
+      console.log("Start at login entry written and removed");
+      console.log("Unreadable start at login status keeps settings usable");
+    } else {
+      assert.equal(await run('$("startAtLogin").disabled'), true);
+      console.log("Start at login needs an installed app on this platform");
+    }
+    assert.equal(
+      await run('sky.invoke("settings").then(p=>p.startedAtLogin)'),
+      false,
     );
     await run('$("tabConnection").click()');
     console.log("Controller preference saved without a provider");
@@ -237,6 +387,41 @@ app
     await check(
       '$("setupError").textContent.includes("Vercel AI Gateway API key")',
     );
+    await run('$("provider").value="deepseek";loadProvider()');
+    await check('modelId()==="deepseek-flash" && !$("save").disabled');
+    assert.equal(await run('$("localPanel").hidden'), false);
+    assert.equal(await run('$("getKey").hidden'), false);
+    assert.equal(await run('$("setupError").textContent'), "");
+    await run('$("settings").requestSubmit()');
+    await check('$("setupError").textContent.includes("DeepSeek API key")');
+    whisperReady = true;
+    await run('$("provider").value="trustedrouter";loadProvider()');
+    await check('selected()==="trustedrouter" && canSpeak()');
+    assert.equal(await run("modelId()"), "anthropic/claude-haiku-5.5");
+    assert.equal(await run('$("autoListen").checked'), false);
+    assert.equal(await run('$("getKey").hidden'), false);
+    whisperReady = false;
+    await run('$("rescan").onclick()');
+    assert.equal(await run("canSpeak()"), false);
+    await run('$("settings").requestSubmit()');
+    await check(
+      '$("setupError").textContent.includes("TrustedRouter API key")',
+    );
+    // Overlapping refreshes keep the model picked since the last save,
+    // whether it's listed or a custom ID.
+    for (const id of ["deepseek", "vercel", "trustedrouter"]) {
+      await run(`$("provider").value="${id}";loadProvider()`);
+      await check('$("modelList").value!==""');
+      await run(
+        '$("modelList").value="openai/gpt-5.4-mini";$("modelList").onchange();Promise.all([$("rescan").onclick(),$("rescan").onclick()])',
+      );
+      assert.equal(await run("modelId()"), "openai/gpt-5.4-mini", id);
+      await run(
+        '$("modelList").value="custom";$("modelList").onchange();$("model").value="vendor/next";Promise.all([$("rescan").onclick(),$("rescan").onclick()])',
+      );
+      assert.equal(await run("modelId()"), "vendor/next", id);
+      assert.equal(await run('$("model").hidden'), false, id);
+    }
     await run('$("provider").value="custom";loadProvider()');
     await check(
       '!$("customBase").hidden && $("modelList").hidden && !$("model").hidden && canSpeak()',
@@ -322,6 +507,45 @@ app
         check()
       })`);
     await waitForLabel("Hello");
+    // Two identically named controls, without reading the user's windows.
+    const { Guard } = require("../app/controls/guard");
+    const { controlMap } = require("../app/controls/map");
+    const originalMap = Guard.prototype.map;
+    try {
+      Guard.prototype.map = async () =>
+        controlMap(
+          {
+            window: "test",
+            controls: [0, 960].map((x) => ({
+              id: String(x),
+              x,
+              y: 0,
+              width: 40,
+              height: 12,
+              role: "button",
+              name: "Save",
+            })),
+          },
+          { x: 0, y: 0, width: 1000, height: 800 },
+        );
+      await send("show numbers");
+      await check('$("answer").textContent.includes("hide numbers")');
+      await waitForLabel("1\n2");
+      assert(
+        await overlay.webContents.executeJavaScript(`
+        [...document.querySelectorAll(".number")].every(el=>{
+          const b=el.getBoundingClientRect()
+          return b.left>=0 && b.right<=innerWidth && b.top>=0 && b.bottom<=innerHeight
+        })`),
+      );
+      await send("hide numbers");
+      await check('$("answer").textContent==="Numbers hidden."');
+      assert(!overlay.isVisible());
+      await send("click two");
+      await check('$("answer").textContent.includes("No matching number")');
+    } finally {
+      Guard.prototype.map = originalMap;
+    }
     assert(
       await overlay.webContents.executeJavaScript(`
       [[500,400],[0,0],[1000,1000],[5,998],[995,1]].every(([x,y])=>{
@@ -340,6 +564,27 @@ app
         return inside && visible;
       })`),
     );
+    // Level and upright lines are thinner than their stroke. Don't clip them.
+    const line = { action: "line", x: 300, y: 300 };
+    overlay.webContents.send("mark", { ...line, w: 400, h: 1 });
+    overlay.webContents.send("mark", { ...line, w: 1, h: 400 });
+    assert(
+      await overlay.webContents.executeJavaScript(`new Promise((resolve) => {
+        function check() {
+          const lines = [...document.querySelectorAll(".line line")];
+          if (lines.length < 2) return setTimeout(check, 25);
+          resolve(lines.every((line) => {
+            const b = line.ownerSVGElement.getBoundingClientRect();
+            const x = b.left + b.width / 2, y = b.top + b.height / 2;
+            const level = b.width > b.height;
+            return [-2, 2].every((d) => line ===
+              document.elementFromPoint(level ? x : x + d, level ? y + d : y));
+          }));
+        }
+        check();
+      })`),
+    );
+    overlay.webContents.send("clear");
     const times = [];
     for (let i = 0; i < 20; i++) {
       const begin = performance.now();
@@ -359,6 +604,15 @@ app
       times[18].toFixed(1),
       "ms",
     );
+    // Save and run through the real command bar before configuring a model.
+    await send('save workflow badge ["label Ready"]');
+    await check('$("answer").textContent==="Saved badge"');
+    await send("run workflow badge");
+    await check('$("answer").textContent==="Workflow complete"');
+    await waitForLabel("Ready");
+    await send("delete workflow badge");
+    await check('$("answer").textContent==="Deleted badge"');
+    console.log("Offline workflow save, replay and deletion passed");
     await send("What is this?");
     await check('!$("settings").hidden && $("prompt").value==="What is this?"');
     assert.equal(await run('$("pointerMode").value'), "controller");
@@ -425,6 +679,24 @@ app
     await check(
       'panel.scrollWidth <= panel.clientWidth && $("answer").scrollHeight > $("answer").clientHeight && $("activeModel").title === $("activeModel").textContent',
     );
+    // Streaming replies send the full text so far, then the final answer.
+    const atEnd =
+      '$("answer").scrollHeight - $("answer").clientHeight - $("answer").scrollTop <= 1';
+    const appendReply =
+      'status($("answer").textContent + "مرحبا ".repeat(100))';
+    assert(await run(atEnd));
+    const reading = await run(
+      '$("answer").scrollTop = 40; $("answer").scrollTop',
+    );
+    await run(appendReply);
+    assert.equal(await run('$("answer").scrollTop'), reading);
+    await run('status($("answer").textContent)');
+    assert.equal(await run('$("answer").scrollTop'), reading);
+    await run('$("answer").scrollTop = $("answer").scrollHeight');
+    await run(appendReply);
+    assert(await run(atEnd));
+    await run('$("answer").scrollTop = 40; status("New reply ".repeat(100))');
+    assert(await run(atEnd));
     await run('$("dismiss").click()');
     await check('innerHeight <= 66 && $("response").hidden');
     await run('$("gear").click()');
@@ -499,23 +771,27 @@ app
     }
     const frame=await media('frame')
     const crop=await media('crop',{x:0,y:0,w:500,h:500})
-    const data=await media('record',1)
+    const previousTrack=display.getVideoTracks()[0], voiceVersion=version
+    const data=await media('record',1,true)
+    const isolated = previousTrack.readyState==='ended' && !display && !opening && version===voiceVersion
     release()
-    return [frame.slice(0,15),crop.slice(0,14),data.byteLength]
+    return [frame.slice(0,15),crop.slice(0,14),data.byteLength, isolated]
   })()`);
     bar.showInactive();
     assert.equal(proof[0], "data:image/jpeg");
     assert.equal(proof[1], "data:image/png");
     assert(proof[2] > 100);
+    assert.equal(
+      proof[3],
+      true,
+      "Recording must release both screens and leave voice running",
+    );
     // Route a synthetic screenshot through the real command without replacing
     // the user's clipboard. Verify the PNG carried by Electron's ClipboardItem.
     // This test records a canvas. Keep actual pointer and keyboard activity
     // on the developer's desktop out of this isolated media check.
-    const { screen } = require("electron");
     const originalCursor = screen.getCursorScreenPoint;
-    const driver =
-      process.platform === "linux" ? null : require("../app/native");
-    const originalTyping = driver?.typing;
+    const originalTyping = driver.typing;
     const originalWrite = clipboard.write;
     let items;
     const intercept = async (entries) => {
@@ -531,7 +807,7 @@ app
         firstRead = false;
         return { x, y: 1 };
       };
-      if (driver) driver.typing = () => false;
+      driver.typing = () => false;
       clipboard.write = intercept;
       assert.equal(clipboard.write, intercept);
       bar.hide();
@@ -552,9 +828,10 @@ app
       console.log(
         "Controller drift accepted and deliberate takeover stopped input",
       );
+      await require("./smoke-workflows")({ bar, driver, send, check });
     } finally {
       screen.getCursorScreenPoint = originalCursor;
-      if (driver) driver.typing = originalTyping;
+      driver.typing = originalTyping;
       clipboard.write = originalWrite;
       bar.showInactive();
     }
@@ -562,7 +839,9 @@ app
     // Test launch and teardown with a synthetic microphone and no external provider.
     ipcMain.removeHandler("voice");
     let rate = 24000;
+    let voiceCalls = 0;
     ipcMain.handle("voice", async () => {
+      voiceCalls++;
       await run(`(()=>{
         const source=new AudioContext()
         const dest=source.createMediaStreamDestination()
@@ -574,12 +853,51 @@ app
     await run(
       'sky.invoke("save",{provider:"chatgpt",model:"test-model",preferences:"",language:"auto",autoListen:true})',
     );
-    const loaded = new Promise((resolve) =>
+    // A login launch must not start the microphone, screen sharing or Codex,
+    // even when automatic listening is already saved from a manual launch.
+    const saved = await run('sky.invoke("settings")');
+    assert.equal(saved.autoListen, true);
+    let settingsCalls = 0;
+    ipcMain.removeHandler("settings");
+    ipcMain.handle("settings", () => {
+      settingsCalls++;
+      return { ...saved, startedAtLogin: true };
+    });
+    // Count voice calls in the handler and deny display requests until the
+    // manual launch. Both survive the reload, unlike renderer instrumentation.
+    let warmCalls = 0;
+    ipcMain.once("warm", () => warmCalls++);
+    denyDisplay = true;
+    displayRequests = 0;
+    const voiceBefore = voiceCalls;
+    let loaded = new Promise((resolve) =>
+      bar.webContents.once("did-finish-load", resolve),
+    );
+    bar.reload();
+    await loaded;
+    await wait(1200);
+    assert.equal(settingsCalls, 1);
+    assert.equal(warmCalls, 0);
+    assert.equal(voiceCalls, voiceBefore);
+    // displayWrapped proves the deny handler is installed, so a zero count
+    // below means the login launch never asked for the screen.
+    assert.equal(displayWrapped, true);
+    assert.equal(displayRequests, 0);
+    assert.equal(await run("!voice && !stream && !context"), true);
+    assert.equal(await run('$("state").textContent'), "");
+    // Answering the shortcut after a quiet start still offers voice, and a
+    // manual launch keeps honoring automatic listening.
+    denyDisplay = false;
+    ipcMain.removeHandler("settings");
+    ipcMain.handle("settings", () => saved);
+    console.log("Login launch stays quiet with automatic listening saved");
+    loaded = new Promise((resolve) =>
       bar.webContents.once("did-finish-load", resolve),
     );
     bar.reload();
     await loaded;
     await check('voice && $("state").textContent==="Listening"');
+    assert.ok(voiceCalls > voiceBefore, "manual launch should call voice");
     await run('$("stop").click()');
     await check("!voice && !stream && !context");
     console.log("Automatic listening with synthetic audio and Stop passed");
@@ -663,6 +981,27 @@ app
     );
     console.log("Korean settings and microphone recovery passed");
     console.log("Synthetic capture, crop and recording passed");
+    await run("openSettings()");
+    assert.equal(await run('$("quit").textContent'), "Opensky 종료");
+    assert.equal(
+      await run(`(() => {
+        const header = $("settings").querySelector("header");
+        const quit = $("quit").getBoundingClientRect();
+        const back = $("back").getBoundingClientRect();
+        return quit.width > 0 && quit.right <= back.left &&
+          header.scrollWidth <= header.clientWidth;
+      })()`),
+      true,
+    );
+    const quitting = new Promise((resolve) =>
+      app.once("before-quit", (event) => {
+        event.preventDefault();
+        resolve();
+      }),
+    );
+    await run('$("quit").click()');
+    await quitting;
+    console.log("Settings Quit Opensky reaches app shutdown");
     app.exit(process.exitCode || 0);
   })
   .catch((e) => {

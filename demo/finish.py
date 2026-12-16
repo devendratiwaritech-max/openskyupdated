@@ -1,4 +1,4 @@
-"""Encode the web videos, captions, still and looping README preview."""
+"""Encode the web videos, captions, still and looping recipe preview."""
 
 from pathlib import Path
 import json, os, subprocess, sys
@@ -106,7 +106,7 @@ ffmpeg(
     "[b][p]paletteuse=dither=bayer:bayer_scale=3:diff_mode=rectangle",
     "-loop",
     "0",
-    dest / "opensky.gif",
+    dest / "recipe.gif",
 )
 
 cues = json.loads((work / "cues.json").read_text())

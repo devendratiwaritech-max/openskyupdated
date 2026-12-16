@@ -1,12 +1,24 @@
-[← Mitauro](README.md) · [English](../../README.md)
+[← Mitauro](README.md) · chiShona · [English](../../README.md)
 
-[![Opensky](../banner.png)](https://saadkamal.github.io/opensky/)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+</p>
 
-# Opensky · chiShona
+# Opensky — Chirongwa chakanakisisa chine kodhi yakavhurika chinotsiva OpenAI Skydive
 
-Opensky chirongwa chekuyedza chine kodhi yakavhurika, chakabva papfungwa ye-[OpenAI Skydive](https://openai.com/index/meet-skydive/). Unogona kudzora kombiyuta yako nekutaura kana kunyora mirayiro.
+**Opensky mubatsiri weAI wepachena pa macOS, Windows neLinux.** Muudze nezwi kana kunyora kuti avhure mapurogiramu, adzvanye mabhatani uye anyore mumahwindo akasiyana. Shandisa [ChatGPT](#connections) kuburikidza neCodex kana sarudza [Gemini Live](#connections). Kana usina indaneti, shandisa [Ollama](#local) ne[Whisper](#local).
 
-Opensky inovhura zvirongwa, inodzvanya uye inonyora mumahwindo e macOS, Windows neLinux. Parunhare rwevhidhiyo iti “Ndiratidze bhatani rekunyaradza inzwi”. Kukurumidza kweSkydive kwakafuridzira kuyedza maAPI eruzhinji. Chirongwa, miedzo nemapakeji zvakagadzirwa muCodex ne [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra). Unosarudza modhi yaunoda.
+**[Dhaunirodha](#download)** · [Kutenga nezwi · 33 s](https://saadkamal.github.io/opensky/#demo) · [Kutanga kushandisa](#quick-start) · [Kuenzanisa Opensky neOpenAI Skydive](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Kutenga nezwi · 33 s"></a>
+</p>
+
+**“Ungandiratidza zvakataurwa nevatengi here?”** Opensky inoona kuti mashoko emutengi mumwe chete ari papeji yekamera yepingi anotaura nezvekamera chena.
+
+[Mirayiro yemukombiyuta](#commands) · [Sarudza chinobatanidza](#connections) · [Modhi dzemukombiyuta](#local) · [Kukurumidza kupindura](#latency) · [Mari](#costs) · [Kuvaka nekodhi](#build-from-source)
+
+<a id="download"></a>
 
 ## Dhaunirodha
 
@@ -18,15 +30,19 @@ Opensky inovhura zvirongwa, inodzvanya uye inonyora mumahwindo e macOS, Windows 
 | Windows · x64 · 0.7.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Mhanyisa `Setup.exe`. PaZIP buritsa forodha yose wovhura `Opensky.exe`. |
 | Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | Isa [maturusi edesktop](../linux.md), buritsa mafaira womhanyisa `./opensky`. Kumhanyisa AppImage (`chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`). |
 
-Mapakeji eMac neWindows ane siginicha yedhijitari. Apple yakasimbisa app yeMac nemufananidzo wedhisiki. X11 inoshandisa `xdotool`. PaOmarchy tevera gwara reHyprland kuti bha riyangarare uye uise mapfupiso. Kutsigirwa kweHyprland ndekwekuedza uye kunoda chidzitiro chimwe chinoshanda.
+Mapakeji eMac neWindows ane siginicha yedhijitari. Apple yakasimbisa app yeMac nemufananidzo wedhisiki. X11 inoshandisa `xdotool`. PaOmarchy tevera gwara reHyprland kuti bha riyangarare uye uise mapfupiso. Hyprland inoda chidzitiro chimwe chinoshanda.
+
+[GNOME / Wayland · Kuvaka nekodhi](../linux.md#gnome-on-wayland)
 
 **Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Tarisa zvitsva mu **Settings → Preferences → Check for Updates** kana mutireyi. Kana uchida, batidza **Check GitHub daily for updates**. PaMac neLinux AppImage unogona kuisa zvitsva uri muchirongwa. Gadziridza tar.gz nemaoko.
 
+<a id="quick-start"></a>
+
 ## Kutanga kushandisa
 
-1. Kuyedza usina akaundi, sarudza **Skip for now**. Nyora `label Mhoro` wodzvanya <kbd>Enter</kbd>. “Mhoro” ichaonekwa pachidzitiro.
+1. Kuyedza usina akaundi, sarudza **Skip for now**. Nyora `label Mhoro` wodzvanya <kbd>Enter</kbd>. “Mhoro” ichaonekwa pachidzitiro. Nyora `open downloads` kuti uvhure folda yeDownloads.
 2. Kuti utaure kana kubvunza nezvechidzitiro, vhura **Settings → Connection** wosarudza **Voice** kana **Live audio + video**. Nekiyi yeGoogle AI Studio sarudzo yokutanga iGemini 4 Live. Opensky inogona kuona kupinda muChatGPT kweCodex. Sarudza **Continue → Check all permissions**. PaMac bvumira **Accessibility** ne **Screen Recording** wovhurazve pazvinodiwa. Bvumira **Microphone** yezwi. Windows haigoni kudzora hwindo rine mvumo yakakwirira. Linux inoongorora maturusi.
 3. Sarudza **Start listening** kana **Use text only**. Pamodhi yemashoko dzvanya **Save changes**. Mupi nemodhi zvinoonekwa pasi pekunyora. Vhura bha ne <kbd>Ctrl</kbd> + <kbd>Space</kbd> kana **Show Opensky** mutireyi. Rinovanda parinoshanda. Tarisa **Preferences** kana chidimburiso chichishandiswa neimwe app.
 
@@ -37,6 +53,8 @@ PaMac, sarudza **Settings → Permissions → Microphone → Allow**. Kana mvumo
 Vhura **Settings → Connection → Language**. Shandisa **Automatic** kuchinja mitauro kana sarudza chiShona. Kuti uedze modhi inonzwisisa chiShona, nyora `Chii chiri pachidzitiro?`. Mirayiro iri pasi inoshanda pasina modhi.
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [Whisper · 12](../benchmarks/whisper.md)
+
+<a id="commands"></a>
 
 ## Mirayiro yemukombiyuta
 
@@ -77,6 +95,26 @@ Muvhidhiyo Opensky yakatsvaga Instax Mini 13 yepingi paJB Hi-Fi, ikavhura ongoro
 
 [Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
 
+<a id="compare"></a>
+
+## Kuenzanisa Opensky neOpenAI Skydive
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| Dhaunirodha | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| Sarudza chinobatanidza | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [Mari](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**Ndinofanira kushandisa ChatGPT here?** Kwete. Mirayiro iri muchirongwa inoshanda usina akaundi. Masevhisi epaindaneti anogona kubhadharisa imwe mari.
+
+**Ndingapa mirayiro nezwi pasina indaneti here?** Hongu. Dhaunirodha modhi inonzwisisa mifananidzo neWhisper inonzwisisa mitauro yakawanda. Shandisa zvose pakombiyuta yako wodzima mabasa ecloud eOllama. [Modhi dzemukombiyuta](#local)
+
+**Chii chandingakumbira Opensky kuti iite?** “Ndiratidze bhatani rekudzima maikorofoni.”
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+
+<a id="connections"></a>
+
 ## Sarudza chinobatanidza
 
 | Chinobatanidza | Mashandiro nezvinodiwa |
@@ -90,6 +128,8 @@ Muvhidhiyo Opensky yakatsvaga Instax Mini 13 yepingi paJB Hi-Fi, ikavhura ongoro
 `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 
 Isa makiyi mu **Settings → Connection** kana muenvironment usati watanga. Sarudzo mbiri dzeOpenRouter dzine kiyi imwe. Kuchinja mupi kunodzima kuteerera otomatiki. Dzima sevhisi yegore ye [Ollama](https://ollama.com/download), mhanyisa `ollama pull qwen3-vl:2b-instruct`, sarudza modhi pa `127.0.0.1:11434`. Pa [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) muMac kana Windows, isa modhi yemifananidzo yakaita seQwen4, dzima kugovera padandemutande, shandisa API pa `127.0.0.1:8080` wodzvanya **Refresh**.
+
+<a id="local"></a>
 
 ## Modhi dzemukombiyuta
 
@@ -117,6 +157,8 @@ Gemini Live neMiniCPM Live zvinogovera maikorofoni nechidzitiro chikuru kunyange
 
 [SECURITY.md](../../SECURITY.md) · [Linux / Omarchy](../linux.md)
 
+<a id="latency"></a>
+
 ## Kukurumidza kupindura
 
 Muyedzo, mavara akachinja kubva kubhuruu kuenda kutsvuku pakati pekutaura. Mhinduro sere dzakati tsvuku. Kubatana uye kubva pakuguma kwezwi kusvika pakukumbira chiito zvakatora 0.83 ne1.31 s muGemini 4 Live, 3.47 ne1.16 s muGemini 3.8 Live yeOpenRouter. Kudzvanya hakuna kuverengwa. Gemini inotumira [mufananidzo mumwe pasekondi](https://aistudio.google.com/docs/live-api/capabilities#sending-video). Muyedzo we [Skydive](https://learn.chatgpt.com/docs/features/skydive) unoverenga kuona shanduko nekudzvanya.
@@ -132,6 +174,8 @@ PaM3 Max ine 48 GB, Whisper yakagadzirira yakakumbira kufambisa peji pa369 ms ku
 | Qwen3-VL 8B · Ollama | 4.94 s | 7/7 |
 
 [Opensky](https://saadkamal.github.io/opensky/inside-opensky/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
+
+<a id="costs"></a>
 
 ## Mari
 
@@ -152,7 +196,11 @@ Opensky ndeyemahara. Mirayiro nemodhi dzemukombiyuta hazvina muripo weAPI. ChatG
 
 Kana mazita asipo, tanga sevha wodzvanya **Refresh**. Pa **Text only** tarisa Whisper nemvumo yemaikorofoni. PaMac vhurazve mushure memvumo. PaLinux tarisa maturusi netireyi, vhura Secret Service kana KWallet kuti uchengete makiyi. Mira kana kudzvanya kwarova pasiri ipo. Bvisa mamwe mamodhi makuru kana MiniCPM isingatutumi.
 
+<a id="build-from-source"></a>
+
 ## Kuvaka nekodhi
+
+Chirongwa, miedzo nemapakeji zvakagadzirwa muCodex ne [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra).
 
 Shandisa Node.js 24 nenpm. PaLinux tanga ne [maturusi edesktop](../linux.md).
 

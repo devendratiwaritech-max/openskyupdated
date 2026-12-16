@@ -17,6 +17,7 @@ function permissions(
   hypr,
   env = process.env,
   has = available,
+  gnome = false,
 ) {
   if (platform === "darwin") {
     const mic = system.getMediaAccessStatus("microphone");
@@ -42,6 +43,18 @@ function permissions(
       mic: "test",
       detail: "Standard apps only. Windows protects elevated windows.",
     };
+  if (gnome) {
+    const python = has("python3");
+    return {
+      input: python ? "test" : "help",
+      screen: python ? "test" : "help",
+      mic: "test",
+      detail: python
+        ? "Choose a display and turn on “Allow Remote Interaction”."
+        : "Install python3 and recheck.",
+      screenDetail: "Uses the same GNOME permission as desktop control.",
+    };
+  }
   const missing = (hypr ? ["hyprctl", "wtype", "wlrctl"] : ["xdotool"]).filter(
     (bin) => !has(bin),
   );
@@ -51,7 +64,7 @@ function permissions(
     screen: hypr && !has("grim") ? "help" : "test",
     mic: "test",
     detail: unsupported
-      ? "Use Hyprland or an X11 session."
+      ? "Use GNOME, Hyprland or an X11 session."
       : missing.length
         ? "Install " + missing.join(", ") + " and recheck."
         : hypr

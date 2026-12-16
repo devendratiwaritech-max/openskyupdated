@@ -1,12 +1,22 @@
-[← ഭാഷകൾ](README.md) · [English](../../README.md)
+[← ഭാഷകൾ](README.md) · മലയാളം · [English](../../README.md)
 
-[![Opensky](../banner.png)](https://saadkamal.github.io/opensky/)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+</p>
 
-# Opensky · മലയാളം
+# Opensky — OpenAI Skydive-നുള്ള ഏറ്റവും മികച്ച ഓപ്പൺ സോഴ്സ് ബദൽ
 
-[ഡൗൺലോഡ്](#download) · [വേഗത്തിൽ തുടങ്ങാം](#quick-start) · [കണക്ഷനും മോഡലും](#connections) · [സ്വന്തം കമ്പ്യൂട്ടറിൽ പ്രവർത്തിപ്പിക്കുക](#local) · [പ്രതികരണവേഗം](#latency) · [ചെലവ്](#costs) · [സോഴ്സ് കോഡിൽനിന്ന് നിർമിക്കുക](#build-from-source)
+**macOS, Windows, Linux എന്നിവയ്ക്കുള്ള സൗജന്യ AI സഹായിയാണ് Opensky.** ആപ്പുകൾ തുറക്കാനും പല വിൻഡോകളിൽ ക്ലിക്ക് ചെയ്യാനും ടൈപ്പ് ചെയ്യാനും ശബ്ദത്തിലൂടെയോ എഴുത്തിലൂടെയോ ആവശ്യപ്പെടാം. Codex വഴി [ChatGPT](#connections) ഉപയോഗിക്കാം അല്ലെങ്കിൽ [Gemini Live](#connections) തിരഞ്ഞെടുക്കാം. ഇന്റർനെറ്റ് ഇല്ലാതെ പ്രവർത്തിക്കാൻ [Ollama](#local), [Whisper](#local) എന്നിവ ഉപയോഗിക്കുക.
 
-Opensky എന്നത് macOS, Windows, Linux ഡെസ്ക്ടോപ്പ് ശബ്ദത്തിലൂടെയോ എഴുത്തിലൂടെയോ നിയന്ത്രിക്കാനുള്ള പരീക്ഷണാത്മക ഓപ്പൺ സോഴ്സ് ആപ്പാണ്. വീഡിയോ കോളിനിടെ “മൈക്ക് ഓഫ് ചെയ്യാനുള്ള ബട്ടൺ കാണിക്കൂ” എന്നും ഗാലറിയിൽ “മോതിരങ്ങളുള്ള ചിത്രം ഡൗൺലോഡ് ചെയ്യൂ” എന്നും പറഞ്ഞുനോക്കൂ. ആപ്പുകൾ തുറക്കാനും ക്ലിക്ക് ചെയ്യാനും ടൈപ്പ് ചെയ്യാനും പല വിൻഡോകളിൽ പ്രവർത്തിക്കാനും ഇതിനു കഴിയും. [OpenAI Skydive](https://openai.com/index/meet-skydive/) ഡെമോയുടെ വേഗം കണ്ടപ്പോൾ പൊതുവായ API ഉപയോഗിച്ച് കാത്തിരിപ്പ് എത്രമാത്രം കുറയ്ക്കാമെന്ന് പരീക്ഷിച്ചു. Codex-ൽ [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) ഉപയോഗിച്ച് ആപ്പും ടെസ്റ്റുകളും മൂന്നു പ്ലാറ്റ്ഫോമിനും വേണ്ട പാക്കേജുകളും നിർമിച്ചു. പ്രവർത്തിപ്പിക്കുമ്പോൾ മോഡൽ നിങ്ങൾക്ക് തിരഞ്ഞെടുക്കാം.
+**[ഡൗൺലോഡ്](#download)** · [സംസാരിച്ച് സാധനം വാങ്ങുക · 33 s](https://saadkamal.github.io/opensky/#demo) · [വേഗത്തിൽ തുടങ്ങാം](#quick-start) · [Opensky യും OpenAI Skydive ഉം തമ്മിലുള്ള താരതമ്യം](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="സംസാരിച്ച് സാധനം വാങ്ങുക · 33 s"></a>
+</p>
+
+**“റിവ്യൂകൾ കാണിക്കാമോ?”** പിങ്ക് ക്യാമറയുടെ പേജിലെ ഒരേയൊരു റിവ്യൂ വെള്ള മോഡലിനെക്കുറിച്ചാണെന്ന് Opensky ചൂണ്ടിക്കാട്ടുന്നു.
+
+[കണക്ഷനും മോഡലും](#connections) · [സ്വന്തം കമ്പ്യൂട്ടറിൽ പ്രവർത്തിപ്പിക്കുക](#local) · [പ്രതികരണവേഗം](#latency) · [ചെലവ്](#costs) · [സോഴ്സ് കോഡിൽനിന്ന് നിർമിക്കുക](#build-from-source)
 
 <a id="download"></a>
 
@@ -24,7 +34,9 @@ Opensky എന്നത് macOS, Windows, Linux ഡെസ്ക്ടോപ്�
 | Windows · x64 · 0.7.0 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | ഇൻസ്റ്റാളർ പ്രവർത്തിപ്പിക്കുക. ZIP ഉപയോഗിച്ചാൽ ഫോൾഡർ മുഴുവൻ അൺസിപ്പ് ചെയ്ത് `Opensky.exe` തുറക്കുക. |
 | Linux · x64 · 0.7.0 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | AppImage-ന് `chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** · [ഡെസ്ക്ടോപ്പ് ഉപകരണങ്ങൾ](../linux.md) ഇൻസ്റ്റാൾ ചെയ്ത് ആർക്കൈവ് പുറത്തെടുത്ത് `./opensky` പ്രവർത്തിപ്പിക്കുക. |
 
-Mac, Windows ഡൗൺലോഡുകൾ ഡിജിറ്റൽ ഒപ്പിട്ടവയാണ്. Mac ആപ്പും ഡിസ്ക് ഇമേജും Apple നോട്ടറൈസ് ചെയ്തു. Omarchy / Hyprland പിന്തുണ പരീക്ഷണഘട്ടത്തിലാണ്. ഒരു ഡിസ്പ്ലേ മാത്രം സജീവമാക്കുക. X11-ൽ `xdotool` ഉപയോഗിക്കുന്നു.
+Mac, Windows ഡൗൺലോഡുകൾ ഡിജിറ്റൽ ഒപ്പിട്ടവയാണ്. Mac ആപ്പും ഡിസ്ക് ഇമേജും Apple നോട്ടറൈസ് ചെയ്തു. Omarchy / Hyprland ഉപയോഗിക്കുമ്പോൾ ഒരു ഡിസ്പ്ലേ മാത്രം സജീവമാക്കുക. X11-ൽ `xdotool` ഉപയോഗിക്കുന്നു.
+
+[GNOME / Wayland · സോഴ്സ് കോഡിൽനിന്ന് നിർമിക്കുക](../linux.md#gnome-on-wayland)
 
 ## സംസാരിച്ച് സാധനം വാങ്ങുക
 
@@ -40,7 +52,7 @@ JB Hi-Fi-യിൽ പിങ്ക് Instax Mini 13 കണ്ടെത്താ
 
 ## വേഗത്തിൽ തുടങ്ങാം
 
-അക്കൗണ്ടില്ലാതെ പരീക്ഷിക്കാൻ **Skip for now** തിരഞ്ഞെടുക്കുക. `label നമസ്കാരം` ടൈപ്പ് ചെയ്ത് <kbd>Enter</kbd> അമർത്തുക. സ്ക്രീനിൽ താൽക്കാലികമായി ഒരു ലേബൽ കാണും.
+അക്കൗണ്ടില്ലാതെ പരീക്ഷിക്കാൻ **Skip for now** തിരഞ്ഞെടുക്കുക. `label നമസ്കാരം` ടൈപ്പ് ചെയ്ത് <kbd>Enter</kbd> അമർത്തുക. സ്ക്രീനിൽ താൽക്കാലികമായി ഒരു ലേബൽ കാണും. ഡൗൺലോഡ് ഫോൾഡർ തുറക്കാൻ `open downloads` എന്ന് ടൈപ്പ് ചെയ്യുക.
 
 1. ശബ്ദത്തിൽ നിർദേശം നൽകാനോ സ്ക്രീനിനെപ്പറ്റി ചോദിക്കാനോ **Connection** തുറക്കുക. Google AI Studio കീ ഉണ്ടെങ്കിൽ **Gemini 4 Live** ആദ്യം ലഭിക്കും. നേരത്തേ ക്രമീകരിച്ച സേവനമോ Codex-ലെ ChatGPT സൈൻ-ഇന്നോ ആപ്പ് കണ്ടെത്തും. ശബ്ദത്തിനായി **Voice** അല്ലെങ്കിൽ **Live audio + video** ഉള്ള മോഡൽ തിരഞ്ഞെടുക്കുക.
 2. **Continue → Check all permissions** തിരഞ്ഞെടുക്കുക. Mac-ൽ **Accessibility**, **Screen Recording** എന്നിവ അനുവദിക്കുക. ആവശ്യപ്പെട്ടാൽ ആപ്പ് വീണ്ടും തുറക്കുക. Windows-ൽ അഡ്മിൻ അധികാരത്തിലുള്ള വിൻഡോകൾ നിയന്ത്രിക്കാനാവില്ല. Linux-ൽ ഉപകരണങ്ങൾ പരിശോധിക്കും. ശബ്ദത്തിന് **Microphone** അനുമതി നൽകുക.
@@ -69,6 +81,24 @@ Mac-ൽ **Settings → Permissions → Microphone → Allow** തിരഞ്ഞ
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+
+<a id="compare"></a>
+
+## Opensky യും OpenAI Skydive ഉം തമ്മിലുള്ള താരതമ്യം
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| ഡൗൺലോഡ് | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| കണക്ഷനും മോഡലും | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [ചെലവ്](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**ChatGPT ആവശ്യമാണോ?** ഇല്ല. ആപ്പിലുള്ള കമാൻഡുകൾക്ക് അക്കൗണ്ട് വേണ്ട. ക്ലൗഡ് സേവനങ്ങൾക്ക് അധിക നിരക്ക് ഈടാക്കിയേക്കാം.
+
+**ഇന്റർനെറ്റ് ഇല്ലാതെ ശബ്ദം ഉപയോഗിച്ച് നിയന്ത്രിക്കാമോ?** അതെ. ചിത്രങ്ങൾ മനസ്സിലാക്കുന്ന ഒരു മോഡലും Whisper-ന്റെ ബഹുഭാഷാ പതിപ്പും ഡൗൺലോഡ് ചെയ്യുക. രണ്ടും നിങ്ങളുടെ കമ്പ്യൂട്ടറിൽ പ്രവർത്തിപ്പിച്ച് Ollama-യിലെ ക്ലൗഡ് സൗകര്യങ്ങൾ ഓഫാക്കുക. [സ്വന്തം കമ്പ്യൂട്ടറിൽ പ്രവർത്തിപ്പിക്കുക](#local)
+
+**എനിക്ക് Opensky-യോട് എന്ത് ചോദിക്കാം?** “മൈക്ക് മ്യൂട്ട് ചെയ്യാനുള്ള ബട്ടൺ കാണിക്കൂ.”
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -172,6 +202,8 @@ Opensky സൗജന്യമാണ്. ഉൾപ്പെടുത്തിയ 
 <a id="build-from-source"></a>
 
 ## സോഴ്സ് കോഡിൽനിന്ന് നിർമിക്കുക
+
+Codex-ൽ [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) ഉപയോഗിച്ച് ആപ്പും ടെസ്റ്റുകളും മൂന്നു പ്ലാറ്റ്ഫോമിനും വേണ്ട പാക്കേജുകളും നിർമിച്ചു.
 
 Node.js 24, npm ഉപയോഗിക്കുക. Linux-ൽ ആദ്യം [ഡെസ്ക്ടോപ്പ് ഉപകരണങ്ങൾ](../linux.md) ഇൻസ്റ്റാൾ ചെയ്യുക.
 

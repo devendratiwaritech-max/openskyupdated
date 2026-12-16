@@ -1,12 +1,22 @@
-[← Тілдер](README.md) · [English](../../README.md)
+[← Тілдер](README.md) · Қазақ тілі · [English](../../README.md)
 
-[![Opensky](../banner.png)](https://saadkamal.github.io/opensky/)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+</p>
 
-# Opensky · Қазақ тілі
+# Opensky — OpenAI Skydive қолданбасының ең үздік ашық кодты баламасы
 
-[Жүктеп алу](#download) · [Жылдам бастау](#quick-start) · [Қосылым мен модельді таңдау](#connections) · [Жергілікті іске қосу](#local) · [Жауап беру жылдамдығы](#latency) · [Құны](#costs) · [Бастапқы кодтан жинау](#build-from-source)
+**Opensky — macOS, Windows және Linux жүйелеріне арналған тегін жасанды интеллект көмекшісі.** Қолданбаларды ашу, әртүрлі терезелерде батырмаларды басу және мәтін теру үшін дауыспен не жазбаша пәрмен беріңіз. [ChatGPT](#connections) қызметін Codex арқылы қолданыңыз немесе [Gemini Live](#connections) таңдаңыз. Интернетсіз жұмыс істеу үшін [Ollama](#local) мен [Whisper](#local) пайдаланыңыз.
 
-Opensky — macOS, Windows және Linux жұмыс үстелін дауыспен не мәтінмен басқаратын тәжірибелік ашық кодты қолданба. Бейнеқоңырауда «Микрофонды өшіру түймесін көрсет» деп сұраңыз. Галереяда «Сақиналары бар суретті жүктеп ал» деп көріңіз. Opensky қолданбаларды ашады, тінтуірмен шертеді және әртүрлі терезеге мәтін енгізеді. Жобаға [OpenAI Skydive](https://openai.com/index/meet-skydive/) көрсетілімінің жылдамдығы түрткі болды. Мен ашық API арқылы күту уақытын қаншалықты азайтуға болатынын сынадым. Бағдарлама, сынақтар және үш платформаға арналған пакеттер Codex ішіндегі [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) көмегімен жасалды. Қолданбада модельді өзіңіз таңдайсыз.
+**[Жүктеп алу](#download)** · [Дауыспен сатып алу · 33 s](https://saadkamal.github.io/opensky/#demo) · [Жылдам бастау](#quick-start) · [Opensky мен OpenAI Skydive салыстыру](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Дауыспен сатып алу · 33 s"></a>
+</p>
+
+**«Пікірлерді көрсете аласың ба?»** Opensky қызғылт камераның бетіндегі жалғыз пікірдің ақ түсті үлгіге қатысты екенін байқайды.
+
+[Қосылым мен модельді таңдау](#connections) · [Жергілікті іске қосу](#local) · [Жауап беру жылдамдығы](#latency) · [Құны](#costs) · [Бастапқы кодтан жинау](#build-from-source)
 
 <a id="download"></a>
 
@@ -24,7 +34,9 @@ Opensky — macOS, Windows және Linux жұмыс үстелін дауысп
 | Windows · x64 · 0.7.0 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Орнатқышты іске қосыңыз. ZIP қолдансаңыз, буманы түгел ашып, `Opensky.exe` файлын іске қосыңыз. |
 | Linux · x64 · 0.7.0 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | AppImage үшін `chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** · [Жұмыс үстелі құралдарын](../linux.md) орнатып, архивті ашыңыз да `./opensky` іске қосыңыз. |
 
-Mac пен Windows файлдарына цифрлық қолтаңба қойылған. Apple Mac қолданбасы мен диск кескінін нотариаттық тексеруден өткізген. Omarchy / Hyprland қолдауы тәжірибелік және бір белсенді дисплейді қажет етеді. X11 үшін `xdotool` керек.
+Mac пен Windows файлдарына цифрлық қолтаңба қойылған. Apple Mac қолданбасы мен диск кескінін нотариаттық тексеруден өткізген. Omarchy / Hyprland жүйесінде бір ғана дисплейді белсенді қалдырыңыз. X11 үшін `xdotool` керек.
+
+[GNOME / Wayland · Бастапқы кодтан жинау](../linux.md#gnome-on-wayland)
 
 ## Дауыспен сатып алу
 
@@ -40,7 +52,7 @@ Opensky-ден JB Hi-Fi сайтынан қызғылт Instax Mini 13 ізде�
 
 ## Жылдам бастау
 
-Тіркелгісіз тексеру үшін **Skip for now** таңдаңыз, `label Сәлем` енгізіп, <kbd>Enter</kbd> басыңыз. Экранда уақытша белгі шығады.
+Тіркелгісіз тексеру үшін **Skip for now** таңдаңыз, `label Сәлем` енгізіп, <kbd>Enter</kbd> басыңыз. Экранда уақытша белгі шығады. Жүктеп алынған файлдар қалтасын ашу үшін `open downloads` деп жазыңыз.
 
 1. Дауыспен басқару немесе экран жайында сұрау үшін **Connection** ашыңыз. Google AI Studio кілті болса, әдепкі модель — **Gemini 4 Live**. Opensky бапталған қызметті немесе Codex ішіндегі ChatGPT сеансын да анықтайды. Дауысты пайдалану үшін **Voice** не **Live audio + video** белгісін іздеңіз.
 2. **Continue → Check all permissions** таңдаңыз. Mac жүйесінде **Accessibility** және **Screen Recording** рұқсаттарын беріп, қажет болса, қолданбаны қайта ашыңыз. Windows жүйесінде әкімші құқығымен ашылған терезелерді басқару мүмкін емес. Linux керек құралдарды тексереді. Дауыс үшін **Microphone** рұқсатын беріңіз.
@@ -69,6 +81,24 @@ Mac жүйесінде **Settings → Permissions → Microphone → Allow** т�
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+
+<a id="compare"></a>
+
+## Opensky мен OpenAI Skydive салыстыру
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| Жүктеп алу | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| Қосылым мен модельді таңдау | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [Құны](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**ChatGPT қажет пе?** Жоқ. Кірістірілген пәрмендер тіркелгісіз жұмыс істейді. Бұлттық қызметтер үшін қосымша ақы алынуы мүмкін.
+
+**Интернетсіз дауыспен басқаруға бола ма?** Иә. Кескіндерді танитын модель мен Whisper-дің көптілді нұсқасын жүктеп алыңыз. Екеуін де компьютеріңізде іске қосып, Ollama-ның бұлттық мүмкіндіктерін өшіріңіз. [Жергілікті іске қосу](#local)
+
+**Opensky-ден не сұрай аламын?** «Микрофонды өшіретін түймені көрсет.»
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -172,6 +202,8 @@ Opensky тегін. Кіріктірілген пәрмендер мен жер�
 <a id="build-from-source"></a>
 
 ## Бастапқы кодтан жинау
+
+Бағдарлама, сынақтар және үш платформаға арналған пакеттер Codex ішіндегі [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) көмегімен жасалды.
 
 Node.js 24 және npm қолданыңыз. Linux үшін алдымен [жұмыс үстелі құралдарын](../linux.md) орнатыңыз.
 

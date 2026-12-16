@@ -42,6 +42,11 @@ footer,
   align-items: center;
   gap: 6px;
 }
+main:has(#settings:not([hidden])) {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 32px); /* Leave room for the panel margins. */
+}
 main:has(#settings[hidden]) {
   margin: 6px 8px 10px;
   border-radius: 19px;
@@ -165,18 +170,33 @@ svg {
   gap: 2px;
   height: 20px;
 }
-i {
+.waves i {
   height: 16px;
   width: 2px;
   background: white;
   border-radius: 3px;
-  animation: pulse 0.65s infinite alternate;
 }
-i:nth-child(even) {
-  animation-delay: -0.38s;
+@media (prefers-reduced-motion: no-preference) {
+  /* Only the icon moves. Keep the button and its hit area in place. */
+  #go > svg,
+  #go > .waves {
+    animation: show-icon 120ms ease-out;
+  }
+  .waves i {
+    animation: pulse 0.65s infinite alternate;
+  }
+  .waves i:nth-child(even) {
+    animation-delay: -0.38s;
+  }
 }
-i:first-child,
-i:last-child {
+@keyframes show-icon {
+  from {
+    opacity: 0.6;
+    transform: scale(0.86);
+  }
+}
+.waves i:first-child,
+.waves i:last-child {
   height: 8px;
 }
 @keyframes pulse {
@@ -184,10 +204,16 @@ i:last-child {
     transform: scaleY(0.3);
   }
 }
+#approval,
 #response,
 #settings {
   border-top: 1px solid var(--line);
   margin: 0 14px;
+}
+#approval {
+  padding: 8px 0;
+  color: var(--blue);
+  font-weight: 600;
 }
 #response {
   align-items: flex-start;
@@ -343,6 +369,10 @@ header small {
   font-size: 20px;
   line-height: 1;
 }
+#quit {
+  white-space: nowrap;
+  color: var(--ink);
+}
 nav {
   display: flex;
   padding: 3px;
@@ -364,6 +394,7 @@ nav [aria-pressed="true"] {
 #guideProvider,
 #language,
 #pointerMode,
+#reviewMode,
 #speed {
   font: inherit;
   background: var(--surface);
@@ -373,7 +404,8 @@ nav [aria-pressed="true"] {
   border-radius: 10px;
   padding: 9px;
 }
-#pointerMode {
+#pointerMode,
+#reviewMode {
   width: auto;
   padding: 6px 8px;
   font-weight: 500;
@@ -466,7 +498,8 @@ button:disabled {
 }
 #automaticUpdates,
 #localVoice,
-#autoListen {
+#autoListen,
+#startAtLogin {
   width: 17px;
   height: 17px;
   accent-color: #2369f2;

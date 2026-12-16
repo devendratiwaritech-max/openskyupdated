@@ -1,12 +1,22 @@
-[← Mga wika](README.md) · [English](../../README.md)
+[← Mga wika](README.md) · Filipino · [English](../../README.md)
 
-[![Opensky](../banner.png)](https://saadkamal.github.io/opensky/)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+</p>
 
-# Opensky · Filipino
+# Opensky — Ang pinakamahusay na open-source na alternatibo sa OpenAI Skydive
 
-[I-download](#download) · [Pagsisimula](#quick-start) · [Piliin ang koneksyon at modelo](#connections) · [Patakbuhin sa sariling computer](#local) · [Bilis ng pagtugon](#latency) · [Gastos](#costs) · [I-build mula sa source](#build-from-source)
+**Ang Opensky ay libreng AI assistant para sa macOS, Windows at Linux.** Sabihin o i-type kung aling app ang bubuksan, saan magki-click at ano ang ita-type sa iba’t ibang window. Gamitin ang [ChatGPT](#connections) sa pamamagitan ng Codex o piliin ang [Gemini Live](#connections). Para magamit ito offline, piliin ang [Ollama](#local) at [Whisper](#local).
 
-Ang Opensky ay eksperimental na open-source app para kontrolin ang desktop sa macOS, Windows at Linux gamit ang boses o teksto. Sa video call, subukang sabihin “Ituro ang mute button.” Sa gallery, “I-download ang larawang may mga singsing.” Nakapagbubukas ito ng app, nakakapag-click at type kahit magkaibang window ang gamit. Hango ito sa bilis ng demo ng [OpenAI Skydive](https://openai.com/index/meet-skydive/) at ginawa para subukan kung gaano kabilis ang tugon gamit ang mga pampublikong API. Ginamit ang [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) sa Codex para sa app, mga test at package para sa tatlong platform. Ikaw ang pipili ng modelong gagamitin.
+**[I-download](#download)** · [Pamimili gamit ang boses · 33 s](https://saadkamal.github.io/opensky/#demo) · [Pagsisimula](#quick-start) · [Paghahambing ng Opensky at OpenAI Skydive](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Pamimili gamit ang boses · 33 s"></a>
+</p>
+
+**“Puwede mo bang ipakita ang mga review?”** Napansin ng Opensky na ang nag-iisang review sa pahina ng pink na camera ay para sa puting modelo.
+
+[Piliin ang koneksyon at modelo](#connections) · [Patakbuhin sa sariling computer](#local) · [Bilis ng pagtugon](#latency) · [Gastos](#costs) · [I-build mula sa source](#build-from-source)
 
 <a id="download"></a>
 
@@ -24,7 +34,9 @@ Gamitin ang **Settings → Preferences → Check for Updates** o ang system tray
 | Windows · x64 · 0.7.0 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Patakbuhin ang installer. Kung ZIP ang gamit, i-extract ang buong folder at buksan ang `Opensky.exe`. |
 | Linux · x64 · 0.7.0 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | Para sa AppImage `chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** · I-install ang [desktop tools](../linux.md), i-extract ang archive at patakbuhin ang `./opensky`. |
 
-May digital signature ang mga download para sa Mac at Windows. Na-notaryo rin ng Apple ang Mac app at disk image. Eksperimental ang Omarchy / Hyprland at kailangan ng iisang aktibong display. Gumagamit ang X11 ng `xdotool`.
+May digital signature ang mga download para sa Mac at Windows. Na-notaryo rin ng Apple ang Mac app at disk image. Sa Omarchy / Hyprland, isang display lang ang dapat na aktibo. Gumagamit ang X11 ng `xdotool`.
+
+[GNOME / Wayland · I-build mula sa source](../linux.md#gnome-on-wayland)
 
 ## Pamimili gamit ang boses
 
@@ -40,7 +52,7 @@ Hiniling ko sa Opensky na hanapin ang pink na Instax Mini 13 sa JB Hi-Fi, buksan
 
 ## Pagsisimula
 
-Subukan nang walang account. Piliin ang **Skip for now**, i-type ang `label Kumusta`, at pindutin ang <kbd>Enter</kbd>. May lalabas na pansamantalang label sa screen.
+Subukan nang walang account. Piliin ang **Skip for now**, i-type ang `label Kumusta`, at pindutin ang <kbd>Enter</kbd>. May lalabas na pansamantalang label sa screen. I-type ang `open downloads` para buksan ang folder na Downloads.
 
 1. Para magsalita o magtanong tungkol sa screen, buksan ang **Connection**. Kung may Google AI Studio key, unang gagamitin ang **Gemini 4 Live**. Matutukoy rin ang provider na na-configure na o ang ChatGPT login sa Codex. Para sa boses, hanapin ang modelong may **Voice** o **Live audio + video**.
 2. Piliin ang **Continue → Check all permissions**. Sa Mac, payagan ang **Accessibility** at **Screen Recording** at buksang muli ang app kung kailangan. Sa Windows, hindi nito makokontrol ang mga window na tumatakbo bilang administrator. Sa Linux, sinusuri ang desktop tools. Payagan ang **Microphone** para sa boses.
@@ -69,6 +81,24 @@ Galing sa macOS ang mga screenshot at halimbawa lang ang data. Iba-iba ang pagsu
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+
+<a id="compare"></a>
+
+## Paghahambing ng Opensky at OpenAI Skydive
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| I-download | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| Piliin ang koneksyon at modelo | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [Gastos](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**Kailangan ko ba ng ChatGPT?** Hindi. Gumagana ang mga built-in na utos kahit walang account. Maaaring may dagdag na bayad ang mga serbisyo sa cloud.
+
+**Puwede ba akong magbigay ng utos gamit ang boses kahit offline?** Oo. Mag-download ng modelong nakauunawa ng mga larawan at ng bersiyon ng Whisper na sumusuporta sa maraming wika. Patakbuhin ang dalawa sa iyong computer at i-off ang mga cloud feature ng Ollama. [Patakbuhin sa sariling computer](#local)
+
+**Ano ang puwede kong hilingin sa Opensky?** “Ituro mo ang pindutan para i-mute ang mikropono.”
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -172,6 +202,8 @@ Subukan ang focus at display scaling sa isang blangkong dokumento kung mali ang 
 <a id="build-from-source"></a>
 
 ## I-build mula sa source
+
+Ginamit ang [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) sa Codex para sa app, mga test at package para sa tatlong platform.
 
 Gamitin ang Node.js 24 at npm. Sa Linux, i-install muna ang [desktop tools](../linux.md).
 

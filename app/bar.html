@@ -59,6 +59,7 @@
           ><span class="waves"><i></i><i></i><i></i><i></i><i></i></span>
         </button>
       </form>
+      <div id="approval" role="status" hidden>Waiting for approval</div>
       <section id="response" hidden>
         <div role="status" id="answer" dir="auto"></div>
         <button id="dismiss" title="Dismiss">×</button>
@@ -70,6 +71,7 @@
             <strong id="title">Welcome to Opensky</strong
             ><small id="subtitle">Set up your desktop assistant</small>
           </div>
+          <button type="button" id="quit">Quit Opensky</button>
           <button type="button" id="back" aria-label="Close settings">×</button>
         </header>
         <nav id="settingsTabs">
@@ -127,7 +129,9 @@
             <option value="routerlive">Gemini Live · OpenRouter</option>
             <option value="api">OpenAI API · Realtime</option>
             <option value="openrouter">OpenRouter API</option>
+            <option value="trustedrouter">TrustedRouter API</option>
             <option value="vercel">Vercel AI Gateway</option>
+            <option value="deepseek">DeepSeek API</option>
             <option value="custom">OpenAI-compatible API</option>
             <optgroup label="On this computer">
               <option value="studio">MonstarX Studio</option>
@@ -255,6 +259,22 @@
           <div class="row">
             <label>Show Opensky</label><kbd id="shortcut"></kbd>
           </div>
+          <label class="row" for="startAtLogin"
+            >Start Opensky at login<input
+              type="checkbox"
+              id="startAtLogin"
+              aria-describedby="loginHint"
+          /></label>
+          <p id="loginHint">
+            Opens quietly in the tray with the shortcut ready. The microphone
+            and screen stay off until you ask. Quit closes Opensky until the
+            next login or launch.
+          </p>
+          <p id="loginUnavailable" hidden>
+            Available in the installed app. Use an OS launcher shortcut to open
+            Opensky from a closed state.
+          </p>
+          <p id="loginError" role="alert" hidden></p>
           <label class="row" for="pointerMode">
             Pointer tolerance
             <select id="pointerMode" aria-describedby="pointerHint">
@@ -292,6 +312,20 @@
               private text you can’t see.
             </p>
           </div>
+          <label class="row" for="reviewMode"
+            >Action approval
+            <select id="reviewMode" aria-describedby="reviewHint">
+              <option value="all">Ask for every action</option>
+              <option value="clicks">Ask for clicks only</option>
+              <option value="never">Never ask</option>
+            </select>
+          </label>
+          <p id="reviewHint">
+            “Ask for clicks only” and “Never ask” let the model type, use
+            keyboard shortcuts, record your screen and replace your clipboard
+            without asking. “Never ask” also allows clicks. Numbered selections
+            always require approval.
+          </p>
           <label for="preferences">Custom instructions</label>
           <textarea
             id="preferences"

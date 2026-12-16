@@ -1,12 +1,24 @@
-[← Izilimi](README.md) · [English](../../README.md)
+[← Izilimi](README.md) · isiZulu · [English](../../README.md)
 
-[![Opensky](../banner.png)](https://saadkamal.github.io/opensky/)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+</p>
 
-# Opensky · isiZulu
+# Opensky — Uhlelo olungcono kakhulu olunekhodi evulekile olungathatha indawo ye-OpenAI Skydive
 
-I-Opensky iwuhlelo lokuhlola olunekhodi evulekile. Umqondo walo ususelwa ku-[OpenAI Skydive](https://openai.com/index/meet-skydive/) futhi lukuvumela ukuba ulawule ikhompyutha yakho ngezwi noma ngokuthayipha imiyalo.
+**I-Opensky ingumsizi we-AI wamahhala we-macOS, Windows ne-Linux.** Yicele ngezwi noma ngokubhala ukuthi ivule izinhlelo, ichofoze izinkinobho futhi ithayiphe emafasiteleni ahlukene. Sebenzisa i-[ChatGPT](#connections) nge-Codex noma ukhethe i-[Gemini Live](#connections). Uma ungenayo i-inthanethi, sebenzisa i-[Ollama](#local) ne-[Whisper](#local).
 
-I-Opensky ivula izinhlelo, ichofoze futhi ithayiphe kumawindi e-macOS, Windows kanye ne-Linux. Ocingweni lwevidiyo zama ukuthi “Ngibonise inkinobho yokuthulisa”. Ijubane lombukiso we-Skydive liphefumulele ukuhlola ukuthi ama-API avulekile angasondela kangakanani. Uhlelo, izivivinyo namaphakheji kwakhiwe nge-[GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) ku-Codex. Uzikhethela imodeli.
+**[Ukulanda](#download)** · [Ukuthenga ngezwi · 33 s](https://saadkamal.github.io/opensky/#demo) · [Ukuqalisa](#quick-start) · [Ukuqhathanisa i-Opensky ne-OpenAI Skydive](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Ukuthenga ngezwi · 33 s"></a>
+</p>
+
+**“Ungangibonisa imibono yabathengi?”** I-Opensky ibona ukuthi ukuphela kombono osekhasini lekhamera ephinki ukhuluma ngemodeli emhlophe.
+
+[Imiyalo yasendaweni](#commands) · [Khetha uxhumano](#connections) · [Amamodeli asekhompyutheni](#local) · [Ijubane lokuphendula](#latency) · [Izindleko](#costs) · [Yakha ngekhodi yomthombo](#build-from-source)
+
+<a id="download"></a>
 
 ## Ukulanda
 
@@ -18,15 +30,19 @@ I-Opensky ivula izinhlelo, ichofoze futhi ithayiphe kumawindi e-macOS, Windows k
 | Windows · x64 · 0.7.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Qalisa i-`Setup.exe`. Nge-ZIP, khipha yonke ifolda bese uvula i-`Opensky.exe`. |
 | Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | Faka [amathuluzi edeskithophu](../linux.md), khipha amafayela bese usebenzisa `./opensky`. Ukuqalisa i-AppImage (`chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`). |
 
-Amaphakheji e-Mac ne-Windows asayiniwe. I-Apple iqinisekise uhlelo lwe-Mac nesithombe sediski. I-X11 isebenzisa `xdotool`. Ku-Omarchy, landela umhlahlandlela we-Hyprland ukuze ibha intante futhi usethe izinqamuleli. Ukwesekwa kwe-Hyprland kusekuhlolweni futhi kudinga isikrini esisodwa esisebenzayo.
+Amaphakheji e-Mac ne-Windows asayiniwe. I-Apple iqinisekise uhlelo lwe-Mac nesithombe sediski. I-X11 isebenzisa `xdotool`. Ku-Omarchy, landela umhlahlandlela we-Hyprland ukuze ibha intante futhi usethe izinqamuleli. I-Hyprland idinga isikrini esisodwa esisebenzayo.
+
+[GNOME / Wayland · Yakha ngekhodi yomthombo](../linux.md#gnome-on-wayland)
 
 **Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Hlola izibuyekezo ku-**Settings → Preferences → Check for Updates** noma kuthreyi. Ungavula **Check GitHub daily for updates** uma uthanda. Ku-Mac naku-Linux AppImage ungafaka isibuyekezo ngaphakathi kohlelo. Buyekeza iphakheji ye-tar.gz ngesandla.
 
+<a id="quick-start"></a>
+
 ## Ukuqalisa
 
-1. Ukuze uzame ngaphandle kwe-akhawunti, khetha u-**Skip for now**. Thayipha `label Sawubona` bese ucindezela u-<kbd>Enter</kbd>. Kuzovela igama elithi “Sawubona” esikrinini.
+1. Ukuze uzame ngaphandle kwe-akhawunti, khetha u-**Skip for now**. Thayipha `label Sawubona` bese ucindezela u-<kbd>Enter</kbd>. Kuzovela igama elithi “Sawubona” esikrinini. Thayipha `open downloads` ukuze uvule ifolda ye-Downloads.
 2. Ngezwi noma ngemibuzo ngesikrini, vula **Settings → Connection**. Khetha **Voice** noma **Live audio + video**. I-Gemini 4 Live iyimodeli yokuqala ngokhiye we-Google AI Studio. Uhlelo lungathola uxhumano olukhona noma ukungena kwe-ChatGPT nge-Codex. Khetha **Continue → Check all permissions**. Ku-Mac vumela **Accessibility** ne-**Screen Recording**, uvule futhi uma ucelwa. Vumela **Microphone** ngezwi. I-Windows ayilawuli amawindi anemvume yomphathi. Ku-Linux kuhlolwa amathuluzi edeskithophu.
 3. Khetha **Start listening** noma **Use text only**. Kumodeli yombhalo cindezela **Save changes**. Umhlinzeki nemodeli kubonakala ngezansi kokufakwayo. Vula ibha ngo-<kbd>Ctrl</kbd> + <kbd>Space</kbd> noma **Show Opensky** kuthreyi. Ibha iyazifihla uma isebenza. Hlola **Preferences** uma isinqamuleli singasebenzi.
 
@@ -37,6 +53,8 @@ Ku-Mac khetha **Settings → Permissions → Microphone → Allow**. Uma imvume 
 Vula **Settings → Connection → Language**. Shiya **Automatic** uma ushintsha izilimi noma ukhethe isiZulu ngemiyalo emifushane nezimpendulo. Thayipha `Skrolela phansi` ukuze uskrole ngaphandle kwemodeli. Imibuzo eyinkimbinkimbi idinga imodeli eqonda isiZulu.
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [Whisper · 12](../benchmarks/whisper.md)
+
+<a id="commands"></a>
 
 ## Imiyalo yasendaweni
 
@@ -77,6 +95,26 @@ Embukisweni i-Opensky ithole ikhamera ephinki i-Instax Mini 13 e-JB Hi-Fi, yavul
 
 [Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
 
+<a id="compare"></a>
+
+## Ukuqhathanisa i-Opensky ne-OpenAI Skydive
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| Ukulanda | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| Khetha uxhumano | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [Izindleko](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**Ngiyayidinga yini i-ChatGPT?** Cha. Imiyalo eyakhelwe ngaphakathi isebenza ngaphandle kwe-akhawunti. Izinsizakalo zamafu zingase zikhokhise imali eyengeziwe.
+
+**Ngingayinika yini imiyalo ngezwi ngaphandle kwe-inthanethi?** Yebo. Landa imodeli eqonda izithombe ne-Whisper esekela izilimi eziningi. Kusebenzise kokubili kukhompyutha yakho bese uvala izici zamafu ze-Ollama. [Amamodeli asekhompyutheni](#local)
+
+**Yini engingacela i-Opensky ukuthi iyenze?** “Ngibonise inkinobho yokuthulisa imakrofoni.”
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+
+<a id="connections"></a>
+
 ## Khetha uxhumano
 
 | Uxhumano | Ukusebenza nezidingo |
@@ -90,6 +128,8 @@ Embukisweni i-Opensky ithole ikhamera ephinki i-Instax Mini 13 e-JB Hi-Fi, yavul
 `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 
 Faka okhiye ku-**Settings → Connection** noma usethe amanani endawo ngaphambi kokuqala. Izindlela ezimbili ze-OpenRouter zisebenzisa ukhiye owodwa. Ukushintsha umhlinzeki kucisha ukulalela okuzenzakalelayo. Cisha ifu ku-[Ollama](https://ollama.com/download), sebenzisa `ollama pull qwen3-vl:2b-instruct` bese ukhetha imodeli ku-`127.0.0.1:11434`. Ku-[MonstarX Studio](https://github.com/saadkamal/monstarx-studio) ku-Mac noma ku-Windows, layisha imodeli yezithombe njenge-Qwen4, cisha ukwabelana ngenethiwekhi, shiya i-API ku-`127.0.0.1:8080` bese ucindezela **Refresh**.
+
+<a id="local"></a>
 
 ## Amamodeli asekhompyutheni
 
@@ -117,6 +157,8 @@ I-Gemini Live ne-MiniCPM Live zabelana ngemakrofoni nesikrini esikhulu noma uthu
 
 [SECURITY.md](../../SECURITY.md) · [Linux / Omarchy](../linux.md)
 
+<a id="latency"></a>
+
 ## Ijubane lokuphendula
 
 Esikrinini sokuhlola isizinda sashintsha sisuka koluhlaza okwesibhakabhaka saba bomvu phakathi nenkulumo. Izimpendulo eziyisishiyagalombili zathi kubomvu. Ukuxhuma kanye nesikhathi kusukela ekupheleni kwenkulumo kuya esicelweni kwakungu-0.83 no-1.31 s ku-Gemini 4 Live, no-3.47 no-1.16 s ku-Gemini 3.8 Live nge-OpenRouter. Ukuchofoza akubalwanga. I-Gemini ibekelwe [isithombe esisodwa ngomzuzwana](https://aistudio.google.com/docs/live-api/capabilities#sending-video). Ukuhlolwa kwe-[Skydive](https://learn.chatgpt.com/docs/features/skydive) kubala ukubona ushintsho nokuchofoza.
@@ -132,6 +174,8 @@ Ku-M3 Max eno-48 GB, i-Whisper elungele ukusebenza icele ukuskrola ngemva kuka-3
 | Qwen3-VL 8B · Ollama | 4.94 s | 7/7 |
 
 [Opensky](https://saadkamal.github.io/opensky/inside-opensky/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
+
+<a id="costs"></a>
 
 ## Izindleko
 
@@ -152,7 +196,11 @@ I-Opensky imahhala. Imiyalo namamodeli asendaweni awakhokhisi i-API. I-ChatGPT i
 
 Uma uhlu lungenalutho, qalisa iseva ucindezele **Refresh**. Uma ubona **Text only**, hlola i-Whisper nemvume yemakrofoni. Ku-Mac vula futhi ngemva kwemvume. Ku-Linux hlola amathuluzi edeskithophu nethreyi, uvule i-Secret Service noma i-KWallet ukuze ulondoloze ukhiye. Misa uma ukuchofoza kuphambuka. Khipha amamodeli amakhulu kumemori uma i-MiniCPM ingalayishi.
 
+<a id="build-from-source"></a>
+
 ## Yakha ngekhodi yomthombo
+
+Uhlelo, izivivinyo namaphakheji kwakhiwe nge-[GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) ku-Codex.
 
 Sebenzisa i-Node.js 24 ne-npm. Ku-Linux faka [amathuluzi edeskithophu](../linux.md) kuqala.
 

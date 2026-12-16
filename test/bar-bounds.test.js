@@ -39,3 +39,59 @@ test("clamp to usable space on a small display", () => {
   const small = { x: 0, y: 22, width: 350, height: 514 };
   assert.deepEqual(new BarBounds().place(small, null, 800, true), small);
 });
+
+const primary = {
+  bounds: { x: 0, y: 0, width: 1920, height: 1080 },
+  workArea: { x: 0, y: 0, width: 1920, height: 1040 },
+};
+const secondary = {
+  bounds: { x: -1440, y: 0, width: 1440, height: 880 },
+  workArea: area,
+};
+
+test("a change on the primary display leaves the bar on the other screen", () => {
+  const bar = new BarBounds();
+  bar.place(primary.workArea, null, compact.height);
+  const dragged = { x: -880, y: 350, ...compact };
+  const screen = {
+    getPrimaryDisplay: () => primary,
+    getDisplayMatching: (bounds) => {
+      assert.deepEqual(bounds, dragged);
+      return secondary;
+    },
+  };
+  assert.deepEqual(bar.fit(screen, dragged), dragged);
+});
+
+test("a smaller work area shifts Settings without forgetting the compact position", () => {
+  const bar = new BarBounds();
+  const dragged = { x: -360, y: 700, ...compact };
+  const settings = bar.place(area, dragged, 622, true);
+  const screen = {
+    getDisplayMatching: () => ({
+      ...secondary,
+      workArea: { ...area, height: 800 },
+    }),
+  };
+  const moved = bar.fit(screen, settings, settings.height, true);
+  assert.deepEqual(moved, { ...settings, y: 208 });
+  assert.deepEqual(bar.fit(screen, moved, compact.height), dragged);
+});
+
+test("a disconnected display resets the bar to the primary only when fully offscreen", () => {
+  const bar = new BarBounds();
+  const screen = {
+    getPrimaryDisplay: () => primary,
+    getDisplayMatching: () => primary,
+  };
+  assert.deepEqual(bar.fit(screen, { x: -100, y: 400, ...compact }), {
+    x: 0,
+    y: 400,
+    ...compact,
+  });
+  assert.deepEqual(bar.fit(screen, { x: -360, y: 400, ...compact }), {
+    x: 780,
+    y: 12,
+    ...compact,
+  });
+});

@@ -1,9 +1,12 @@
 // Exercise the isolated approval surface without reading the desktop, sending
 // input to a real app, or contacting a model.
-const { BrowserWindow, ipcMain, nativeImage } = require("electron");
+const { BrowserWindow, ipcMain, nativeImage, screen } = require("electron");
 const assert = require("node:assert/strict");
+const { once } = require("node:events");
 const { setTimeout: wait } = require("node:timers/promises");
 const { approve, patchMatches, reviewing } = require("../app/controls/review");
+const { translate } = require("../app/i18n");
+const { portalDisplay } = require("../app/gnome");
 
 module.exports = async function checkControls(bar) {
   const step = { action: "click", x: 500, y: 500 };
@@ -18,28 +21,75 @@ module.exports = async function checkControls(bar) {
   assert.equal(patchMatches(frame, frame, step), true);
   assert.equal(patchMatches(frame, image(0), step), false);
   assert.equal(patchMatches("", "", step), false);
-  const request = { frame, step, item: { name: "Test button" } };
+  const request = { frame, step, item: { name: "Test button", number: 2 } };
+  // Put the fake secondary work area inside the real one so window managers
+  // don't move the panel back on screen during this test.
+  const primary = screen.getPrimaryDisplay();
+  const selected = {
+    bounds: { ...primary.bounds, x: primary.bounds.x + primary.bounds.width },
+    workArea: { ...primary.workArea, width: primary.workArea.width - 80 },
+  };
+  const display = portalDisplay([primary, selected], selected.bounds);
   for (const allow of [false, true]) {
     const controller = new AbortController();
+    const signal = AbortSignal.any([
+      controller.signal,
+      AbortSignal.timeout(10000),
+    ]);
+    const painted = once(ipcMain, "opensky:painted", { signal });
+    const visibility = [];
     const approval = approve(
       { ...request, signal: controller.signal },
-      (text) => text,
+      (text) => (allow ? translate("zh-Hans", text) : text),
+      {
+        ...(allow ? { display, globalKeys: false, locale: "zh-Hans" } : {}),
+        onVisible: (visible) => visibility.push(visible),
+      },
     );
     try {
-      let panel;
-      for (let i = 0; i < 120; i++) {
-        panel = BrowserWindow.getAllWindows().find(
-          (win) =>
-            win.webContents.getURL().endsWith("/review.html") &&
-            win.isVisible(),
-        );
-        if (panel) break;
-        await wait(25);
+      // Wait for the same ready message as the app. A closed panel should
+      // fail immediately, even when the renderer never sent that message.
+      const result = await Promise.race([
+        painted,
+        approval.then(() => null),
+      ]).catch((error) => {
+        throw Error("Approval preview did not finish rendering", {
+          cause: error,
+        });
+      });
+      assert(result, "Approval panel closed before rendering");
+      const panel = BrowserWindow.fromWebContents(result[0].sender);
+      assert(panel?.webContents.getURL().endsWith("/review.html"));
+      if (!panel.isVisible()) {
+        await once(panel, "show", { signal }).catch((error) => {
+          throw Error("Approval panel rendered but stayed hidden", {
+            cause: error,
+          });
+        });
       }
-      assert(panel, "Approval panel did not appear");
+      assert(panel.isVisible());
+      assert.deepEqual(visibility, [true]);
+      if (allow) {
+        const area = selected.workArea;
+        assert(
+          Math.abs(panel.getBounds().x - (area.x + area.width / 2 - 199)) <= 1,
+        );
+        assert.equal(
+          await panel.webContents.executeJavaScript(
+            'document.documentElement.lang === "zh-Hans" && document.getElementById("title").textContent === "确认此操作"',
+          ),
+          true,
+        );
+        assert.equal(
+          await panel.webContents.executeJavaScript(
+            'document.getElementById("shortcut").textContent === "" && !document.getElementById("note").textContent.includes("Esc")',
+          ),
+          true,
+        );
+      }
       assert.equal(
         await panel.webContents.executeJavaScript(
-          '!!(document.getElementById("preview").naturalWidth && document.getElementById("details").textContent.includes("Test button") && !window.sky)',
+          '!!(document.getElementById("preview").naturalWidth && document.getElementById("details").textContent.includes("#2 · Test button") && !window.sky)',
         ),
         true,
       );
@@ -73,6 +123,7 @@ module.exports = async function checkControls(bar) {
       } else controller.abort();
       assert.equal(await approval, allow);
       assert.equal(reviewing(), false);
+      assert.deepEqual(visibility, [true, false]);
     } finally {
       controller.abort();
     }

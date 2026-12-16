@@ -1,12 +1,22 @@
-[← Ngôn ngữ](README.md) · [English](../../README.md)
+[← Ngôn ngữ](README.md) · Tiếng Việt · [English](../../README.md)
 
-[![Opensky](../banner.png)](https://saadkamal.github.io/opensky/)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+</p>
 
-# Opensky · Tiếng Việt
+# Opensky — Lựa chọn mã nguồn mở tốt nhất thay thế OpenAI Skydive
 
-[Tải xuống](#download) · [Bắt đầu nhanh](#quick-start) · [Chọn kết nối và mô hình](#connections) · [Chạy trên máy cá nhân](#local) · [Tốc độ phản hồi](#latency) · [Chi phí](#costs) · [Biên dịch từ mã nguồn](#build-from-source)
+**Opensky là trợ lý AI miễn phí cho macOS, Windows và Linux.** Hãy nói hoặc gõ yêu cầu để Opensky mở ứng dụng, nhấp nút và nhập văn bản trong nhiều cửa sổ. Dùng [ChatGPT](#connections) qua Codex hoặc chọn [Gemini Live](#connections). Bạn có thể làm việc ngoại tuyến với [Ollama](#local) và [Whisper](#local).
 
-Opensky là ứng dụng mã nguồn mở thử nghiệm giúp điều khiển màn hình nền macOS, Windows và Linux bằng giọng nói hoặc văn bản. Trong cuộc gọi video, hãy thử “Chỉ cho tôi nút tắt mic”. Khi xem thư viện ảnh, hãy thử “Tải ảnh có mấy chiếc nhẫn về”. Opensky có thể mở ứng dụng, nhấp và gõ trên nhiều cửa sổ. Tốc độ của [OpenAI Skydive](https://openai.com/index/meet-skydive/) là nguồn cảm hứng để thử xem API công khai có thể giảm thời gian chờ đến đâu. Tôi dùng [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) trong Codex để viết ứng dụng, kiểm thử và đóng gói cho cả ba hệ điều hành. Bạn tự chọn mô hình khi chạy.
+**[Tải xuống](#download)** · [Mua sắm bằng giọng nói · 33 s](https://saadkamal.github.io/opensky/#demo) · [Bắt đầu nhanh](#quick-start) · [So sánh Opensky và OpenAI Skydive](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Mua sắm bằng giọng nói · 33 s"></a>
+</p>
+
+**“Cho mình xem các bài đánh giá được không?”** Opensky tìm thấy một bài đánh giá duy nhất trên trang máy ảnh màu hồng và nhận ra bài đó nói về phiên bản màu trắng.
+
+[Chọn kết nối và mô hình](#connections) · [Chạy trên máy cá nhân](#local) · [Tốc độ phản hồi](#latency) · [Chi phí](#costs) · [Biên dịch từ mã nguồn](#build-from-source)
 
 <a id="download"></a>
 
@@ -24,7 +34,9 @@ Kiểm tra qua **Settings → Preferences → Check for Updates** hoặc khay h�
 | Windows · x64 · 0.7.0 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Chạy trình cài đặt. Nếu dùng ZIP, giải nén toàn bộ thư mục rồi mở `Opensky.exe`. |
 | Linux · x64 · 0.7.0 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | Với AppImage, chạy `chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** · Cài [công cụ màn hình nền](../linux.md), giải nén rồi chạy `./opensky`. |
 
-Gói tải cho Mac và Windows đã được ký số. Apple đã công chứng ứng dụng và ảnh đĩa Mac. Hỗ trợ Omarchy / Hyprland đang thử nghiệm và cần một màn hình hoạt động. X11 dùng `xdotool`.
+Gói tải cho Mac và Windows đã được ký số. Apple đã công chứng ứng dụng và ảnh đĩa Mac. Khi dùng Omarchy / Hyprland, chỉ bật một màn hình. X11 dùng `xdotool`.
+
+[GNOME / Wayland · Biên dịch từ mã nguồn](../linux.md#gnome-on-wayland)
 
 ## Mua sắm bằng giọng nói
 
@@ -40,7 +52,7 @@ Tôi nhờ Opensky tìm máy ảnh Instax Mini 13 màu hồng trên JB Hi-Fi, m�
 
 ## Bắt đầu nhanh
 
-Chọn **Skip for now** để thử khi chưa có tài khoản. Gõ `label Xin chào` rồi nhấn <kbd>Enter</kbd>. Nhãn sẽ hiện trên màn hình trong chốc lát.
+Chọn **Skip for now** để thử khi chưa có tài khoản. Gõ `label Xin chào` rồi nhấn <kbd>Enter</kbd>. Nhãn sẽ hiện trên màn hình trong chốc lát. Nhập `open downloads` để mở thư mục tải xuống.
 
 1. Để dùng giọng nói hoặc hỏi về màn hình, mở **Connection**. Nếu có khóa Google AI Studio, mặc định dùng **Gemini 4 Live**. Opensky cũng nhận biết nhà cung cấp đã cấu hình hoặc tài khoản ChatGPT đã đăng nhập trong Codex. Chọn mô hình có **Voice** hoặc **Live audio + video** nếu muốn nói.
 2. Chọn **Continue → Check all permissions**. Trên Mac cấp quyền **Accessibility** và **Screen Recording**, rồi mở lại ứng dụng nếu được yêu cầu. Trên Windows, ứng dụng không điều khiển được cửa sổ chạy với quyền quản trị. Trên Linux, ứng dụng kiểm tra các công cụ màn hình nền. Cho phép **Microphone** để dùng giọng nói.
@@ -69,6 +81,24 @@ Mở **Settings → Connection → Language**. Giữ **Automatic** để đổi 
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+
+<a id="compare"></a>
+
+## So sánh Opensky và OpenAI Skydive
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| Tải xuống | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| Chọn kết nối và mô hình | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [Chi phí](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**Tôi có cần ChatGPT không?** Không. Các lệnh tích hợp sẵn hoạt động mà không cần tài khoản. Dịch vụ đám mây có thể tính thêm phí.
+
+**Tôi có thể điều khiển bằng giọng nói khi không có mạng không?** Có. Tải một mô hình hiểu hình ảnh và phiên bản Whisper đa ngôn ngữ. Chạy cả hai trên máy tính của bạn và tắt các tính năng đám mây của Ollama. [Chạy trên máy cá nhân](#local)
+
+**Tôi có thể yêu cầu Opensky làm gì?** “Chỉ cho tôi nút tắt mic.”
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -172,6 +202,8 @@ Nếu nhấp sai vị trí, kiểm tra tỷ lệ hiển thị và tiêu điểm 
 <a id="build-from-source"></a>
 
 ## Biên dịch từ mã nguồn
+
+Tôi dùng [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) trong Codex để viết ứng dụng, kiểm thử và đóng gói cho cả ba hệ điều hành.
 
 Dùng Node.js 24 và npm. Cài [công cụ màn hình nền](../linux.md) trước nếu dùng Linux.
 

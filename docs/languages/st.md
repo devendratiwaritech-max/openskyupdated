@@ -1,12 +1,24 @@
-[← Lipuo](README.md) · [English](../../README.md)
+[← Lipuo](README.md) · Sesotho · [English](../../README.md)
 
-[![Opensky](../banner.png)](https://saadkamal.github.io/opensky/)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+</p>
 
-# Opensky · Sesotho
+# Opensky — Lenaneo le molemo ka ho fetisisa la khoutu e bulehileng le ka nkelang OpenAI Skydive sebaka
 
-Opensky ke lenaneo la teko la khoutu e bulehileng le susumelitsoeng ke [OpenAI Skydive](https://openai.com/index/meet-skydive/). Laola k’homphieutha ka lentsoe kapa mongolo.
+**Opensky ke mothusi oa AI oa mahala bakeng sa macOS, Windows le Linux.** Mo kope ka lentsoe kapa ka mongolo ho bula mananeo, ho tobetsa likonopo le ho thaepa lifensetereng tse fapaneng. Sebelisa [ChatGPT](#connections) ka Codex kapa khetha [Gemini Live](#connections). Ha u se na inthanete, sebelisa [Ollama](#local) le [Whisper](#local).
 
-Opensky e bula mananeo, e tobetsa, e thaepa lifensetereng tsa macOS, Windows le Linux. Pitsong ea video e re “Mpontše konopo ea ho khutsisa”. Lebelo la pontšo ea Skydive le susumelitse teko ena ka li-API tsa sechaba. Lenaneo, liteko le liphutheloana li entsoe ho Codex ka [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra). Ikhethele moetso oo u o sebelisang.
+**[Khoasolla](#download)** · [Reka ka lentsoe · 33 s](https://saadkamal.github.io/opensky/#demo) · [Qala ho sebelisa](#quick-start) · [Papiso ea Opensky le OpenAI Skydive](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Reka ka lentsoe · 33 s"></a>
+</p>
+
+**“Na u ka mpontša maikutlo a bareki?”** Opensky e hlokomela hore maikutlo a moreki a le mong leqepheng la k’hamera e pinki a bua ka k’hamera e tšoeu.
+
+[Litaelo tsa lehae](#commands) · [Khetha khokahanyo](#connections) · [Mehlala e sebetsang k’homphieutheng](#local) · [Lebelo la karabo](#latency) · [Litšenyehelo](#costs) · [Haha ka khoutu](#build-from-source)
+
+<a id="download"></a>
 
 ## Khoasolla
 
@@ -18,15 +30,19 @@ Opensky e bula mananeo, e tobetsa, e thaepa lifensetereng tsa macOS, Windows le 
 | Windows · x64 · 0.7.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Qala `Setup.exe`. Ha u sebelisa ZIP, ntša foldara kaofela ’me u bule `Opensky.exe`. |
 | Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | Kenya [lisebelisoa tsa desktophong](../linux.md), ntša lifaele ’me u qale `./opensky`. Ho qala AppImage (`chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`). |
 
-Liphutheloana tsa Mac le Windows li tekennoe. Apple e netefalitse lenaneo la Mac le setšoantšo sa diski. X11 e sebelisa `xdotool`. Ho Omarchy latela tataiso ea Hyprland bakeng sa bara e phaphametseng le likhaoletso. Hyprland ea lekoa ’me e hloka skrine se le seng se sebetsang.
+Liphutheloana tsa Mac le Windows li tekennoe. Apple e netefalitse lenaneo la Mac le setšoantšo sa diski. X11 e sebelisa `xdotool`. Ho Omarchy latela tataiso ea Hyprland bakeng sa bara e phaphametseng le likhaoletso. Hyprland e hloka skrine se le seng se sebetsang.
+
+[GNOME / Wayland · Haha ka khoutu](../linux.md#gnome-on-wayland)
 
 **Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Hlahloba lintlafatso ho **Settings → Preferences → Check for Updates** kapa tereing. Ha u batla, bulela **Check GitHub daily for updates**. Ho Mac le Linux AppImage, kenya lintlafatso ka har’a lenaneo. Ntlafatsa sephutheloana sa tar.gz ka letsoho.
 
+<a id="quick-start"></a>
+
 ## Qala ho sebelisa
 
-1. Ntle le ak’haonte, khetha **Skip for now**, ngola `label Lumela` ebe u tobetsa <kbd>Enter</kbd>. “Lumela” e tla hlaha.
+1. Ntle le ak’haonte, khetha **Skip for now**, ngola `label Lumela` ebe u tobetsa <kbd>Enter</kbd>. “Lumela” e tla hlaha. Ngola `open downloads` ho bula foldara ea Downloads.
 2. Bakeng sa lentsoe kapa lipotso tsa skrine, bula **Settings → Connection**. Khetha **Voice** kapa **Live audio + video**. Ka senotlolo sa Google AI Studio khetho ea pele ke Gemini 4 Live. Opensky e ka fumana le ho kena ha ChatGPT ka Codex. Khetha **Continue → Check all permissions**. Ho Mac lumella **Accessibility** le **Screen Recording** ’me u bule hape ha ho hlokahala. Lumella **Microphone** bakeng sa lentsoe. Windows ha e laole lifensetere tse nang le tumello ea motsamaisi. Linux e hlahloba lisebelisoa.
 3. Khetha **Start listening** kapa **Use text only**. Bakeng sa mongolo khetha **Save changes**. Mofani le mohlala li hlaha ka tlaase ho sebaka sa ho kenya mongolo. Bula bara ka <kbd>Ctrl</kbd> + <kbd>Space</kbd> kapa **Show Opensky** tereing. Bara e ipata ha e sebetsa. Sheba **Preferences** bakeng sa tsela e khaoletsang.
 
@@ -37,6 +53,8 @@ Ho Mac khetha **Settings → Permissions → Microphone → Allow**. Ha tumello 
 Bula **Settings → Connection → Language**. Sebelisa **Automatic** ho fetola lipuo kapa khetha Sesotho bakeng sa litaelo tse khutšoanyane le likarabo. Ngola `Ho bonahala eng?` ka mohlala o utloisisang Sesotho. Litaelo tse ka tlase li sebetsa ntle le mohlala.
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [Whisper · 12](../benchmarks/whisper.md)
+
+<a id="commands"></a>
 
 ## Litaelo tsa lehae
 
@@ -77,6 +95,26 @@ Pontšong Opensky e fumane Instax Mini 13 e pinki ho JB Hi-Fi, ea bula maikutlo 
 
 [Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
 
+<a id="compare"></a>
+
+## Papiso ea Opensky le OpenAI Skydive
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| Khoasolla | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| Khetha khokahanyo | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [Litšenyehelo](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**Na ke hloka ChatGPT?** Che. Litaelo tse seng li le lenaneong li sebetsa ntle le ak’haonte. Litšebeletso tsa cloud li ka u lefisa chelete e eketsehileng.
+
+**Na nka fana ka litaelo ka lentsoe ntle le inthanete?** E. Khoasolla mohlala o utloisisang litšoantšo le Whisper ea lipuo tse ngata. Li sebelise ka bobeli k’homphieutheng ea hao ebe u tima litšebeletso tsa cloud tsa Ollama. [Mehlala e sebetsang k’homphieutheng](#local)
+
+**Nka kopa Opensky ho etsa eng?** “Mpontše konopo ea ho tima maekerofounu.”
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+
+<a id="connections"></a>
+
 ## Khetha khokahanyo
 
 | Khokahanyo | Mokhoa le litlhoko |
@@ -90,6 +128,8 @@ Pontšong Opensky e fumane Instax Mini 13 e pinki ho JB Hi-Fi, ea bula maikutlo 
 `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 
 Kenya linotlolo ho **Settings → Connection** kapa boleng bo loketseng pele u qala. Likhokahanyo tsa OpenRouter li arolelana senotlolo. Ho fetola mofani ho tima ho mamela ka boiketsetso. Tima leru ho [Ollama](https://ollama.com/download), sebelisa `ollama pull qwen3-vl:2b-instruct`, khetha mohlala ho `127.0.0.1:11434`. Ho [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) ho Mac kapa Windows, kenya mohlala oa litšoantšo joaloka Qwen4, tima ho arolelana marang-rang, boloka API ho `127.0.0.1:8080`, tobetsa **Refresh**.
+
+<a id="local"></a>
 
 ## Mehlala e sebetsang k’homphieutheng
 
@@ -117,6 +157,8 @@ Gemini Live le MiniCPM Live li arolelana maekrofono le skrine se seholo leha u k
 
 [SECURITY.md](../../SECURITY.md) · [Linux / Omarchy](../linux.md)
 
+<a id="latency"></a>
+
 ## Lebelo la karabo
 
 Tekong, bokamorao bo ile ba fetoha ho tloha boputsoa ho ea bofubelu nakong ea puo. Likarabo tse robeli li itse bofubelu. Ho hokela le ho fihla kopong ea pele ho tloha pheletsong ea puo ho nkile 0.83 le 1.31 s ho Gemini 4 Live, 3.47 le 1.16 s ho Gemini 3.8 Live ka OpenRouter. Ho tobetsa ha hoa baloa. Gemini e lekanyelitsoe ho [setšoantšo se le seng ka motsotsoana](https://aistudio.google.com/docs/live-api/capabilities#sending-video). Teko ea [Skydive](https://learn.chatgpt.com/docs/features/skydive) e lekanya ho bona phetoho le ho tobetsa.
@@ -132,6 +174,8 @@ Ho M3 Max ea 48 GB, Whisper e loketseng e kopile ho theosa leqephe ka mor’a 36
 | Qwen3-VL 8B · Ollama | 4.94 s | 7/7 |
 
 [Opensky](https://saadkamal.github.io/opensky/inside-opensky/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
+
+<a id="costs"></a>
 
 ## Litšenyehelo
 
@@ -152,7 +196,11 @@ Opensky ke mahala. Litaelo le mehlala ea lehae ha li lefelle API. ChatGPT e sebe
 
 Ha lenane le le feela, qala seva ebe u tobetsa **Refresh**. Ha ho hlaha **Text only**, hlahloba Whisper le tumello ea maekrofono. Ho Mac bula hape ka mor’a tumello. Linux hlahloba lisebelisoa le terei, ’me u bule Secret Service kapa KWallet ho boloka senotlolo. Emisa haeba ho tobetsa ho fosa. Ntša mehlala e meng e meholo memoring haeba MiniCPM e sa kene.
 
+<a id="build-from-source"></a>
+
 ## Haha ka khoutu
+
+Lenaneo, liteko le liphutheloana li entsoe ho Codex ka [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra).
 
 Sebelisa Node.js 24 le npm. Ho Linux kenya [lisebelisoa tsa desktophong](../linux.md) pele.
 

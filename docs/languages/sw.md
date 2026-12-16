@@ -1,12 +1,24 @@
-[← Lugha](README.md) · [English](../../README.md)
+[← Lugha](README.md) · Kiswahili · [English](../../README.md)
 
-[![Opensky](../banner.png)](https://saadkamal.github.io/opensky/)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+</p>
 
-# Opensky · Kiswahili
+# Opensky — Mbadala bora wa OpenAI Skydive wenye msimbo huria
 
-Opensky ni programu ya majaribio yenye msimbo huria, iliyoongozwa na wazo la [OpenAI Skydive](https://openai.com/index/meet-skydive/). Dhibiti kompyuta yako kwa kuzungumza au kuandika maagizo.
+**Opensky ni msaidizi wa AI wa bila malipo kwa macOS, Windows na Linux.** Mwombe kwa sauti au maandishi afungue programu, abofye vitufe na aandike kwenye madirisha tofauti. Tumia [ChatGPT](#connections) kupitia Codex au chagua [Gemini Live](#connections). Tumia [Ollama](#local) na [Whisper](#local) kufanya kazi bila intaneti.
 
-Opensky inaweza kufungua programu, kubofya vitufe na kuandika kwenye madirisha mbalimbali ya macOS, Windows na Linux. Katika simu ya video, jaribu kuuliza “Nionyeshe kitufe cha kunyamazisha”. Kasi iliyoonekana katika onyesho la Skydive ndiyo iliyoanzisha jaribio hili la kuona kama API za umma zinaweza kufikia kasi kama hiyo. Programu, majaribio na vifurushi vilitengenezwa kwa [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) katika Codex. Modeli inayotumika unaichagua mwenyewe.
+**[Pakua](#download)** · [Nunua kwa sauti · 33 s](https://saadkamal.github.io/opensky/#demo) · [Anza kutumia Opensky](#quick-start) · [Ulinganisho wa Opensky na OpenAI Skydive](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Nunua kwa sauti · 33 s"></a>
+</p>
+
+**“Unaweza kunionyesha maoni ya wanunuzi?”** Opensky inatambua kuwa maoni pekee kwenye ukurasa wa kamera ya waridi yanahusu kamera nyeupe.
+
+[Amri za ndani](#commands) · [Chagua muunganisho](#connections) · [Endesha modeli ndani ya kompyuta](#local) · [Opensky hujibu kwa kasi gani?](#latency) · [Gharama](#costs) · [Jenga kutoka kwenye msimbo chanzo](#build-from-source)
+
+<a id="download"></a>
 
 ## Pakua
 
@@ -18,15 +30,19 @@ Opensky inaweza kufungua programu, kubofya vitufe na kuandika kwenye madirisha m
 | Windows · x64 · 0.7.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Endesha `Setup.exe`. Ukitumia ZIP, toa folda yote, kisha fungua `Opensky.exe`. |
 | Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | Sakinisha [zana za eneo-kazi](../linux.md), toa faili kutoka kwenye kumbukumbu, kisha endesha `./opensky`. Kuendesha AppImage (`chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`). |
 
-Faili za Mac na Windows zimesainiwa. Apple imeidhinisha programu ya Mac na picha yake ya diski. X11 hutumia `xdotool`. Kwa Omarchy, fuata mwongozo wa Hyprland ili upau uelee na uweze kuweka njia za mkato. Usaidizi wa Hyprland bado ni wa majaribio na unahitaji skrini moja inayotumika.
+Faili za Mac na Windows zimesainiwa. Apple imeidhinisha programu ya Mac na picha yake ya diski. X11 hutumia `xdotool`. Kwa Omarchy, fuata mwongozo wa Hyprland ili upau uelee na uweze kuweka njia za mkato. Ukitumia Hyprland, washa skrini moja tu.
+
+[GNOME / Wayland · Jenga kutoka kwenye msimbo chanzo](../linux.md#gnome-on-wayland)
 
 **Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Angalia masasisho katika **Settings → Preferences → Check for Updates** au kwenye trei ya mfumo. Ukiamua, washa **Check GitHub daily for updates**. Mac na Linux AppImage zinaweza kusakinisha sasisho ndani ya programu. Sasisha kifurushi cha tar.gz mwenyewe.
 
+<a id="quick-start"></a>
+
 ## Anza kutumia Opensky
 
-1. Kuijaribu bila akaunti, chagua **Skip for now**, andika `label Habari` kisha bonyeza <kbd>Enter</kbd>. Utaona “Habari”.
+1. Kuijaribu bila akaunti, chagua **Skip for now**, andika `label Habari` kisha bonyeza <kbd>Enter</kbd>. Utaona “Habari”. Andika `open downloads` ili kufungua folda ya vipakuliwa.
 2. Kwa sauti au maswali kuhusu skrini, fungua **Settings → Connection**. Tafuta modeli yenye alama ya **Voice** au **Live audio + video**. Ukiwa na ufunguo wa Google AI Studio, Gemini 4 Live ndiyo chaguo la kwanza. Opensky pia inaweza kugundua muunganisho uliowekwa awali au kuingia kwa ChatGPT kupitia Codex. Chagua **Continue → Check all permissions**. Kwenye Mac, ruhusu **Accessibility** na **Screen Recording**, kisha fungua tena programu ikiombwa. Ruhusu **Microphone** kwa sauti. Windows haiwezi kudhibiti madirisha yenye ruhusa za msimamizi. Linux hukagua zana za eneo-kazi.
 3. Chagua **Start listening** au **Use text only**. Kwa modeli ya maandishi, tumia **Save changes**. Jina la mtoa huduma na modeli huonekana chini ya sehemu ya kuandika. Fungua upau kwa <kbd>Ctrl</kbd> + <kbd>Space</kbd> au **Show Opensky** kwenye trei ya mfumo. Upau hujificha kazi inapoendelea. Angalia **Preferences** ikiwa njia hiyo ya mkato inatumiwa na programu nyingine.
 
@@ -37,6 +53,8 @@ Kwenye Mac, chagua **Settings → Permissions → Microphone → Allow**. Ikiwa 
 Fungua **Settings → Connection → Language**. Acha **Automatic** ili kubadili lugha, au chagua Kiswahili kwa amri fupi za sauti na majibu. Andika `Sogeza ukurasa chini` ili kusogeza skrini bila modeli. Maombi changamano yanahitaji modeli inayoelewa Kiswahili.
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [Whisper · 12](../benchmarks/whisper.md)
+
+<a id="commands"></a>
 
 ## Amri za ndani
 
@@ -77,6 +95,26 @@ Katika onyesho, Opensky ilipata Instax Mini 13 ya waridi kwenye JB Hi-Fi, ikafun
 
 [Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
 
+<a id="compare"></a>
+
+## Ulinganisho wa Opensky na OpenAI Skydive
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| Pakua | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| Chagua muunganisho | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [Gharama](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**Je, ninahitaji ChatGPT?** Hapana. Amri zilizojumuishwa kwenye programu hufanya kazi bila akaunti. Huduma za wingu zinaweza kutoza ada za ziada.
+
+**Je, ninaweza kutoa amri kwa sauti bila intaneti?** Ndiyo. Pakua modeli inayoweza kuelewa picha na toleo la Whisper linalotumia lugha nyingi. Endesha zote mbili kwenye kompyuta yako na uzime huduma za wingu za Ollama. [Endesha modeli ndani ya kompyuta](#local)
+
+**Ninaweza kuiomba Opensky ifanye nini?** “Nionyeshe kitufe cha kunyamazisha maikrofoni.”
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+
+<a id="connections"></a>
+
 ## Chagua muunganisho
 
 | Muunganisho | Jinsi unavyofanya kazi |
@@ -90,6 +128,8 @@ Katika onyesho, Opensky ilipata Instax Mini 13 ya waridi kwenye JB Hi-Fi, ikafun
 `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 
 Ingiza funguo kwenye **Settings → Connection** au weka thamani inayofaa katika mazingira kabla ya kuanzisha programu. Miunganisho yote miwili ya OpenRouter hutumia ufunguo mmoja. Ukibadilisha mtoa huduma, kusikiliza kiotomatiki huzimwa. Kwa [Ollama](https://ollama.com/download), zima huduma za wingu, endesha `ollama pull qwen3-vl:2b-instruct`, kisha chagua **Ollama** na modeli iliyosakinishwa kwenye `127.0.0.1:11434`. Kwa [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) kwenye Mac au Windows, pakia modeli ya picha kama Qwen4, zima kushiriki kwenye mtandao, acha API kwenye `127.0.0.1:8080` na bonyeza **Refresh** kwenye Opensky.
+
+<a id="local"></a>
 
 ## Endesha modeli ndani ya kompyuta
 
@@ -117,6 +157,8 @@ Gemini Live na MiniCPM Live zinaendelea kushiriki skrini kuu na sauti hata wakat
 
 [SECURITY.md](../../SECURITY.md) · [Linux / Omarchy](../linux.md)
 
+<a id="latency"></a>
+
 ## Opensky hujibu kwa kasi gani?
 
 Katika jaribio la eneo-kazi lililoigizwa, mandharinyuma yalibadilika kutoka bluu hadi nyekundu sauti ilipokuwa ikicheza. Majibu yote manane yalitaja nyekundu. Muda wa kati wa kuunganisha na muda kutoka mwisho wa sauti hadi ombi la kwanza la tendo ulikuwa sekunde 0.83 na 1.31 kwa Gemini 4 Live ya Google, au 3.47 na 1.16 kwa Gemini 3.8 Live ya OpenRouter. Muda wa kubofya haukujumuishwa. Gemini Live ina kikomo cha [picha moja kwa sekunde](https://aistudio.google.com/docs/live-api/capabilities#sending-video). [Skydive](https://learn.chatgpt.com/docs/features/skydive) hutazama na kusikiliza wakati ikitenda. Kipimo cha OpenAI kinahusisha kuona badiliko na kubofya.
@@ -132,6 +174,8 @@ Kwenye M3 Max yenye GB 48 za kumbukumbu, Whisper iliyo tayari ilifikisha amri ya
 | Qwen3-VL 8B · Ollama | 4.94 s | 7/7 |
 
 [Opensky](https://saadkamal.github.io/opensky/inside-opensky/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
+
+<a id="costs"></a>
 
 ## Gharama
 
@@ -152,7 +196,11 @@ Opensky ni bure. Amri na modeli za ndani hazina ada za API. ChatGPT hutumia mgao
 
 Orodha ikiwa tupu, washa seva yako na bonyeza **Refresh**. Ukiona **Text only**, kagua Whisper na ruhusa ya **Microphone**. Fungua tena Opensky baada ya kubadili ruhusa kwenye Mac. Kwenye Linux, kagua zana za eneo-kazi, usaidizi wa trei na Secret Service au KWallet kwa kuhifadhi funguo. Simamisha kazi ikiwa kibofyo hakilengi. MiniCPM ikikwama kupakia, ondoa modeli nyingine kubwa kutoka kwenye kumbukumbu.
 
+<a id="build-from-source"></a>
+
 ## Jenga kutoka kwenye msimbo chanzo
+
+Programu, majaribio na vifurushi vilitengenezwa kwa [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) katika Codex.
 
 Tumia Node.js 24 na npm. Kwenye Linux, sakinisha [zana za eneo-kazi](../linux.md) kwanza.
 

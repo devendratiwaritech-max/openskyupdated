@@ -15,6 +15,8 @@ const rates = {
     cached: { text: 0.06, image: 0.08, audio: 0.3 },
   },
   gateway: { input: 5.4, output: 27 },
+  // Off-peak, cache miss. Peak hours cost twice as much.
+  deepseek: { input: 0.15, output: 0.6 },
   router: { text: 3, image: 3, audio: 3, output: 15 },
   gemini: { text: 0.75, image: 1, audio: 3, output: 4.5, speech: 12 },
 };
@@ -57,6 +59,7 @@ function hourly(
 ) {
   let realtime = 0,
     gateway = 0,
+    deepseek = 0,
     router = 0;
   // OpenAI accumulates conversation items until a session is stopped.
   const history = { text: 0, image: 0, audio: 0 };
@@ -79,6 +82,8 @@ function hourly(
       const chatText = 1000 + 20 + Math.min(n, 4) * 120 + i * 180;
       gateway +=
         (chatText + 1100) * rates.gateway.input + 100 * rates.gateway.output;
+      deepseek +=
+        (chatText + 1100) * rates.deepseek.input + 100 * rates.deepseek.output;
       // OpenRouter resends the audio and tool history but only the newest image.
       router +=
         chatText * rates.router.text +
@@ -92,6 +97,7 @@ function hourly(
     realtime: realtime * scale,
     router: router * scale,
     gateway: gateway * scale,
+    deepseek: deepseek * scale,
   };
 }
 function table() {
@@ -100,12 +106,13 @@ function table() {
     "| --- | --- | ---: | ---: | ---: |",
   ];
   for (const s of scenarios) {
-    const { realtime, router, gateway } = hourly(s);
+    const { realtime, router, gateway, deepseek } = hourly(s);
     for (const [label, price] of [
       ["OpenAI Realtime", realtime],
       ["OpenAI Realtime mini", hourly(s, 0.75, rates.mini).realtime],
       ["OpenRouter · Gemini 4 Neon", router],
       ["Vercel AI Gateway · Gemini 4 Neon Fast", gateway],
+      ["DeepSeek · V4.1 Flash off-peak", deepseek],
       ["Gemini Live · 20 s per request", geminiHourly(s)],
     ]) {
       lines.push(

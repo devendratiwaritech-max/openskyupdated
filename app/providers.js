@@ -1,30 +1,52 @@
 const { languageCode } = require("./languages");
 const { localModel, studioId } = require("./local-services");
 const { normalizeBaseUrl } = require("./gateway-url");
+const reviewModes = ["all", "clicks", "never"];
 const names = {
   api: "OpenAI",
   vercel: "Vercel AI Gateway",
+  deepseek: "DeepSeek",
   custom: "OpenAI-compatible API",
   openrouter: "OpenRouter",
+  trustedrouter: "TrustedRouter",
   routerlive: "OpenRouter",
   gemini: "Google Gemini",
 };
 const slots = {
   api: "secret",
   vercel: "gatewaySecret",
+  deepseek: "deepseekSecret",
   custom: "customSecret",
   openrouter: "routerSecret",
+  trustedrouter: "trustedRouterSecret",
   routerlive: "routerSecret",
   gemini: "geminiSecret",
 };
 const variables = {
   api: "OPENAI_API_KEY",
   vercel: "AI_GATEWAY_API_KEY",
+  deepseek: "DEEPSEEK_API_KEY",
   custom: "OPENSKY_CUSTOM_API_KEY",
   openrouter: "OPENROUTER_API_KEY",
+  trustedrouter: "TRUSTEDROUTER_API_KEY",
   routerlive: "OPENROUTER_API_KEY",
   gemini: "GEMINI_API_KEY",
 };
+// Read only the provider settings we use. Keep credentials out of the
+// environment inherited by helpers, browsers and other apps we start.
+function takeProviderEnvironment(env) {
+  const settings = Object.create(null);
+  const names = new Set(Object.values(variables));
+  for (const name of [...names, "OPENSKY_CUSTOM_BASE_URL", "OPENSKY_MODEL"]) {
+    if (env[name] !== undefined) settings[name] = env[name];
+  }
+  // Windows names are case-insensitive. A spread copy of process.env isn't.
+  for (const name of Object.keys(env)) {
+    if (names.has(name.toUpperCase()) || /_API_KEY$/i.test(name))
+      delete env[name];
+  }
+  return settings;
+}
 const liveModels = {
   gemini: ["gemini-4-live", "gemini-3.8-live"],
   routerlive: ["google/gemini-3.8-live"],
@@ -32,8 +54,10 @@ const liveModels = {
 const defaults = {
   api: "gpt-realtime-2.1",
   vercel: "google/gemini-4-neon-fast",
+  deepseek: "deepseek-flash",
   custom: "",
   openrouter: "google/gemini-4-neon",
+  trustedrouter: "anthropic/claude-haiku-5.5",
   gemini: liveModels.gemini[0],
   routerlive: liveModels.routerlive[0],
   ollama: "qwen3-vl:2b-instruct",
@@ -42,11 +66,16 @@ const defaults = {
   chatgpt: "",
 };
 
-// Keep an explicit choice, including a subscription or local model, across launches.
+// Keep existing fallback priority so adding another key does not reroute requests.
 function availableKey(config, env = process.env) {
-  return ["gemini", "api", "openrouter", "vercel"].find(
-    (id) => env[variables[id]] || config[slots[id]],
-  );
+  return [
+    "gemini",
+    "api",
+    "openrouter",
+    "vercel",
+    "deepseek",
+    "trustedrouter",
+  ].find((id) => env[variables[id]] || config[slots[id]]);
 }
 function modelSettings(config, env = process.env) {
   return {
@@ -116,11 +145,23 @@ function saveConfig(config, prefs, storage, env = process.env) {
     throw Error("Use a locally installed model.");
   if (liveModels[id] && !liveModels[id].includes(model))
     throw Error("Select a supported Gemini Live model.");
+  // Settings resubmits the previous approval level on every save. A new
+  // connection or custom API root must not inherit it silently.
+  const customRoot = id === "custom" ? normalizeBaseUrl(prefs.baseUrl) : null;
+  const connectionChanged =
+    !!config.provider &&
+    (id !== config.provider ||
+      (id === "custom" && customRoot !== config.customBaseUrl));
   const next = {
     ...config,
     provider: id,
     models: { ...config.models, [id]: model },
     slow: !!prefs.slow,
+    reviewMode: reviewModes.includes(prefs.reviewMode)
+      ? prefs.reviewMode
+      : reviewModes.includes(config.reviewMode)
+        ? config.reviewMode
+        : "all",
     shareControls: id !== "minicpm" && prefs.shareControls === true,
     localVoice:
       id === "chatgpt" && typeof prefs.localVoice === "boolean"
@@ -137,8 +178,9 @@ function saveConfig(config, prefs, storage, env = process.env) {
     onboarded: true,
     autoListen: !!prefs.autoListen,
   };
+  if (connectionChanged) next.reviewMode = "all";
   if (id === "custom") {
-    next.customBaseUrl = normalizeBaseUrl(prefs.baseUrl);
+    next.customBaseUrl = customRoot;
     if (config.customBaseUrl !== next.customBaseUrl) {
       delete next[slots.custom];
       if (config.customBaseUrl) next.shareControls = false;
@@ -151,17 +193,34 @@ function saveConfig(config, prefs, storage, env = process.env) {
     if (key) {
       if (activeVariable(id, next, env))
         throw Error("The environment key is active.");
+      if (
+        id !== "trustedrouter" &&
+        id !== "custom" &&
+        key.startsWith("sk-tr-v1-")
+      )
+        throw Error("Choose TrustedRouter for this key.");
       if (id !== "vercel" && id !== "custom" && /^vck[_-]/.test(key))
         throw Error("Choose Vercel AI Gateway for this key.");
       if (id === "vercel" && /^(sk-|AIza|AQ\.|vcp_)/.test(key))
         throw Error("Use a Vercel AI Gateway API key.");
-      if (id === "api" && key.startsWith("sk-or-"))
+      if (
+        ["api", "deepseek", "trustedrouter"].includes(id) &&
+        key.startsWith("sk-or-")
+      )
         throw Error("Choose OpenRouter for this key.");
+      if (
+        ["deepseek", "trustedrouter"].includes(id) &&
+        key.startsWith("sk-proj-")
+      )
+        throw Error("Choose OpenAI API · Realtime for this key.");
       if (slot === "routerSecret" && !key.startsWith("sk-or-"))
         throw Error("Use an OpenRouter key beginning with sk-or-.");
       if (id === "gemini" && key.startsWith("sk-"))
         throw Error("Use a Gemini API key from Google AI Studio.");
-      if (id === "api" && /^(AIza|AQ\.)/.test(key))
+      if (
+        ["api", "deepseek", "trustedrouter"].includes(id) &&
+        /^(AIza|AQ\.)/.test(key)
+      )
         throw Error("Choose Gemini Live · Google for this key.");
       if (
         !storage.isEncryptionAvailable() ||
@@ -216,6 +275,7 @@ function routerModels(data) {
     );
 }
 module.exports = {
+  takeProviderEnvironment,
   availableKey,
   modelSettings,
   credentials,
@@ -225,4 +285,5 @@ module.exports = {
   routerModels,
   liveModels,
   defaults,
+  reviewModes,
 };

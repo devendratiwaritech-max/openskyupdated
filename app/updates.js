@@ -229,6 +229,8 @@ class Updates {
           "Restart and install",
         )
       ) {
+        // An updater error can clear the download while the dialog is open.
+        if (this.ready !== update) return;
         if (this.busy())
           return await this.confirm(
             this.tr("A session is active"),

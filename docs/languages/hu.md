@@ -1,14 +1,24 @@
-[← Nyelvek](README.md) · [English](../../README.md)
+[← Nyelvek](README.md) · magyar · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="100%" alt="Opensky"></a>
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
 </p>
 
-# Opensky · magyar
+# Opensky — Az OpenAI Skydive legjobb nyílt forráskódú alternatívája
 
-Vezéreld gépedet hanggal vagy szöveggel. Az Opensky az [OpenAI Skydive](https://openai.com/index/meet-skydive/) ihlette kísérleti, nyílt forráskódú alternatíva.
+**Az Opensky ingyenes MI-asszisztens macOS, Windows és Linux rendszerekhez.** Mondd el vagy írd le, melyik alkalmazást nyissa meg, hová kattintson, és mit írjon az egyes ablakokba. Használd a [ChatGPT](#connections)-t a Codexen keresztül, vagy válaszd a [Gemini Live](#connections)-ot. Az [Ollama](#local) és a [Whisper](#local) segítségével internet nélkül is dolgozhatsz.
 
-Kérd meg az Openskyt, hogy mutassa meg a némítógombot egy videóhívásban, vagy töltse le a képet, amelyen gyűrűk látszanak. Alkalmazásokat nyit meg, kattint, gépel és több ablakban is dolgozik macOS-en, Windowson és Linuxon. A projekt annak kipróbálásával kezdődött, hogy nyilvános API-kkal mennyire lehet megközelíteni a Skydive sebességét. Az alkalmazás, a tesztek és a csomagok a Codexben, GPT-6.3 Astra segítségével készültek. Te választod ki a kéréseidet feldolgozó modellt. [OpenAI Skydive](https://openai.com/index/meet-skydive/) · [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra)
+**[Letöltés és telepítés](#download)** · [Bemutató · 33 s](https://saadkamal.github.io/opensky/#demo) · [Első indítás](#quick-start) · [Az Opensky és az OpenAI Skydive összehasonlítása](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Bemutató · 33 s"></a>
+</p>
+
+**„Megmutatod az értékeléseket?”** Az Opensky észreveszi, hogy a rózsaszín fényképezőgép oldalán található egyetlen értékelés a fehér modellről szól.
+
+[Kapcsolat választása](#connections) · [Helyi modellek](#local) · [Késleltetés és architektúra](#latency) · [Költségek](#costs) · [Fordítás forráskódból](#build-from-source)
+
+<a id="download"></a>
 
 ## Letöltés és telepítés
 
@@ -24,7 +34,9 @@ Kérd meg az Openskyt, hogy mutassa meg a némítógombot egy videóhívásban, 
 
 Frissítést a **Settings → Preferences → Check for Updates** menüpontban vagy az értesítési területről kereshetsz. A napi GitHub-ellenőrzés bekapcsolható. Az alkalmazáson belüli telepítés macOS-en és Linux AppImage esetén működik. A `tar.gz` csomagot kézzel frissítsd.
 
-A macOS- és Windows-letöltések digitálisan alá vannak írva. A Mac-alkalmazást és a lemezképet az Apple notarizációs szolgáltatása is ellenőrizte. A Linuxon telepítse az alábbi X11 eszközt, vagy kövesse az Omarchy útmutatót egy aktív kijelzővel kísérleti Hyprland támogatásra. A többi Wayland asztali számítógépet nem támogatják. `xdotool` (X11) · [Omarchy / Hyprland](../linux.md)
+A macOS- és Windows-letöltések digitálisan alá vannak írva. A Mac-alkalmazást és a lemezképet az Apple notarizációs szolgáltatása is ellenőrizte. X11-hez telepítsd az `xdotool` eszközt. Ha Omarchy alatt Hyprlandet használsz, csak egy kijelző legyen aktív. [Omarchy / Hyprland](../linux.md)
+
+[GNOME / Wayland · Fordítás forráskódból](../linux.md#gnome-on-wayland)
 
 ## Bemutató
 
@@ -36,9 +48,11 @@ A bemutatóban az Opensky talál egy rózsaszín Instax Mini 13 fényképezőgé
 
 [Második bemutató · 3:40 · 2048 → LibreOffice → Excalidraw → háttérkép](https://saadkamal.github.io/opensky/#stargazing)
 
+<a id="quick-start"></a>
+
 ## Első indítás
 
-Fiók nélkül válaszd a **Skip for now** lehetőséget, írd be a `label Szia` parancsot, majd nyomj <kbd>Enter</kbd>-t.
+Fiók nélkül válaszd a **Skip for now** lehetőséget, írd be a `label Szia` parancsot, majd nyomj <kbd>Enter</kbd>-t. A Letöltések mappát az `open downloads` paranccsal nyithatod meg.
 
 1. **Connection** — A beállításkor vagy a **Settings** menüben válassz szolgáltatót és modellt. Az Opensky felismerheti a meglévő beállításokat és a Codexen keresztüli ChatGPT-bejelentkezést. Beállítások nélkül elsőként a Gemini 4 Live modellt ajánlja. Hanghoz keress **Voice** vagy **Live audio + video** jelzést.
 2. **Continue → Check all permissions** — Macen engedélyezd az **Accessibility** és **Screen Recording** hozzáférést, majd szükség esetén nyisd meg újra az Openskyt. Beszédhez engedélyezd a **Microphone** hozzáférést. Windowson a rendszergazdai ablakok nem vezérelhetők. Linuxon az app ellenőrzi az eszközöket.
@@ -85,6 +99,26 @@ A hosszabb igények a modelltől függnek. Offline beszédhez használd a többn
 
 Ezek a képernyőfelvételek bemutatják a macOS példákat. Az engedélyezési ellenőrzések az operációs rendszerektől eltérnek. [Preferences](../screenshots/preferences.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 
+<a id="compare"></a>
+
+## Az Opensky és az OpenAI Skydive összehasonlítása
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| Letöltés és telepítés | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| Kapcsolat választása | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [Költségek](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**Szükségem van a ChatGPT-re?** Nem. A beépített parancsok fiók nélkül is működnek. A felhőszolgáltatásokért külön díjat számíthatnak fel.
+
+**Működik a hangvezérlés internet nélkül?** Igen. Tölts le egy képeket értelmező modellt és a Whisper többnyelvű változatát. Mindkettőt a saját gépeden futtasd, és kapcsold ki az Ollama felhőfunkcióit. [Helyi modellek](#local)
+
+**Mit kérhetek az Opensky alkalmazástól?** „Mutasd meg a mikrofon némítógombját.”
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+
+<a id="connections"></a>
+
 ## Kapcsolat választása
 
 **Settings → Connection** — A Gemini Live hasznos, ha a képernyő megváltozik, miközben beszélsz. Ha a Codex már csatlakozik a ChatGPT-hez, egy hangmodell külön API-hitelek nélkül használhatja a terv kibocsátási egységét. Válasszon egy helyi lehetőséget, miután letöltötte a modellt, hogy offline működjön.
@@ -99,7 +133,7 @@ Ezek a képernyőfelvételek bemutatják a macOS példákat. Az engedélyezési 
 | OpenRouter API | Küld egy szöveges kérelemet vagy hangfelvételt egy képernyőképezéssel. Válasszon egy olyan modellt, amely támogatja a képeket és az eszközhívásokat, és ellenőrizze, hogy van-e hangtámogatás, mielőtt a beszédet használná. `google/gemini-4-neon` · [A modellkatalógus](https://openrouter.ai/models) |
 | Ollama | Beépített helyi látási modellt használ. [Whisper](../local.md#add-voice-with-whisper) · [Ollama](https://ollama.com/) |
 | MonstarX Studio | Használja a látásmodellt, amit a stúdió alkalmazásban töltenek be a számítógépen. [Whisper](../local.md#add-voice-with-whisper) · [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) |
-| MiniCPM Live | Experimentális helyi mikrofon és képernyő áramlás. Válaszok szövegben, második modell vagy API kulcs nélkül. [MiniCPM Live](../local.md#minicpm-live) |
+| MiniCPM Live | A mikrofon hangját és a képernyő képét helyben dolgozza fel. Második modell és API-kulcs nélkül, szövegben válaszol. [MiniCPM Live](../local.md#minicpm-live) |
 
 - **ChatGPT** — Opensky készen tartja a Codexot a kérések között. A támogatott modellek, mint például a GPT-6.3 Astra, a gyorsabb beállítások csökkentik a parancs befejező szünetet 360-ról 260 ms-re, és többet használhatnak az engedélyből. Hosszú állomások esetén használd a Codex alapértelmezett beállításait. A nem teljesített kérelem nem vált ki a fizetett API számlázásra. **Fast** · **Ultrafast** · **Use Codex settings**
 - **Gemini Live** — Kezdje meg megosztani a mikrofon vezérlésével. A stop mindkét patak végét jelenti. A szöveges mód képet küld igényre, és a válaszok a sávban jelennek meg.
@@ -107,13 +141,15 @@ Ezek a képernyőfelvételek bemutatják a macOS példákat. Az engedélyezési 
 - **Vercel AI Gateway** — A **Settings → Connection** menüben add meg az API-kulcsot, és válassz olyan modellt, amely támogatja a képeket és az eszközhívásokat. Beszédhez indítsd el a Whispert, majd nyomd meg a **Refresh** gombot. A hang a gépeden marad. Ha a modellre szükség van, a Vercel és a választott szolgáltató megkapja az átiratot és a képernyőképeket. `provider/model` · **Refresh** · [Gemini 4 Neon Fast](https://vercel.com/ai-gateway/models/google/gemini-4-neon-fast)
 - Illeszd be az API-kulcsot a **Settings** menüben, vagy állítsd be a környezeti változót az indítás előtt. A két OpenRouter-lehetőség közös kulcsot használ. A szolgáltatóváltás kikapcsolja az automatikus figyelést. `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 
+<a id="local"></a>
+
 ## Helyi modellek
 
 Először töltse le a modellfájlokat. A helyi szolgáltatások külön működnek az Opensky-től, és a beállítás után internet vagy API díj nélkül működhetnek. Az Opensky csatlakozik a helyi gépre, és ha a helyi szerver nem működik, nem vált át a felhőszolgáltatóhoz. [Teljes helyi beállítási útmutató](../local.md)
 
 - **Ollama** — Indítsd el az Ollamát, és kapcsold ki a felhőfunkcióit. Tölts le egy képeket kezelő modellt, válaszd ki a **Settings → Connection → Ollama** menüben, és mentsd a beállítást. `ollama pull qwen3-vl:2b-instruct` · `127.0.0.1:11434`
 - **MonstarX Studio** — Tölts be egy képeket kezelő modellt, például a 4 bites Qwen4 35B-A3B modellt a MonstarX Studióban Macen vagy Windowson. Hagyd kikapcsolva a hálózati megosztást. Modellváltáskor nyomd meg az Opensky **Refresh** gombját. A Studio 0.6.0-ban képekhez kapcsold ki a **Memory Saver** módot. `127.0.0.1:8080`
-- **Whisper** — Az alábbi parancsok lefordítják a whisper.cpp-t, és letöltik a többnyelvű `base` modellt (148 MB). A `small` modell 488 MB-os. Szükséges a Node.js 22.18 vagy újabb verziója, a CMake, egy C++ eszközlánc, a curl és a tar. A kiszolgálót Apple Silicon gépen tesztelték. A Windows- és Linux-változat kísérleti. `127.0.0.1:8178`
+- **Whisper** — Az alábbi parancsok lefordítják a whisper.cpp-t, és letöltik a többnyelvű `base` modellt (148 MB). A `small` modell 488 MB-os. Szükséges a Node.js 22.18 vagy újabb verziója, a CMake, egy C++ eszközlánc, a curl és a tar. A kiszolgálót Apple Silicon gépen tesztelték. A segédszervereket Windowson és Linuxon még tesztelni kell. `127.0.0.1:8178`
 
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
@@ -130,6 +166,8 @@ Hagyd futni a kiszolgálót. A **Settings → Connection** menüben válaszd az 
 npm run setup:opensky -- minicpm
 npm run opensky -- minicpm --memory-saver
 ```
+
+<a id="latency"></a>
 
 ## Késleltetés és architektúra
 
@@ -158,6 +196,8 @@ Az alábbi vizsgálatok során a látásmodellek hét vezérlőre mutatnak. Az i
 
 Egy másik tesztben a MiniCPM Live már betöltött állapotban mind a hat alkalommal felismerte az új színt. A szöveges válaszidő mediánja 1,31 s volt. Egy külön mérésben a **Memory Saver** 11,47 GiB-ról 9,89 GiB-ra csökkentette a kiszolgáló mért memóriacsúcsát. [Helyi modell időzítése és pontszámolás](../latency.md#local-models) · [A nyers eredmények](../benchmarks/)
 
+<a id="costs"></a>
+
 ## Költségek
 
 Az Opensky ingyenes. A beépített parancsok és helyi modellek után nincs API-díj. A ChatGPT a Codex-keretet használja. A dollárban megadott becslés óránként 30 hat másodperces hangparancsot, parancsonként egy műveletet és egy követő kérést, valamint három parancsonként új munkamenetet feltételez.
@@ -182,7 +222,11 @@ A Gemini Live mindkét sora ugyanazzal a 30 paranccsal számol. A költség att�
 
 <a name="build-from-source"></a>
 
+<a id="build-from-source"></a>
+
 ## Fordítás forráskódból
+
+Az alkalmazás, a tesztek és a csomagok a Codexben, [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) segítségével készültek.
 
 Használd a Node.js 24 és az npm. A Linuxon először telepítsd be az asztali eszközöket. [Linux útmutató](../linux.md)
 

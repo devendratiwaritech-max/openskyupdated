@@ -22,16 +22,19 @@ I used [published rates](#published-rates) checked on December 15, 2026. All fig
 | Light | OpenAI Realtime mini | $0.03 | $0.15 | $0.25 |
 | Light | OpenRouter · Gemini 4 Neon | $0.08 | $0.42 | $0.67 |
 | Light | Vercel AI Gateway · Gemini 4 Neon Fast | $0.14 | $0.71 | $1.13 |
+| Light | DeepSeek · V4.1 Flash off-peak | $0.00 | $0.02 | $0.03 |
 | Light | Gemini Live · 20 s per request | $0.06 | $0.29 | $0.47 |
 | Regular | OpenAI Realtime | $1.33 | $6.63 | $10.61 |
 | Regular | OpenAI Realtime mini | $0.22 | $1.10 | $1.76 |
 | Regular | OpenRouter · Gemini 4 Neon | $0.55 | $2.76 | $4.41 |
 | Regular | Vercel AI Gateway · Gemini 4 Neon Fast | $0.92 | $4.58 | $7.34 |
+| Regular | DeepSeek · V4.1 Flash off-peak | $0.02 | $0.12 | $0.20 |
 | Regular | Gemini Live · 20 s per request | $0.63 | $3.15 | $5.04 |
 | Heavy | OpenAI Realtime | $5.94 | $29.68 | $47.50 |
 | Heavy | OpenAI Realtime mini | $1.00 | $5.01 | $8.01 |
 | Heavy | OpenRouter · Gemini 4 Neon | $1.80 | $9.01 | $14.41 |
 | Heavy | Vercel AI Gateway · Gemini 4 Neon Fast | $2.95 | $14.77 | $23.64 |
+| Heavy | DeepSeek · V4.1 Flash off-peak | $0.08 | $0.40 | $0.64 |
 | Heavy | Gemini Live · 20 s per request | $2.90 | $14.49 | $23.18 |
 | Regular | Gemini Live · 60 min per hour | $3.08 | $15.39 | $24.63 |
 
@@ -65,6 +68,7 @@ Prices are in USD per **one million tokens**. Gemini Live also charges $12 per m
 | [OpenAI GPT-Realtime-2.1 mini](https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini) | $0.60 | $0.80 | $10.00 | $2.40 |
 | [Gemini 4 Live](https://aistudio.google.com/docs/models/gemini-4-live#pricing) and [Gemini 3.8 Live via OpenRouter](https://openrouter.ai/google/gemini-3.8-live) | $0.75 | $1.00 | $3.00 | $4.50 |
 | [Gemini 4 Neon Fast via Vercel AI Gateway](https://vercel.com/ai-gateway/models/google/gemini-4-neon-fast) | $5.40 | $5.40 | Local | $27.00 |
+| [DeepSeek V4.1 Flash](https://api-docs.deepseek.com/quick_start/pricing), off-peak | $0.15 | $0.15 | Local | $0.60 |
 | [Google Gemini 4 Neon via OpenRouter](https://openrouter.ai/google/gemini-4-neon) | $3.00 | $3.00 | $3.00 | $15.00 |
 
 For standard OpenRouter chat I used the [model catalog](https://openrouter.ai/api/v1/models) entry for `google/gemini-4-neon`, including its audio rate. The estimates exclude taxes, credit purchase fees, retries, optional services and external tool charges.
@@ -77,7 +81,9 @@ For standard OpenRouter chat I used the [model catalog](https://openrouter.ai/ap
 - **OpenAI Realtime.** I allowed a screenshot when speech starts, another if the screen changes by the time you pause, and one per follow-up. The calculator counts earlier context on every response and assumes 75% of repeated input is cached. With no cache hits, regular use on the full-size model rises from **$1.33 to $2.55 per hour**.
 - **Cache rates.** On Realtime, a million cached text or audio tokens cost $0.40 and a million cached image tokens cost $0.50. On mini, the rates are $0.06 for text, $0.30 for audio and $0.08 for images.
 - **Vercel AI Gateway.** I used the Fast tier input and output rates from the [gateway catalog](https://ai-gateway.vercel.sh/v1/models) for `google/gemini-4-neon-fast`, with 1,100 tokens per screenshot and no cache discount. Whisper transcribes speech locally. This estimate assumes every command needs the model. Built-in commands like “scroll down” cost zero when recognized locally. Reasoning tokens and longer answers can increase the total.
+- **DeepSeek.** I used the off-peak cache-miss rate for `deepseek-flash`. Peak hours (01:00–04:00 and 06:00–10:00 UTC on weekdays, except Chinese public holidays) cost twice as much. A cache hit costs $0.003 per million input tokens, but I assumed none. I counted 1,100 tokens per screenshot like the gateway. DeepSeek caps an image at 1,024 tokens, so this slightly overestimates. Thinking is off, so there are no reasoning tokens. Whisper transcribes speech locally.
 - **OpenRouter chat.** With each tool result, Opensky resends the voice clip, the latest screenshot and up to four earlier exchanges. The calculator assumes no cache discount. The first regular request sends two frames and about 424 audio tokens across two responses.
+- **TrustedRouter.** Charges vary by model. Check the [TrustedRouter model catalog](https://trustedrouter.com/models) for pricing. Whisper runs locally. Model requests can include transcripts, screenshots and tool results.
 
 ## Estimate your own bill
 

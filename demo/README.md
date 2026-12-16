@@ -93,7 +93,7 @@ Other recorder options are `gemini gemini-3.8-live`, `routerlive` with `OPENROUT
 
 ## Credits
 
-I built Opensky with GPT-6.3 Astra in Codex. [OpenAI’s Skydive](https://openai.com/index/meet-skydive/) inspired the project. This is an independent experiment.
+I built Opensky with GPT-6.3 Astra in Codex. [OpenAI’s Skydive](https://openai.com/index/meet-skydive/) inspired the project. Opensky is an independent project released under the [MIT license](../LICENSE).
 
 The [music and sound effects](score.py) are original. The voice uses [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) with `af_heart`. The [MIT license](../LICENSE) covers the original code and score. The finished videos, stills and GIF include kitchen footage under the [Mixkit Stock Video Free License](https://mixkit.co/license/#videoFree). Download source clips from Mixkit for your own edits.
 

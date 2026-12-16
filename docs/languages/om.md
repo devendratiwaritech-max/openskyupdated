@@ -1,12 +1,24 @@
-[← Afaanota](README.md) · [English](../../README.md)
+[← Afaanota](README.md) · Afaan Oromoo · [English](../../README.md)
 
-[![Opensky](../banner.png)](https://saadkamal.github.io/opensky/)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+</p>
 
-# Opensky · Afaan Oromoo
+# Opensky — Filannoo madda banaa hundarra gaarii kan bakka OpenAI Skydive bu’u
 
-Opensky sagantaa yaalii koodiin isaa banaa ta’ee fi yaada [OpenAI Skydive](https://openai.com/index/meet-skydive/) irraa maddeedha. Sagaleedhaan ykn barreessuun kompiitara keessan to’adhaa.
+**Opensky gargaaraa AI bilisaa kan macOS, Windows fi Linux irratti hojjetudha.** Sagalee ykn barreeffamaan akka appii banu, qabduu cuqaasuu fi foddaalee adda addaa keessatti barreessu gaafadhu. [ChatGPT](#connections) karaa Codex fayyadamaa yookaan [Gemini Live](#connections) filadhaa. Intarneetii malee hojjechuuf [Ollama](#local) fi [Whisper](#local) fayyadamaa.
 
-Opensky macOS, Windows fi Linux irratti sagantaalee bana, cuqaasa, foddaawwan keessattis barreessa. Waamicha viidiyoo irratti “Qabduu sagalee cufu na agarsiisi” jedhaa. Saffisni agarsiisa Skydive API uummataaf banaa ta’een itti dhiyaachuun ni danda’amaa kan jedhu qorachuuf kakaase. Sagantaan, yaalii fi paakeejjiin Codex keessatti [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) dhaan hojjetaman. Moodeela ofii keessanii filadhaa.
+**[Buufadhaa](#download)** · [Sagaleedhaan bituu · 33 s](https://saadkamal.github.io/opensky/#demo) · [Jalqaba itti fayyadamaa](#quick-start) · [Walbira qabuu Opensky fi OpenAI Skydive](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Sagaleedhaan bituu · 33 s"></a>
+</p>
+
+**“Yaada bitattootaa na argisiisuu dandeessaa?”** Opensky yaadni tokkichi fuula kaameraa bifa diimaa adiitti makamee irratti argamu waa’ee kaameraa adii akka ta’e agarsiisa.
+
+[Ajajoota kompiitaraa](#commands) · [Walqunnamtii filadhaa](#connections) · [Moodeelota kompiitaraa](#local) · [Saffisa deebii](#latency) · [Baasii](#costs) · [Koodii madda irraa ijaaruu](#build-from-source)
+
+<a id="download"></a>
 
 ## Buufadhaa
 
@@ -18,15 +30,19 @@ Opensky macOS, Windows fi Linux irratti sagantaalee bana, cuqaasa, foddaawwan ke
 | Windows · x64 · 0.7.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | `Setup.exe` kaasaa. ZIP yoo filattan, galmee guutuu baasuun `Opensky.exe` banaa. |
 | Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | [Meeshaalee deeskitooppii](../linux.md) fe’aa, faayila hiikaatii `./opensky` kaasaa. AppImage kaasuuf (`chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`). |
 
-Paakeejjiin Mac fi Windows mallatteeffaman. Apple sagantaa Mac fi fakkii diskii mirkaneesse. X11 `xdotool` fayyadama. Omarchy irratti qajeelfama Hyprland hordofaa, barruu ol kaasuuf fi furtuu gabaabaa qindeessuuf. Deeggarsi Hyprland yaalii irra jira, iskiriinii hojii irra jiru tokko barbaada.
+Paakeejjiin Mac fi Windows mallatteeffaman. Apple sagantaa Mac fi fakkii diskii mirkaneesse. X11 `xdotool` fayyadama. Omarchy irratti qajeelfama Hyprland hordofaa, barruu ol kaasuuf fi furtuu gabaabaa qindeessuuf. Hyprland iskiriinii hojii irra jiru tokko barbaada.
+
+[GNOME / Wayland · Koodii madda irraa ijaaruu](../linux.md#gnome-on-wayland)
 
 **Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Haaromsa **Settings → Preferences → Check for Updates** ykn bakka mallattoolee sirnaa keessaa ilaalaa. Yoo barbaaddan **Check GitHub daily for updates** banaa. Mac fi Linux AppImage haaromsa keessaa fe’uu danda’u. Paakeejjii tar.gz harkaan haaromsaa.
 
+<a id="quick-start"></a>
+
 ## Jalqaba itti fayyadamaa
 
-1. Herrega malee yaaluuf **Skip for now** filadhaa. `label Akkam` barreessaatii <kbd>Enter</kbd> tuqaa. “Akkam” iskiriinii irratti mul’ata.
+1. Herrega malee yaaluuf **Skip for now** filadhaa. `label Akkam` barreessaatii <kbd>Enter</kbd> tuqaa. “Akkam” iskiriinii irratti mul’ata. Galmee Downloads banuuf `open downloads` barreessaa.
 2. Sagaleedhaan ajajuuf ykn waa’ee iskiriinii gaafachuuf **Settings → Connection** banaatii moodeela **Voice** ykn **Live audio + video** filadhaa. Furtuu Google AI Studio waliin Gemini 4 Live filannoo jalqabaa dha. Opensky seensa ChatGPT kan Codex beekuu danda’a. **Continue → Check all permissions** filadhaa. Mac irratti **Accessibility** fi **Screen Recording** hayyamaa, yoo gaafatamtan deebisaa banaa. Sagaleef **Microphone** hayyamaa. Windows foddaawwan hayyama bulchaa qaban hin to’atu. Linux meeshaalee deeskitooppii sakatta’a.
 3. **Start listening** ykn **Use text only** filadhaa. Moodeela barreeffamaaf **Save changes** tuqaa. Dhiyeessaa fi moodeelli bakka galmee jala mul’atu. <kbd>Ctrl</kbd> + <kbd>Space</kbd> ykn **Show Opensky** fayyadamuun barruu banaa. Hojii irratti barruun ni dhokata. Yoo furtuun gabaabaan walitti bu’e **Preferences** ilaalaa.
 
@@ -37,6 +53,8 @@ Mac irratti **Settings → Permissions → Microphone → Allow** filadhaa. Hayy
 **Settings → Connection → Language** banaa. Afaan jijjiiruuf **Automatic** filadhaa ykn Afaan Oromoo filadhaa. Moodeela Afaan Oromoo hubatuun `Iskiriinii irratti maaltu mul’ata?` yaalaa. Ajajoonni armaan gadii moodeela malee hojjetu.
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [Whisper · 12](../benchmarks/whisper.md)
+
+<a id="commands"></a>
 
 ## Ajajoota kompiitaraa
 
@@ -77,6 +95,26 @@ Agarsiisa keessatti Opensky Instax Mini 13 halluu roosii JB Hi-Fi irraa argate, 
 
 [Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
 
+<a id="compare"></a>
+
+## Walbira qabuu Opensky fi OpenAI Skydive
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| Buufadhaa | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| Walqunnamtii filadhaa | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [Baasii](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**ChatGPT na barbaachisaa?** Lakki. Ajajoonni saganticha keessa jiran herrega malee ni hojjetu. Tajaajilli duumessaa kaffaltii dabalataa gaafachuu danda’a.
+
+**Intarneetii malee sagaleedhaan ajajuu nan danda’aa?** Eeyyee. Moodeela suuraa hubatuufi Whisper afaanota hedduu deeggaru buufadhu. Lamaanuu kompiitara kee irratti hojjechiisiitii tajaajila duumessaa Ollama dhaamsi. [Moodeelota kompiitaraa](#local)
+
+**Opensky maal gaafachuu nan danda’a?** “Qabduu maayikiroofonii dhaamsitu natti agarsiisi.”
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+
+<a id="connections"></a>
+
 ## Walqunnamtii filadhaa
 
 | Walqunnamtii | Hojii fi wanta barbaachisu |
@@ -90,6 +128,8 @@ Agarsiisa keessatti Opensky Instax Mini 13 halluu roosii JB Hi-Fi irraa argate, 
 `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 
 Furtuu **Settings → Connection** keessatti galchaa ykn dura jijjiiramaa sirnaa fayyadamaa. Walqunnamtiin OpenRouter lamaan furtuu tokko fayyadamu. Dhiyeessaa jijjiiruun dhaggeeffannaa ofumaan cufa. [Ollama](https://ollama.com/download) irratti duumessa cufaa, `ollama pull qwen3-vl:2b-instruct` kaasaa, moodeela `127.0.0.1:11434` irratti filadhaa. [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) Mac ykn Windows irratti Qwen4 fakkaatu fe’aa, qoodinsa neetworkii cufaa, API `127.0.0.1:8080` irratti dhiisaa, **Refresh** tuqaa.
+
+<a id="local"></a>
 
 ## Moodeelota kompiitaraa
 
@@ -117,6 +157,8 @@ Gemini Live fi MiniCPM Live callistanii illee maayikiroofonii fi iskiriinii jalq
 
 [SECURITY.md](../../SECURITY.md) · [Linux / Omarchy](../linux.md)
 
+<a id="latency"></a>
+
 ## Saffisa deebii
 
 Yaalii iskiriinii keessatti yeroo dubbii gidduutti duubni cuquliisa irraa gara diimaa jijjiirame. Deebiin saddeettanuu diimaa jedhan. Yeroon walqunnamtii fi xumura dubbii irraa hanga gaaffii gochaatti Gemini 4 Live irratti 0.83 fi 1.31 s, Gemini 3.8 Live OpenRouter irratti 3.47 fi 1.16 s ture. Cuqaasni hin lakkaa’amne. Gemini [sekondiitti fakkii tokko](https://aistudio.google.com/docs/live-api/capabilities#sending-video) erga. Yaaliin [Skydive](https://learn.chatgpt.com/docs/features/skydive) jijjiirama arguu fi cuqaasuu safara.
@@ -132,6 +174,8 @@ M3 Max 48 GB irratti Whisper qophaa’e sagalee dhumaa irraa hanga ajaja siqsuut
 | Qwen3-VL 8B · Ollama | 4.94 s | 7/7 |
 
 [Opensky](https://saadkamal.github.io/opensky/inside-opensky/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
+
+<a id="costs"></a>
 
 ## Baasii
 
@@ -152,7 +196,11 @@ Opensky bilisa. Ajajootaa fi moodeelota kompiitaraa irratti kaffaltiin API hin j
 
 Tarreen duwwaa yoo ta’e sarvarii kaasaa **Refresh** tuqaa. **Text only** yoo mul’ate Whisper fi hayyama maayikiroofonii mirkaneeffadhaa. Mac irratti hayyama booda deebisaa banaa. Linux irratti meeshaalee fi bakka mallattoolee ilaalaa, furtuu ol kaa’uuf Secret Service ykn KWallet banaa. Cuqaasni yoo dogoggore dhaabaa. MiniCPM yoo hin fe’amne moodeelota gurguddoo biroo yaadannoo keessaa baasaa.
 
+<a id="build-from-source"></a>
+
 ## Koodii madda irraa ijaaruu
+
+Sagantaan, yaalii fi paakeejjiin Codex keessatti [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) dhaan hojjetaman.
 
 Node.js 24 fi npm fayyadamaa. Linux irratti dura [meeshaalee deeskitooppii](../linux.md) fe’aa.
 

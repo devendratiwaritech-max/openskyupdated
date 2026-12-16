@@ -1,14 +1,22 @@
-[← Keeled](README.md) · [English](../../README.md)
+[← Keeled](README.md) · Eesti · [English](../../README.md)
 
-[![Opensky](../banner.png)](https://saadkamal.github.io/opensky/)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+</p>
 
-# Opensky · Eesti
+# Opensky — Parim avatud lähtekoodiga alternatiiv OpenAI Skydive’ile
 
-Opensky abil saad arvutit juhtida nii hääle kui ka kirjalike käskudega. See on eksperimentaalne avatud lähtekoodiga alternatiiv, mis sai inspiratsiooni projektist [OpenAI Skydive](https://openai.com/index/meet-skydive/).
+**Opensky on tasuta tehisintellekti abil töötav töölauaabiline macOS-i, Windowsi ja Linuxi jaoks.** Ütle või kirjuta, milliseid rakendusi avada, kuhu klõpsata ja mida eri akendesse sisestada. Kasuta [ChatGPT](#models)-d Codexi kaudu või vali [Gemini Live](#models). Võrguühenduseta saad töötada [Ollama](#local) ja [Whisper](#local)iga.
 
-Palu Opensky'l osutada videokõne vaigistusnupule või laadida alla rõngastega pilt. Rakendus avab programme, klõpsab, sisestab teksti ja töötab mitmes aknas macOS-is, Windowsis ja Linuxis. Projekt algas katsena uurida, kas avalike API-dega saab saavutada Skydive'i demole lähedase kiiruse. Rakendus, testid ja paketid valmisid [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) abil Codexis. Oma päringute mudeli valid ise.
+**[Allalaadimine](#install)** · [Ostlemine häälkäskudega · 33 s](https://saadkamal.github.io/opensky/#demo) · [Alustamine](#start) · [Opensky ja OpenAI Skydive’i võrdlus](#compare)
 
-[Allalaadimine](#install) · [Alustamine](#start) · [Kohalikud käsud](#commands) · [Ühendused ja mudelid](#models) · [Kasutamine võrguühenduseta](#local) · [Kui kiiresti Opensky reageerib?](#latency) · [Kulud](#cost) · [Käivitamine lähtekoodist](#build-from-source)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Ostlemine häälkäskudega · 33 s"></a>
+</p>
+
+**„Kas saad arvustusi näidata?“** Opensky leiab roosa kaamera lehelt ühe arvustuse ja märkab, et see käib valge mudeli kohta.
+
+[Kohalikud käsud](#commands) · [Ühendused ja mudelid](#models) · [Kasutamine võrguühenduseta](#local) · [Kui kiiresti Opensky reageerib?](#latency) · [Kulud](#cost) · [Käivitamine lähtekoodist](#build-from-source)
 
 <a id="install"></a>
 
@@ -22,7 +30,9 @@ Palu Opensky'l osutada videokõne vaigistusnupule või laadida alla rõngastega 
 | Windows · x64 | [**Setup.exe**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Windowsis käivita `Setup.exe`. ZIP-faili puhul paki kogu kaust lahti ja ava `Opensky.exe`. |
 | Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | **AppImage** · `chmod +x Opensky-0.7.0-linux-x64.AppImage` → `./Opensky-0.7.0-linux-x64.AppImage` · **tar.gz** · Linuxis paigalda vajalikud tööriistad, paki arhiiv lahti ja käivita `./opensky`. |
 
-Maci ja Windowsi failid on digiallkirjastatud. Apple on Maci rakenduse ja kettatõmmise kontrollinud ja kinnitanud. X11 vajab tööriista `xdotool`. Hyprlandi tugi on katseline ja korraga saab kasutada üht ekraani. [Omarchy / Hyprland](../linux.md)
+Maci ja Windowsi failid on digiallkirjastatud. Apple on Maci rakenduse ja kettatõmmise kontrollinud ja kinnitanud. X11 vajab tööriista `xdotool`. Hyprlandis kasuta korraga ainult üht aktiivset ekraani. [Omarchy / Hyprland](../linux.md)
+
+[GNOME / Wayland · Käivitamine lähtekoodist](../linux.md#gnome-on-wayland)
 
 Windowsis, Macis ja Linuxi AppImage’is vali süsteemisalvest või menüüst **Settings → Preferences** valik **Check for Updates**. Soovi korral kontrollib Opensky GitHubi iga päev. Arhiivi tar.gz uuenda käsitsi.
 
@@ -46,7 +56,7 @@ Demos leiab Opensky JB Hi-Fi poest roosa Instax Mini 13 kaamera, avab arvustuse 
 
 ## Alustamine
 
-Kontota proovimiseks vali **Skip for now**, kirjuta `label Tere` ja vajuta klahvi <kbd>Enter</kbd>. Ekraanile ilmub korraks tervitus.
+Kontota proovimiseks vali **Skip for now**, kirjuta `label Tere` ja vajuta klahvi <kbd>Enter</kbd>. Ekraanile ilmub korraks tervitus. Allalaadimiste kausta avamiseks kirjuta `open downloads`.
 
 1. **Settings → Connection**. Google AI Studio võtmega on esimene valik Gemini 4 Live. Opensky tunneb ära ka Codexi kaudu loodud ChatGPT seansi. Hääle jaoks otsi märget **Voice** või **Live audio + video**.
 2. **Continue → Check all permissions**. Kontrolli jaotises **Permissions** õigusi **Desktop control** (Macis **Accessibility**) ja **Screen capture**. Valikut **Microphone** vajad ainult hääljuhtimiseks. Pilveteenused võivad saada ekraanipilte ja mikrofonist heli. Macis ava rakendus vajaduse korral uuesti. Windowsis ei saa juhtida administraatori õigustega aknaid. Linuxis kontrollib rakendus vajalikke tööriistu.
@@ -91,6 +101,24 @@ Lõpeta jagamine nupuga **Stop**. Sisesta korraga üks käsk. Tuvastatud käsud 
 
 Saad proovida ka neid ingliskeelseid käske. [`open downloads` · `next tab` · `zoom in` · `a little more`](../commands.md)
 
+<a id="compare"></a>
+
+## Opensky ja OpenAI Skydive’i võrdlus
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| Allalaadimine | [macOS · Windows · Linux](#install) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| Ühendused ja mudelid | [ChatGPT · Gemini Live · OpenRouter](#models) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [Kulud](#cost) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**Kas mul on vaja ChatGPT-d?** Ei. Sisseehitatud käsud töötavad ilma kontota. Pilveteenused võivad olla tasulised.
+
+**Kas hääljuhtimine töötab ka võrguühenduseta?** Jah. Laadi alla pildituvastusmudel ja Whisperi mitmekeelne versioon. Käivita mõlemad oma arvutis ja lülita Ollama pilvefunktsioonid välja. [Kasutamine võrguühenduseta](#local)
+
+**Mida saan Openskylt paluda?** „Näita mulle mikrofoni vaigistamise nuppu.“
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+
 <a id="models"></a>
 
 ## Ühendused ja mudelid
@@ -123,7 +151,7 @@ ollama pull qwen3-vl:2b-instruct
 
 **MonstarX Studio**. Laadi Macis või Windowsis nägemismudel, keela võrgus jagamine ja vajuta Openskys **Refresh**. Studio 0.6.0 puhul lülita piltide jaoks **Memory Saver** välja. Uues lähtekoodis toetab 10 GB profiil sobivate Qwen4 kaaludega pilte. 5 GB profiil sobib tekstile.
 
-**Whisper**. Mitmekeelne `base` (148 MB) vajab tööriistu Node.js 24, CMake, C++, curl ja tar. Katsetasin Studio skripte Apple Siliconil. Windowsi ja Linuxi tugi on katseline.
+**Whisper**. Mitmekeelne `base` (148 MB) vajab tööriistu Node.js 24, CMake, C++, curl ja tar. Katsetasin Studio skripte Apple Siliconil. Windowsi ja Linuxi jaoks mõeldud abiservereid tuleb veel testida.
 
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
@@ -197,6 +225,8 @@ Gemini Live’i kahe rea vahel erineb vaid ekraani ja mikrofoni jagamise aeg. [H
 <a id="build-from-source"></a>
 
 ## Käivitamine lähtekoodist
+
+Rakendus, testid ja paketid valmisid [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) abil Codexis.
 
 Kasuta Node.js 24 ja npm-i. Linuxis paigalda esmalt töölaua tööriistad.
 

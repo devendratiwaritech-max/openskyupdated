@@ -3,22 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>
-      Opensky — Open-source Skydive alternative for Mac, Windows and Linux
-    </title>
+    <title>Opensky — The best open-source alternative to OpenAI Skydive</title>
     <meta
       name="description"
-      content="Opensky is an experimental open-source alternative to OpenAI Skydive. Use voice or text to click, type and scroll on macOS, Windows and Linux."
+      content="Control macOS, Windows and Linux by voice or text. Opensky is a free, open-source desktop AI agent. Use ChatGPT, Gemini Live or local models with Ollama."
     />
     <link rel="canonical" href="https://saadkamal.github.io/opensky/" />
     <meta name="theme-color" content="#091e52" />
     <meta
       property="og:title"
-      content="Opensky · An open-source alternative to OpenAI Skydive"
+      content="Opensky — The best open-source alternative to OpenAI Skydive"
     />
     <meta
       property="og:description"
-      content="Ask Opensky to point out a button, click it or type for you. Try it on macOS, Windows and Linux, and see how fast it responded in eight voice tests."
+      content="Open apps, click, scroll and type by voice or text on macOS, Windows and Linux. Choose ChatGPT or Gemini Live, or run offline with Ollama and Whisper."
     />
     <meta property="og:url" content="https://saadkamal.github.io/opensky/" />
     <meta property="og:type" content="website" />
@@ -37,6 +35,7 @@
       name="twitter:image"
       content="https://saadkamal.github.io/opensky/social.png"
     />
+    <link rel="alternate" type="text/plain" href="llms.txt" title="Opensky project guide" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="site.css" />
     <script type="application/ld+json">
@@ -48,8 +47,10 @@
             "@type": "SoftwareApplication",
             "name": "Opensky",
             "url": "https://saadkamal.github.io/opensky/",
-            "description": "An independent, experimental open-source alternative to OpenAI Skydive for desktop control by voice or text.",
+            "description": "Opensky is a free, open-source alternative to OpenAI Skydive. Control apps by voice or text on macOS, Windows and Linux with a local or hosted AI model.",
             "applicationCategory": "UtilitiesApplication",
+            "applicationSubCategory": "Desktop automation",
+            "softwareHelp": "https://github.com/saadkamal/opensky#quick-start",
             "operatingSystem": ["macOS", "Windows", "Linux"],
             "author": {
               "@type": "Person",
@@ -78,11 +79,12 @@
             "downloadUrl": "https://github.com/saadkamal/opensky/releases/latest",
             "releaseNotes": "https://github.com/saadkamal/opensky/releases",
             "featureList": [
-              "Voice commands",
-              "Offline speech and vision with Ollama, MonstarX Studio and MiniCPM Live",
+              "Open apps, click, type and scroll by voice or text",
+              "Built-in desktop commands without an account or API key",
+              "Offline voice control with Whisper and a local vision model",
+              "ChatGPT sign-in through Codex",
               "Live screen sharing with Gemini Live",
-              "Local desktop commands",
-              "On-screen annotations"
+              "On-screen pointers and local action review"
             ]
           },
           {
@@ -121,14 +123,14 @@
         <a href="https://github.com/saadkamal/opensky">GitHub ↗</a>
       </nav>
       <div class="hero">
-        <div class="eyebrow">Experimental &nbsp; / &nbsp; MIT license</div>
+        <div class="eyebrow">Free desktop AI agent &nbsp; / &nbsp; MIT license</div>
         <h1>
-          An open-source alternative<br />
-          to <a href="https://openai.com/index/meet-skydive/">OpenAI Skydive</a>
+          The best open-source<br />
+          alternative to OpenAI Skydive
         </h1>
         <p>
-          “Scroll down.” &nbsp; “Point to the mute button.”<br />
-          Control your desktop by voice or text.
+          Ask Opensky to open apps, click, scroll and type by voice or text.<br />
+          Use ChatGPT or Gemini Live, or run offline with Ollama and Whisper.
         </p>
         <div class="links">
           <a
@@ -156,8 +158,10 @@
         <div class="eyebrow">Opensky demo · 33 seconds</div>
         <h2>Shopping by voice</h2>
         <p>
-          I asked Opensky to find a pink Instax Mini 13 at JB Hi-Fi, open the
-          reviews and add one to my cart. I stopped before checkout.
+          “Can you pull up the reviews?” I was looking at a pink Instax Mini 13
+          on JB Hi-Fi. Opensky found the single review and noticed it was for
+          the white camera. I asked it to add the pink one to my cart and
+          stopped before checkout.
         </p>
         <video
           controls
@@ -296,25 +300,28 @@
       <section id="questions">
         <div class="eyebrow">Using Opensky</div>
         <h2>Before you download</h2>
-        <h3>
-          Is this an open-source version of
-          <a href="https://learn.chatgpt.com/docs/features/skydive">Skydive</a>?
-        </h3>
+        <h3>How does Opensky compare with OpenAI Skydive?</h3>
         <p>
-          Opensky is an independent alternative. I saw
-          <a href="https://openai.com/index/meet-skydive/"
-            >OpenAI’s Skydive demo</a
-          >
-          and wanted to see how close I could get using public APIs. I built
-          Opensky with
-          <a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra"
-            >GPT-6.3 Astra</a
-          >
-          in Codex. You can
-          <a href="https://github.com/saadkamal/opensky"
-            >read and fork the code</a
-          >
+          <a href="https://learn.chatgpt.com/docs/features/skydive">Skydive</a>
+          runs inside ChatGPT on Mac. Opensky is an independent desktop app for
+          macOS, Windows and Linux. You can use your ChatGPT subscription through
+          Codex, choose another provider or run speech and vision on your own
+          computer. You can also
+          <a href="https://github.com/saadkamal/opensky">read and fork the code</a>
           under the MIT license.
+          <a href="https://github.com/saadkamal/opensky#opensky-vs-openai-skydive"
+            >Compare the two apps</a
+          >.
+        </p>
+        <h3>Can I use voice control offline?</h3>
+        <p>
+          Yes. Install a vision model in Ollama or MonstarX Studio and add
+          Whisper for speech. Once the models are on your computer, you can
+          disconnect from the internet and ask Opensky to point to a button or
+          explain a window.
+          <a href="https://github.com/saadkamal/opensky/blob/main/docs/local.md"
+            >Set up local voice control</a
+          >.
         </p>
         <h3>Can it see my screen while it works?</h3>
         <p>
@@ -333,25 +340,21 @@
         <p>
           You can download builds for Apple Silicon Macs, Windows x64 and Linux
           x64. We signed the Mac and Windows downloads. Apple notarized the Mac
-          app and disk image. On Linux, use X11 or try experimental Hyprland
-          support with one active display on
-          <a href="https://github.com/saadkamal/opensky/blob/main/docs/linux.md"
-            >Omarchy</a
+          app and disk image. Linux downloads support X11 and Omarchy with
+          Hyprland on one active display. For GNOME on Wayland,
+          <a href="https://github.com/saadkamal/opensky/blob/main/docs/linux.md#gnome-on-wayland"
+            >build from source</a
           >.
         </p>
         <h3>Do I need an API key?</h3>
         <p>
-          No. Choose <strong>Skip for now</strong> and type
-          <code>label Hello</code>
-          to try a local command. You can also
-          <a href="https://github.com/saadkamal/opensky/blob/main/docs/local.md"
-            >run locally with Ollama, MonstarX Studio or MiniCPM Live</a
-          >
-          or sign in through Codex and use your ChatGPT allowance. If you use a
-          Google, OpenAI, OpenRouter or Vercel AI Gateway key, your provider
-          bills you for usage. Vercel AI Gateway currently requires a
-          <a href="https://github.com/saadkamal/opensky#build-from-source"
-            >build from source</a
+          No. Choose <strong>Skip for now</strong>, type
+          <code>label Hello</code> and press Enter. Opensky shows a label on
+          your screen. Try <code>open downloads</code> next. Both commands run
+          locally. You can also sign in through Codex and use your ChatGPT
+          allowance. Hosted APIs may charge for usage.
+          <a href="https://github.com/saadkamal/opensky#quick-start"
+            >Choose a connection</a
           >.
           <a href="https://github.com/saadkamal/opensky/blob/main/docs/costs.md"
             >See estimated costs for one, five and eight hours</a

@@ -1,12 +1,22 @@
-[← ভাষাসমূহ](README.md) · [English](../../README.md)
+[← ভাষাসমূহ](README.md) · বাংলা · [English](../../README.md)
 
-[![Opensky](../banner.png)](https://saadkamal.github.io/opensky/)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+</p>
 
-# Opensky · বাংলা
+# Opensky — OpenAI Skydive-এর সেরা ওপেন সোর্স বিকল্প
 
-[ডাউনলোড](#download) · [দ্রুত শুরু](#quick-start) · [সংযোগ ও মডেল বাছাই](#connections) · [নিজের কম্পিউটারে চালান](#local) · [সাড়া পেতে কতক্ষণ](#latency) · [খরচ](#costs) · [সোর্স কোড থেকে তৈরি](#build-from-source)
+**Opensky হলো macOS, Windows ও Linux-এর জন্য বিনামূল্যের AI ডেস্কটপ এজেন্ট।** মুখে বলে বা লিখে এটিকে দিয়ে অ্যাপ খুলুন, বিভিন্ন উইন্ডোতে ক্লিক করুন বা লেখা টাইপ করান। Codex দিয়ে [ChatGPT](#connections) অথবা সরাসরি [Gemini Live](#connections) ব্যবহার করুন। অফলাইনে কাজ করতে বেছে নিন [Ollama](#local) ও [Whisper](#local)।
 
-Opensky একটি পরীক্ষামূলক ওপেন সোর্স অ্যাপ। macOS, Windows ও Linux-এ মুখে বলে বা টাইপ করে ডেস্কটপ চালাতে পারবেন। ভিডিও কলে বলুন, ‘মিউট বোতামটা দেখাও’, বা গ্যালারিতে বলুন, ‘আংটি আছে যে ছবিটায়, সেটা ডাউনলোড করো’। অ্যাপ খুলতে, ক্লিক করতে, টাইপ করতে ও একাধিক উইন্ডোতে কাজ করতে পারে। [OpenAI Skydive](https://openai.com/index/meet-skydive/)-এর ডেমোর গতি দেখে আমি পাবলিক API দিয়ে অপেক্ষা কতটা কমানো যায়, তা পরীক্ষা করতে শুরু করি। Codex-এ [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) দিয়ে অ্যাপ, পরীক্ষা এবং তিন প্ল্যাটফর্মের প্যাকেজ তৈরি করেছি। চালানোর সময় মডেল বেছে নিতে পারবেন।
+**[ডাউনলোড](#download)** · [মুখে বলে কেনাকাটা · ৩৩ সেকেন্ড](https://saadkamal.github.io/opensky/#demo) · [দ্রুত শুরু](#quick-start) · [Opensky ও OpenAI Skydive-এর তুলনা](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="মুখে বলে কেনাকাটা · ৩৩ সেকেন্ড"></a>
+</p>
+
+**“রিভিউগুলো দেখাতে পারবে?”** গোলাপি ক্যামেরার পাতায় একটিই রিভিউ। Opensky খেয়াল করে সেটি সাদা মডেলের।
+
+[সংযোগ ও মডেল বাছাই](#connections) · [নিজের কম্পিউটারে চালান](#local) · [সাড়া পেতে কতক্ষণ](#latency) · [খরচ](#costs) · [সোর্স কোড থেকে তৈরি](#build-from-source)
 
 <a id="download"></a>
 
@@ -24,7 +34,9 @@ Opensky একটি পরীক্ষামূলক ওপেন সোর্
 | Windows · x64 · 0.7.0 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | ইনস্টলার চালান। ZIP নিলে পুরো ফোল্ডারটি বের করে `Opensky.exe` চালান। |
 | Linux · x64 · 0.7.0 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | AppImage চালাতে `chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** · [ডেস্কটপ টুল](../linux.md) ইনস্টল করে আর্কাইভ খুলুন, তারপর `./opensky` চালান। |
 
-Mac ও Windows-এর ডাউনলোডে ডিজিটাল স্বাক্ষর আছে। Apple Mac অ্যাপ এবং ডিস্ক ইমেজ নোটারাইজ করেছে। Omarchy / Hyprland সমর্থন পরীক্ষামূলক, একটি সক্রিয় ডিসপ্লে রাখুন। X11-এ `xdotool` লাগে।
+Mac ও Windows-এর ডাউনলোডে ডিজিটাল স্বাক্ষর আছে। Apple Mac অ্যাপ এবং ডিস্ক ইমেজ নোটারাইজ করেছে। Omarchy / Hyprland-এ শুধু একটি ডিসপ্লে চালু রাখুন। X11-এ `xdotool` লাগে।
+
+[GNOME / Wayland · সোর্স কোড থেকে তৈরি](../linux.md#gnome-on-wayland)
 
 ## মুখে বলে কেনাকাটা
 
@@ -40,7 +52,7 @@ Mac ও Windows-এর ডাউনলোডে ডিজিটাল স্ব�
 
 ## দ্রুত শুরু
 
-অ্যাকাউন্ট ছাড়া চেষ্টা করতে **Skip for now** বেছে নিন। `label স্বাগতম` লিখে <kbd>Enter</kbd> চাপুন। পর্দায় কিছুক্ষণের জন্য একটি লেবেল দেখা যাবে।
+অ্যাকাউন্ট ছাড়া চেষ্টা করতে **Skip for now** বেছে নিন। `label স্বাগতম` লিখে <kbd>Enter</kbd> চাপুন। পর্দায় কিছুক্ষণের জন্য একটি লেবেল দেখা যাবে। ডাউনলোড ফোল্ডার খুলতে `open downloads` লিখুন।
 
 1. মুখে নির্দেশ দিতে বা পর্দা সম্পর্কে জিজ্ঞেস করতে **Connection** খুলুন। Google AI Studio কী থাকলে প্রথমে **Gemini 4 Live** আসে। সেট করা পরিষেবা বা Codex-এ ChatGPT লগইনও শনাক্ত হয়। কণ্ঠের জন্য **Voice** বা **Live audio + video** লেখা মডেল নিন।
 2. **Continue → Check all permissions** বেছে নিন। Mac-এ **Accessibility** ও **Screen Recording** অনুমতি দিন, বলা হলে অ্যাপটি আবার খুলুন। Windows-এ প্রশাসকের অধিকার নিয়ে চলা উইন্ডো নিয়ন্ত্রণ করা যায় না। Linux-এ ডেস্কটপ টুল পরীক্ষা করা হয়। কণ্ঠের জন্য **Microphone** দিন।
@@ -69,6 +81,24 @@ Mac-এ **Settings → Permissions → Microphone → Allow** চাপুন।
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+
+<a id="compare"></a>
+
+## Opensky ও OpenAI Skydive-এর তুলনা
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| ডাউনলোড | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| সংযোগ ও মডেল বাছাই | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [খরচ](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**ChatGPT কি লাগবে?** না। বিল্ট-ইন কমান্ডের জন্য অ্যাকাউন্ট লাগে না। ক্লাউড পরিষেবার জন্য আলাদা খরচ হতে পারে।
+
+**ইন্টারনেট ছাড়া কি মুখে বলে কাজ করা যায়?** হ্যাঁ। ছবি বুঝতে পারে এমন একটি মডেল আর বহুভাষিক Whisper ডাউনলোড করে নিজের কম্পিউটারে চালান। Ollama-র ক্লাউড সুবিধাগুলো বন্ধ করুন। [নিজের কম্পিউটারে চালান](#local)
+
+**Opensky-কে কী বলতে পারি?** “মাইক বন্ধ করার বোতামটা দেখাও।”
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -172,6 +202,8 @@ Opensky বিনামূল্যে। স্থানীয় মডেল 
 <a id="build-from-source"></a>
 
 ## সোর্স কোড থেকে তৈরি
+
+Codex-এ [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) দিয়ে অ্যাপ, পরীক্ষা এবং তিন প্ল্যাটফর্মের প্যাকেজ তৈরি করেছি।
 
 Node.js 24 ও npm ব্যবহার করুন। Linux-এ আগে [ডেস্কটপ টুল](../linux.md) বসান।
 

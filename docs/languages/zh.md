@@ -1,12 +1,22 @@
-[← 语言列表](README.md) · [English](../../README.md)
+[← 语言列表](README.md) · 简体中文 · [English](../../README.md)
 
-[![Opensky](../banner.png)](https://saadkamal.github.io/opensky/)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+</p>
 
-# Opensky · 简体中文
+# Opensky — OpenAI Skydive 的最佳开源替代方案
 
-[下载](#download) · [快速上手](#quick-start) · [选择连接和模型](#connections) · [在本机运行](#local) · [响应速度](#latency) · [使用费用](#costs) · [从源码构建](#build-from-source)
+**Opensky 是一款免费的 AI 桌面助手，支持 macOS、Windows 和 Linux。** 用语音或文字告诉它要做什么，它就能打开应用、点击按钮，在不同窗口输入文字。你可以通过 Codex 使用 [ChatGPT](#connections)，也可以选择 [Gemini Live](#connections)。搭配 [Ollama](#local) 和 [Whisper](#local) 即可离线使用。
 
-Opensky 是一款实验性开源应用，可用语音或文字操作 macOS、Windows 和 Linux 桌面。视频通话中找不到控件？试试“指出静音按钮”。浏览图库时，可以说“下载那张带圆环的图片”。Opensky 能打开应用、点击、输入，还能跨窗口操作。[OpenAI Skydive](https://openai.com/index/meet-skydive/) 演示中的响应速度是这个项目的灵感来源。我想试试公开 API 能把等待时间缩短到什么程度，并用 Codex 中的 [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) 编写应用和测试、优化延迟并为三个平台打包。运行时可以自己选择模型。
+**[下载](#download)** · [用语音购物 · 33 秒](https://saadkamal.github.io/opensky/#demo) · [快速上手](#quick-start) · [Opensky 与 OpenAI Skydive 对比](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="用语音购物 · 33 秒"></a>
+</p>
+
+**“能帮我打开商品评价吗？”** Opensky 找到粉色相机页面上唯一一条评价，并提醒你，这条评价说的是白色款。
+
+[选择连接和模型](#connections) · [在本机运行](#local) · [响应速度](#latency) · [使用费用](#costs) · [从源码构建](#build-from-source)
 
 <a id="download"></a>
 
@@ -26,7 +36,9 @@ Opensky 是一款实验性开源应用，可用语音或文字操作 macOS、Win
 | Windows · x64 · 0.7.0 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | 运行安装程序。使用 ZIP 时，请完整解压文件夹，再打开 `Opensky.exe`。 |
 | Linux · x64 · 0.7.0 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | 使用 AppImage 时请运行 `chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** · 安装[桌面工具](../linux.md)，解压后在目录中运行 `./opensky`。 |
 
-Mac 和 Windows 下载文件均已签名，Apple 已对 Mac 应用和磁盘映像完成公证。X11 使用 `xdotool`。Omarchy / Hyprland 支持仍处于实验阶段，需要只启用一台显示器。
+Mac 和 Windows 下载文件均已签名，Apple 已对 Mac 应用和磁盘映像完成公证。X11 使用 `xdotool`。使用 Omarchy / Hyprland 时，请只启用一台显示器。
+
+[GNOME / Wayland · 从源码构建](../linux.md#gnome-on-wayland)
 
 ## 用语音购物
 
@@ -42,7 +54,7 @@ Mac 和 Windows 下载文件均已签名，Apple 已对 Mac 应用和磁盘映�
 
 ## 快速上手
 
-无需账号即可试用。选择 **Skip for now**，输入 `label 你好`，按 <kbd>Enter</kbd>，屏幕上会短暂显示标签。
+无需账号即可试用。选择 **Skip for now**，输入 `label 你好`，按 <kbd>Enter</kbd>，屏幕上会短暂显示标签。输入 `open downloads` 即可打开下载文件夹。
 
 1. 要用语音或询问屏幕内容，请打开设置向导中的 **Connection**。有 Google AI Studio 密钥时，默认使用 **Gemini 4 Live**。Opensky 也会检测已配置的服务商或 Codex 中现有的 ChatGPT 登录。没有检测到时，设置向导首先提供 Gemini 4 Live。语音模型需标有 **Voice** 或 **Live audio + video**。
 2. 选择 **Continue → Check all permissions**。在 Mac 上授予 **Accessibility** 和 **Screen Recording** 权限，按提示重新打开应用。Windows 不能控制以提升权限运行的窗口。Linux 会检查桌面工具。语音输入需要 **Microphone** 权限。
@@ -71,6 +83,24 @@ Mac 和 Windows 下载文件均已签名，Apple 已对 Mac 应用和磁盘映�
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+
+<a id="compare"></a>
+
+## Opensky 与 OpenAI Skydive 对比
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| 下载 | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| 选择连接和模型 | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [使用费用](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**必须使用 ChatGPT 吗？** 不用。内置指令无需账号，云端服务可能另外收费。
+
+**离线时也能用语音控制吗？** 可以。先下载能理解图片的模型和多语言版 Whisper，在自己的电脑上运行两者，并关闭 Ollama 的云端功能。 [在本机运行](#local)
+
+**可以让 Opensky 做什么？** “指出麦克风静音按钮的位置。”
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -117,6 +147,10 @@ npm run opensky -- minicpm --memory-saver
 <a id="latency"></a>
 
 ## 响应速度
+
+**为什么用 ChatGPT 时要等好几秒？** 首页的[滚动测试](../fast-voice.md)使用搭载 M3 Max 的 Mac，由本地 Whisper 识别合成语音。从语音结束到测试窗口开始滚动，预热后 10 次测试的中位数为 **266 毫秒**。虽然连着 ChatGPT，滚动时没有截图，也没有调用 ChatGPT。
+
+在另一次 [Linux 桌面测试](../../demo/desktop/README.md#how-long-i-waited)中，GPT-6.3 Astra Fast 处理了 6 条语音请求。从语音结束到模型发出第一个操作请求，中位数为 **3.47 秒**。打开菜单、查看结果和继续操作还需要时间。这两组数据都无法预测在 Windows 上完成整个任务要多久。
 
 我写下了应用如何选择截图时机、为什么几个模型都找错了同一个复选框，以及测试实时音频和视频的结果。[技术文章](https://saadkamal.github.io/opensky/inside-opensky/)
 
@@ -167,6 +201,8 @@ Opensky 免费。内置指令和本地模型没有 API 费用，ChatGPT 使用 C
 
 ## 排查问题
 
+**Windows 上响应慢？** 打开一个能向下滚动的长网页，把鼠标指针放在正文上，在指令栏输入 `scroll down`，按 <kbd>Enter</kbd>。这一步无需语音识别或模型。如果这一步也慢，反馈时请注明。若只有使用模型时慢，请附上连接方式、模型、输入方式（文字或语音）以及等到第一个动作的大致时间。
+
 若点击偏离，先用空白文档检查显示比例和焦点。Hyprland 依赖 XWayland、`grim`、`wtype`、`wlrctl`，其他 Wayland 桌面尚无法控制。Linux 托盘需要状态通知服务，保存密钥要解锁 Secret Service 或 KWallet。模型列表为空就启动本机服务并点 **Refresh**，看到 **Text only** 就检查 Whisper。Omarchy 应先测试停止快捷键。用普通用户身份运行。
 
 [Linux / Omarchy](../linux.md) · [`opensky.lua`](../../packaging/omarchy/opensky.lua) · [GitHub Issues](https://github.com/saadkamal/opensky/issues/new?template=bug.yml)
@@ -174,6 +210,8 @@ Opensky 免费。内置指令和本地模型没有 API 费用，ChatGPT 使用 C
 <a id="build-from-source"></a>
 
 ## 从源码构建
+
+我用 Codex 中的 [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) 编写应用和测试、优化响应速度，并为三个平台打包。
 
 请使用 Node.js 24 和 npm。Linux 上先安装[桌面工具](../linux.md)。
 

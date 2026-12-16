@@ -1,12 +1,24 @@
-[← Tale](README.md) · [English](../../README.md)
+[← Tale](README.md) · Afrikaans · [English](../../README.md)
 
-[![Opensky](../banner.png)](https://saadkamal.github.io/opensky/)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+</p>
 
-# Opensky · Afrikaans
+# Opensky — Die beste oopbron-alternatief vir OpenAI Skydive
 
-Opensky is ’n eksperimentele oopbron-alternatief vir [OpenAI Skydive](https://openai.com/index/meet-skydive/). Beheer jou rekenaar met jou stem of tik ’n opdrag.
+**Opensky is ’n gratis KI-assistent vir macOS, Windows en Linux.** Vra dit met jou stem of in teks om programme oop te maak, te klik en in verskillende vensters te tik. Kies [ChatGPT](#connections) via Codex of [Gemini Live](#connections), of werk vanlyn met [Ollama](#local) en [Whisper](#local).
 
-Op macOS, Windows en Linux kan Opensky programme oopmaak, oor vensters heen klik en teks invoer. Vra byvoorbeeld “Wys vir my waar die dempknoppie is”. Die spoed van die Skydive-demo het dié proefprojek geïnspireer. As ’n mens die knoppie self vinniger kan vind, is dit makliker om die muis te gebruik. Opensky toets hoe naby openbare API’s kan kom. Die app, toetse en bouwe is met [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) in Codex gemaak. Die model wat jy gebruik, kies jy self.
+**[Aflaaie](#download)** · [Koop met jou stem · 33 s](https://saadkamal.github.io/opensky/#demo) · [Begin met Opensky](#quick-start) · [Opensky en OpenAI Skydive](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Koop met jou stem · 33 s"></a>
+</p>
+
+**“Kan jy die resensies wys?”** Opensky wys dat die enigste resensie van die pienk kamera oor die wit weergawe gaan.
+
+[Tik plaaslike opdragte](#commands) · [Kies ’n verbinding](#connections) · [Gebruik plaaslike modelle](#local) · [Hoe vinnig reageer Opensky?](#latency) · [Koste](#costs) · [Bou uit bronkode](#build-from-source)
+
+<a id="download"></a>
 
 ## Aflaaie
 
@@ -18,15 +30,19 @@ Op macOS, Windows en Linux kan Opensky programme oopmaak, oor vensters heen klik
 | Windows · x64 · 0.7.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Voer `Setup.exe` uit. Pak die hele gids uit as jy die ZIP kies en open dan `Opensky.exe`. |
 | Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | Installeer die [lessenaargereedskap](../linux.md), pak die argief uit en voer `./opensky` uit. Vir die AppImage (`chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`). |
 
-Die Mac- en Windows-aflaaie is onderteken. Apple het die Mac-app en die skyfbeeld genotariseer. Vir X11 is `xdotool` nodig. Volg die Hyprland-gids om die balk op Omarchy te laat sweef en kortpaaie te stel. Hyprland-ondersteuning is eksperimenteel en vereis een aktiewe skerm.
+Die Mac- en Windows-aflaaie is onderteken. Apple het die Mac-app en die skyfbeeld genotariseer. Vir X11 is `xdotool` nodig. Volg die Hyprland-gids om die balk op Omarchy te laat sweef en kortpaaie te stel. Gebruik net een aktiewe skerm met Hyprland.
+
+[GNOME / Wayland · Bou uit bronkode](../linux.md#gnome-on-wayland)
 
 **Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Soek opdaterings met **Settings → Preferences → Check for Updates** of die stelselarea, of aktiveer **Check GitHub daily for updates**. Jy kan die opdatering vanuit die app op Mac en Linux AppImage installeer. Werk ’n tar.gz-installasie met die hand by.
 
+<a id="quick-start"></a>
+
 ## Begin met Opensky
 
-1. Probeer sonder ’n rekening. Kies **Skip for now**, tik `label Hallo` en druk <kbd>Enter</kbd>. “Hallo” verskyn.
+1. Probeer sonder ’n rekening. Kies **Skip for now**, tik `label Hallo` en druk <kbd>Enter</kbd>. “Hallo” verskyn. Tik `open downloads` om jou Downloads-gids oop te maak.
 2. Open **Settings → Connection** vir stem of vrae oor jou skerm. Kies ’n model met **Voice** of **Live audio + video**. Met ’n Google AI Studio-sleutel is Gemini 4 Live die verstek. Opensky kan ook ’n bestaande verbinding of Codex-aanmelding vind. Kies **Continue → Check all permissions**. Gun **Accessibility** en **Screen Recording** op ’n Mac en heropen Opensky as dit vra. Laat **Microphone** toe vir stem. Windows kan net vensters met dieselfde of laer regte beheer. Linux kyk of die nodige lessenaargereedskap beskikbaar is.
 3. Kies **Start listening**, **Use text only** of **Save changes** vir ’n teksmodel. Onder die invoerveld staan die aktiewe verskaffer en model. Open dit met <kbd>Ctrl</kbd> + <kbd>Space</kbd> of **Show Opensky** in die stelselarea. Die balk verdwyn terwyl dit werk. Kyk in **Preferences** as die kortpad bots.
 
@@ -37,6 +53,8 @@ Op Mac, kies **Settings → Permissions → Microphone → Allow**. As toestemmi
 Open **Settings → Connection → Language**. Kies **Automatic** om tale af te wissel of kies Afrikaans vir kort stemopdragte en antwoorde. Tik `Blaai af` om plaaslik af te blaai. Vir vollediger vrae het jy ’n model nodig wat jou taal verstaan.
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [Whisper · 12](../benchmarks/whisper.md)
+
+<a id="commands"></a>
 
 ## Tik plaaslike opdragte
 
@@ -77,6 +95,26 @@ In die video kry Opensky ’n pienk Instax Mini 13 by JB Hi-Fi. Op versoek maak 
 
 [Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
 
+<a id="compare"></a>
+
+## Opensky en OpenAI Skydive
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| Aflaaie | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| Kies ’n verbinding | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [Koste](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**Het ek ChatGPT nodig?** Nee. Ingeboude opdragte werk sonder ’n rekening. Wolkdienste kan ekstra kos.
+
+**Kan ek my stem vanlyn gebruik?** Ja. Laai ’n visiemodel en meertalige Whisper af, laat albei op jou rekenaar loop en skakel Ollama se wolkfunksies af. [Gebruik plaaslike modelle](#local)
+
+**Wat kan ek vra?** “Wys my waar die dempknoppie is.”
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+
+<a id="connections"></a>
+
 ## Kies ’n verbinding
 
 | Verbinding | Werking en vereistes |
@@ -90,6 +128,8 @@ In die video kry Opensky ’n pienk Instax Mini 13 by JB Hi-Fi. Op versoek maak 
 `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 
 Plak sleutels in **Settings → Connection** of stel die toepaslike omgewingsveranderlike voor jy die app begin. Albei OpenRouter-verbindings gebruik dieselfde sleutel. ’n Verandering van verskaffer skakel outomatiese luister af. Vir Ollama installeer [Ollama](https://ollama.com/download), deaktiveer sy wolkfunksies en voer `ollama pull qwen3-vl:2b-instruct` uit. Kies **Ollama** by `127.0.0.1:11434` en stoor die beeldmodel. Vir [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) op Mac of Windows, laai ’n beeldmodel soos Qwen4, skakel netwerkdeling af, hou die plaaslike API by `127.0.0.1:8080` en klik **Refresh** in Opensky.
+
+<a id="local"></a>
 
 ## Gebruik plaaslike modelle
 
@@ -117,6 +157,8 @@ Gemini Live en MiniCPM Live deel die mikrofoon en primêre skerm selfs wanneer j
 
 [SECURITY.md](../../SECURITY.md) · [Linux / Omarchy](../linux.md)
 
+<a id="latency"></a>
+
 ## Hoe vinnig reageer Opensky?
 
 Gemini Live het in ’n gesimuleerde lessenaartoets blou na rooi tydens spraak sien verander. Al agt antwoorde was rooi. Die mediaantye vir verbinding en van die einde van spraak tot die eerste aksieversoek was onderskeidelik 0.83 en 1.31 s vir Gemini 4 Live via Google en 3.47 en 1.16 s vir Gemini 3.8 Live via OpenRouter. Die toets tel die klik self nie in nie. Gemini stuur hoogstens [een videoraam per sekonde](https://aistudio.google.com/docs/live-api/capabilities#sending-video). [Skydive](https://learn.chatgpt.com/docs/features/skydive) kyk en luister tydens handelinge. Sy maatstaf tel die tyd om veranderinge te sien en te klik. Die maatstawwe kan nie regstreeks vergelyk word nie.
@@ -132,6 +174,8 @@ Op ’n M3 Max met 48 GB geheue het “Scroll down” 369 ms geneem van die laas
 | Qwen3-VL 8B · Ollama | 4.94 s | 7/7 |
 
 [Opensky](https://saadkamal.github.io/opensky/inside-opensky/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
+
+<a id="costs"></a>
 
 ## Koste
 
@@ -152,7 +196,11 @@ Opensky is gratis en plaaslike modelle en ingeboude opdragte kos geen API-geld n
 
 Leë modellys? Start die plaaslike bediener en klik **Refresh**. By **Text only**, kyk of Whisper loop en of **Microphone** toegelaat word. Heropen die app ná Mac-toestemming. Gebruik ’n gewone venster op Windows, en op Linux die gereedskap vir jou skermomgewing. Stop ’n taak as ’n klik verkeerd land. Maak geheue vry as MiniCPM nie laai nie. Vir die Linux-stelselarea is ’n statuskennisgewinggasheer nodig. Ontsluit Secret Service of KWallet om sleutels te stoor.
 
+<a id="build-from-source"></a>
+
 ## Bou uit bronkode
+
+Die app, toetse en bouwe is met [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) in Codex gemaak.
 
 Installeer Node.js 24 en npm. Berei eers die [Linux-lessenaar](../linux.md) voor as dit van toepassing is.
 

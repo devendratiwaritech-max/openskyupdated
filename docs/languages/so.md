@@ -1,12 +1,24 @@
-[← Luqadaha](README.md) · [English](../../README.md)
+[← Luqadaha](README.md) · Soomaali · [English](../../README.md)
 
-[![Opensky](../banner.png)](https://saadkamal.github.io/opensky/)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+</p>
 
-# Opensky · Soomaali
+# Opensky — Beddelka ugu fiican ee OpenAI Skydive ee koodhkiisu furan yahay
 
-Opensky waa barnaamij tijaabo ah oo koodhkiisu furan yahay, lagana soo dheegtay [OpenAI Skydive](https://openai.com/index/meet-skydive/). Kombiyuutarkaaga ku maamul cod ama qoraal.
+**Opensky waa kaaliye AI oo bilaash ah oo ku shaqeeya macOS, Windows iyo Linux.** Cod ama qoraal ku weydii inuu furo barnaamijyo, gujiyo badhamo ama wax ku qoro daaqado kala duwan. Adeegso [ChatGPT](#connections) adigoo maraya Codex ama dooro [Gemini Live](#connections). Si aad u shaqayso internet la’aan, adeegso [Ollama](#local) iyo [Whisper](#local).
 
-Opensky wuxuu furi karaa barnaamijyo, gujin karaa badhamo, qoraalna geli karaa daaqadaha macOS, Windows iyo Linux. Wicitaan muuqaal ah ku dheh “I tus badhanka codka damiya”. Xawaaraha bandhigga Skydive ayaa dhaliyay tijaabadan lagu eegayo inta API-yada dadweynuhu u dhowaan karaan. Barnaamijka, tijaabooyinka iyo xidhmooyinka waxaa lagu sameeyay [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) gudaha Codex. Adiga ayaa dooranaya moodeelka.
+**[Soo dejiso](#download)** · [Cod ku dukaamayso · 33 s](https://saadkamal.github.io/opensky/#demo) · [Bilowga](#quick-start) · [Isbarbardhigga Opensky iyo OpenAI Skydive](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Cod ku dukaamayso · 33 s"></a>
+</p>
+
+**“Ma i tusi kartaa faallooyinka macaamiisha?”** Opensky wuxuu ogaadaa in faallada keliya ee ku jirta bogga kamaradda casaanka khafiifka ah ay ku saabsan tahay nooca cad.
+
+[Amarrada gudaha](#commands) · [Dooro isku xidhka](#connections) · [Moodeellada gudaha](#local) · [Xawaaraha jawaabta](#latency) · [Kharashyada](#costs) · [Ka dhis koodhka isha](#build-from-source)
+
+<a id="download"></a>
 
 ## Soo dejiso
 
@@ -18,15 +30,19 @@ Opensky wuxuu furi karaa barnaamijyo, gujin karaa badhamo, qoraalna geli karaa d
 | Windows · x64 · 0.7.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Socodsii `Setup.exe`. Haddii aad ZIP adeegsato, soo saar galka oo dhan kadib fur `Opensky.exe`. |
 | Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | Rakib [qalabka shaashadda](../linux.md), fur xidhmada, kadib socodsii `./opensky`. Si aad u socodsiiso AppImage (`chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`). |
 
-Xidhmooyinka Mac iyo Windows waa la saxeexay. Apple waxay ansixisay barnaamijka Mac iyo sawirka diskiisa. X11 wuxuu adeegsadaa `xdotool`. Omarchy, ka eeg hagaha Hyprland sida loo sabbeeyo baarka loona dejiyo furayaasha gaagaaban. Taageerada Hyprland waa tijaabo oo waxay u baahan tahay hal shaashad oo shaqaynaysa.
+Xidhmooyinka Mac iyo Windows waa la saxeexay. Apple waxay ansixisay barnaamijka Mac iyo sawirka diskiisa. X11 wuxuu adeegsadaa `xdotool`. Omarchy, ka eeg hagaha Hyprland sida loo sabbeeyo baarka loona dejiyo furayaasha gaagaaban. Hyprland wuxuu u baahan yahay hal shaashad oo shaqaynaysa.
+
+[GNOME / Wayland · Ka dhis koodhka isha](../linux.md#gnome-on-wayland)
 
 **Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Ka hubi cusboonaysiinta **Settings → Preferences → Check for Updates** ama saxanka nidaamka. Haddii aad rabto, shid **Check GitHub daily for updates**. Mac iyo Linux AppImage waxay cusboonaysiinta ka rakibi karaan barnaamijka gudihiisa. Xidhmada tar.gz gacanta ku cusboonaysii.
 
+<a id="quick-start"></a>
+
 ## Bilowga
 
-1. Si aad u tijaabiso akoon la’aan, dooro **Skip for now**. Qor `label Salaan` oo riix <kbd>Enter</kbd>. “Salaan” ayaa soo muuqanaysa.
+1. Si aad u tijaabiso akoon la’aan, dooro **Skip for now**. Qor `label Salaan` oo riix <kbd>Enter</kbd>. “Salaan” ayaa soo muuqanaysa. Qor `open downloads` si aad u furto galka Downloads.
 2. Cod iyo su’aalo ku saabsan shaashadda, fur **Settings → Connection**. Dooro moodeel ay ku qoran tahay **Voice** ama **Live audio + video**. Furaha Google AI Studio wuxuu bilaabaa Gemini 4 Live. Opensky sidoo kale wuxuu heli karaa adeeg hore loo dejiyay ama galitaanka ChatGPT ee Codex. Dooro **Continue → Check all permissions**. Mac-ga sii **Accessibility** iyo **Screen Recording**, oo dib u fur barnaamijka haddii lagu faro. Sii **Microphone** codka. Windows ma xakameeyo daaqadaha leh awood maamule. Linux wuxuu hubiyaa qalabka loo baahan yahay.
 3. Dooro **Start listening** ama **Use text only**. Moodeel qoraal ah ku kaydi **Save changes**. Adeegga iyo moodeelka waxay ka muuqdaan hoosta goobta gelinta. Baarka ku fur <kbd>Ctrl</kbd> + <kbd>Space</kbd> ama **Show Opensky** ee saxanka nidaamka. Baarku wuu qarsoomaa inta hawshu socoto. Ka eeg **Preferences** haddii fure kale isku dhaco.
 
@@ -37,6 +53,8 @@ Mac-ga, dooro **Settings → Permissions → Microphone → Allow**. Haddii oggo
 Fur **Settings → Connection → Language**. **Automatic** ayaa afafka isu beddela, ama dooro Soomaali amarrada gaagaaban iyo jawaabaha. Qor `Hoos u rog` si aad hoos ugu rogto adigoon adeegsan moodeel. Su’aalaha adag waxay u baahan yihiin moodeel afka fahmaya.
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [Whisper · 12](../benchmarks/whisper.md)
+
+<a id="commands"></a>
 
 ## Amarrada gudaha
 
@@ -77,6 +95,26 @@ Bandhiggu wuxuu tusayaa Opensky oo JB Hi-Fi ka helaya Instax Mini 13 casaan khaf
 
 [Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
 
+<a id="compare"></a>
+
+## Isbarbardhigga Opensky iyo OpenAI Skydive
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| Soo dejiso | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| Dooro isku xidhka | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [Kharashyada](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**Ma u baahanahay ChatGPT?** Maya. Amarada ku dhex jira barnaamijka waxay shaqeeyaan xisaab la’aan. Adeegyada daruurta waxaa laga yaabaa inay lacag dheeraad ah kaa qaadaan.
+
+**Cod ma ku amri karaa anigoon internet haysan?** Haa. Soo dejiso moodeel fahma sawirrada iyo Whisper oo luqado badan taageera. Labadaba ku socodsii kombiyuutarkaaga oo dami adeegyada daruurta ee Ollama. [Moodeellada gudaha](#local)
+
+**Maxaan weydiin karaa Opensky?** “I tus badhanka lagu damiyo makarafoonka.”
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+
+<a id="connections"></a>
+
 ## Dooro isku xidhka
 
 | Isku xidhka | Sida uu u shaqeeyo |
@@ -90,6 +128,8 @@ Bandhiggu wuxuu tusayaa Opensky oo JB Hi-Fi ka helaya Instax Mini 13 casaan khaf
 `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 
 Furayaasha geli **Settings → Connection** ama deji doorsoomaha ku habboon ka hor bilaabidda. Labada isku xidh ee OpenRouter isku fure ayay leeyihiin. Beddelashada adeeggu way damisaa dhegaysiga otomaatiga ah. [Ollama](https://ollama.com/download) ka dami adeegga daruurta, socodsii `ollama pull qwen3-vl:2b-instruct`, dooro **Ollama** iyo moodeelka ku jira `127.0.0.1:11434`. Mac ama Windows, [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) ku shub moodeel sawir sida Qwen4, dami wadaagista shabakadda, API-ga gudaha ku hay `127.0.0.1:8080` oo **Refresh** ku dhufo Opensky.
+
+<a id="local"></a>
 
 ## Moodeellada gudaha
 
@@ -117,6 +157,8 @@ Gemini Live iyo MiniCPM Live waxay wadaagaan makarafoonka iyo shaashadda weyn xi
 
 [SECURITY.md](../../SECURITY.md) · [Linux / Omarchy](../linux.md)
 
+<a id="latency"></a>
+
 ## Xawaaraha jawaabta
 
 Tijaabo shaashad la matalay, midabka buluugga ah waxaa hadalka dhexdiisa loo rogay casaan. Siddeedda jawaaboodba casaan ayay sheegeen. Waqtiyada dhexe ee isku xidhka iyo hadalka dhammaadkiisa ilaa amarka koowaad waxay ahaayeen 0.83 iyo 1.31 s Gemini 4 Live, 3.47 iyo 1.16 s Gemini 3.8 Live ee OpenRouter. Gujinta lama tirin. Gemini Live wuxuu diraa ugu badnaan [hal sawir ilbiriqsigiiba](https://aistudio.google.com/docs/live-api/capabilities#sending-video). Tijaabada [Skydive](https://learn.chatgpt.com/docs/features/skydive) waxay cabbirtaa aragtida isbeddelka ilaa gujinta.
@@ -132,6 +174,8 @@ M3 Max oo 48 GB RAM leh, Whisper oo diyaar ah wuxuu amarka rogista ku jawaabay 3
 | Qwen3-VL 8B · Ollama | 4.94 s | 7/7 |
 
 [Opensky](https://saadkamal.github.io/opensky/inside-opensky/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
+
+<a id="costs"></a>
 
 ## Kharashyada
 
@@ -152,7 +196,11 @@ Opensky waa bilaash. Amarrada iyo moodeellada gudaha ma laha kharash API. ChatGP
 
 Liiska moodeelladu haddii uu madhan yahay, bilow seerfarka oo riix **Refresh**. **Text only** haddii ay muuqato, hubi Whisper iyo **Microphone**. Mac-ga dib u fur kadib oggolaanshaha. Linux ka hubi qalabka shaashadda iyo saxanka nidaamka, una fur Secret Service ama KWallet kaydinta furaha. Jooji haddii gujintu meel khaldan ku dhacdo. MiniCPM haddii aanu furmin ka saar moodeellada kale ee waaweyn.
 
+<a id="build-from-source"></a>
+
 ## Ka dhis koodhka isha
+
+Barnaamijka, tijaabooyinka iyo xidhmooyinka waxaa lagu sameeyay [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) gudaha Codex.
 
 Isticmaal Node.js 24 iyo npm. Linux marka hore ku rakib [qalabka shaashadda](../linux.md).
 

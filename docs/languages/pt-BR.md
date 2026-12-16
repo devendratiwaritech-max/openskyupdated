@@ -1,14 +1,24 @@
-[← Idiomas](README.md) · [English](../../README.md)
+[← Idiomas](README.md) · português (Brasil) · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="100%" alt="Opensky"></a>
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
 </p>
 
-# Opensky · português (Brasil)
+# Opensky — A melhor alternativa de código aberto ao OpenAI Skydive
 
-Controle o computador por voz ou texto. O Opensky é uma alternativa experimental de código aberto inspirada no [OpenAI Skydive](https://openai.com/index/meet-skydive/).
+**O Opensky é um agente de IA gratuito para macOS, Windows e Linux.** Peça por voz ou texto para abrir aplicativos, clicar em botões e digitar em janelas diferentes. Use o [ChatGPT](#connections) pelo Codex ou escolha o [Gemini Live](#connections). Com o [Ollama](#local) e o [Whisper](#local), você pode trabalhar offline.
 
-Peça ao Opensky para indicar o botão de silenciar o microfone em uma videochamada ou baixar a imagem com os anéis. Ele abre aplicativos, clica, digita e trabalha em várias janelas no macOS, Windows e Linux. O projeto começou como um experimento para descobrir se APIs públicas poderiam chegar perto da velocidade da demonstração do Skydive. O aplicativo, os testes e os pacotes foram feitos com GPT-6.3 Astra no Codex. Você escolhe o modelo que vai processar os seus pedidos. [OpenAI Skydive](https://openai.com/index/meet-skydive/) · [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra)
+**[Download e instalação](#download)** · [Demonstração · 33 s](https://saadkamal.github.io/opensky/#demo) · [Primeira execução](#quick-start) · [Opensky e OpenAI Skydive](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Demonstração · 33 s"></a>
+</p>
+
+**“Pode me mostrar as avaliações?”** O Opensky encontra uma única avaliação na página da câmera rosa e avisa que ela é do modelo branco.
+
+[Escolha da conexão](#connections) · [Modelos locais](#local) · [Latência e arquitetura](#latency) · [Custos](#costs) · [Compilação a partir do código-fonte](#build-from-source)
+
+<a id="download"></a>
 
 ## Download e instalação
 
@@ -24,7 +34,9 @@ Peça ao Opensky para indicar o botão de silenciar o microfone em uma videocham
 
 Verifique as atualizações em **Settings → Preferences → Check for Updates** ou na bandeja do sistema. Você pode ativar uma verificação diária no GitHub. A instalação pelo aplicativo funciona no macOS e com o AppImage no Linux. Atualize o `tar.gz` manualmente.
 
-Os arquivos para macOS e Windows têm assinatura digital. A Apple reconheceu o app para Mac e a imagem de disco por meio do serviço de notarização. No Linux, instale a ferramenta X11 abaixo ou siga o guia Omarchy para o suporte experimental Hyprland com uma tela ativa. Outros desktops do Wayland não têm suporte. `xdotool` (X11) · [Omarchy / Hyprland](../linux.md)
+Os arquivos para macOS e Windows têm assinatura digital. A Apple reconheceu o app para Mac e a imagem de disco por meio do serviço de notarização. No Linux, instale a ferramenta X11 abaixo ou siga o guia Omarchy para usar o Hyprland com uma só tela ativa. `xdotool` (X11) · [Omarchy / Hyprland](../linux.md)
+
+[GNOME / Wayland · Compilação a partir do código-fonte](../linux.md#gnome-on-wayland)
 
 ## Demonstração
 
@@ -36,9 +48,11 @@ Na demonstração, o Opensky encontra uma Instax Mini 13 rosa na JB Hi-Fi, abre 
 
 [Segunda demonstração · 3:40 · 2048 → LibreOffice → Excalidraw → papel de parede](https://saadkamal.github.io/opensky/#stargazing)
 
+<a id="quick-start"></a>
+
 ## Primeira execução
 
-Sem conta, selecione **Skip for now**, digite `label Olá` e pressione <kbd>Enter</kbd>. A saudação aparecerá.
+Sem conta, selecione **Skip for now**, digite `label Olá` e pressione <kbd>Enter</kbd>. A saudação aparecerá. Digite `open downloads` para abrir a pasta de downloads.
 
 1. **Connection** — Escolha o provedor e o modelo durante a configuração ou em **Settings**. O Opensky pode detectar uma configuração existente ou uma sessão do ChatGPT via Codex. Sem configuração, oferece primeiro o Gemini 4 Live. Para falar, procure **Voice** ou **Live audio + video**.
 2. **Continue → Check all permissions** — No Mac, permita **Accessibility** e **Screen Recording** e abra novamente o Opensky se o sistema solicitar. Para voz, ative **Microphone**. No Windows, o app não controla janelas com privilégios elevados. No Linux, confere as ferramentas necessárias.
@@ -85,6 +99,26 @@ Os pedidos mais longos dependem do modelo. Para a fala offline use Whisper multi
 
 Estas capturas de tela mostram dados de exemplo no macOS. As verificações de permissão variam de acordo com o sistema operacional. [Preferences](../screenshots/preferences.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 
+<a id="compare"></a>
+
+## Opensky e OpenAI Skydive
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| Download e instalação | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| Escolha da conexão | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [Custos](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**Preciso do ChatGPT?** Não. Os comandos integrados funcionam sem conta. Os serviços em nuvem podem cobrar à parte.
+
+**Posso usar comandos de voz sem internet?** Sim. Baixe um modelo de visão e a versão multilíngue do Whisper. Execute os dois no seu computador e desative os recursos de nuvem do Ollama. [Modelos locais](#local)
+
+**O que posso pedir ao Opensky?** “Mostre o botão para silenciar o microfone.”
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+
+<a id="connections"></a>
+
 ## Escolha da conexão
 
 **Settings → Connection** — O Gemini Live é útil quando a tela muda enquanto você fala. Se o Codex já estiver inscrito no ChatGPT, um modelo de voz pode utilizar a dotação do plano sem créditos de API separados. Escolha uma opção local depois de baixar o modelo para trabalhar offline.
@@ -99,7 +133,7 @@ Estas capturas de tela mostram dados de exemplo no macOS. As verificações de p
 | OpenRouter API | Envia uma solicitação de texto ou um clip de voz com uma captura de tela. Escolha um modelo que suporta imagens e chamadas de ferramentas, e verifique se há apoio à voz antes de usar fala. `google/gemini-4-neon` · [Catálogo de modelos](https://openrouter.ai/models) |
 | Ollama | Utiliza um modelo de visão local instalado. [Whisper](../local.md#add-voice-with-whisper) · [Ollama](https://ollama.com/) |
 | MonstarX Studio | Utiliza o modelo de visão carregado no aplicativo Studio neste computador. [Whisper](../local.md#add-voice-with-whisper) · [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) |
-| MiniCPM Live | Experimental microfone local e fluxo de tela. Respostas em texto sem um segundo modelo ou chave API. [MiniCPM Live](../local.md#minicpm-live) |
+| MiniCPM Live | Processa o áudio e as imagens da tela localmente. Responde por texto sem precisar de outro modelo ou chave de API. [MiniCPM Live](../local.md#minicpm-live) |
 
 - **ChatGPT** — O Opensky mantém o Codex pronto entre os pedidos. Com modelos suportados como o GPT-6.3 Astra, as configurações mais rápidas reduzem a pausa que termina um comando de 360 para 260 ms e podem usar mais da sua autorização. Para pausas mais longas dentro de frases, use as configurações padrão do Codex. Uma solicitação falhada não passa para a faturamento pago da API. **Fast** · **Ultrafast** · **Use Codex settings**
 - **Gemini Live** — Comece a partilhar com o controlo do microfone. A parada termina em ambos os córregos. O modo de texto envia imagens sob demanda e as respostas aparecem na barra.
@@ -107,13 +141,15 @@ Estas capturas de tela mostram dados de exemplo no macOS. As verificações de p
 - **Vercel AI Gateway** — Em **Settings → Connection**, cole a chave de API e escolha um modelo com entrada de imagens e chamadas de ferramentas. Para falar, inicie o Whisper e clique em **Refresh**. O áudio fica no computador. Quando o modelo é necessário, a Vercel e o provedor escolhido recebem a transcrição e as capturas de tela. `provider/model` · **Refresh** · [Gemini 4 Neon Fast](https://vercel.com/ai-gateway/models/google/gemini-4-neon-fast)
 - Cole a chave de API em **Settings** ou defina a variável de ambiente antes de iniciar. As duas opções do OpenRouter usam a mesma chave. Trocar de provedor desativa a escuta automática. `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 
+<a id="local"></a>
+
 ## Modelos locais
 
 Descarregue os arquivos do modelo primeiro. Os serviços locais funcionam separadamente do Opensky e podem funcionar sem a internet ou taxas de API após a configuração. O Opensky se conecta à máquina local e não muda para um provedor de nuvem se o servidor local falhar. [Guia de configuração local completa](../local.md)
 
 - **Ollama** — Inicie o Ollama e desative os recursos de nuvem. Baixe um modelo que aceite imagens, escolha-o em **Settings → Connection → Ollama** e salve. `ollama pull qwen3-vl:2b-instruct` · `127.0.0.1:11434`
 - **MonstarX Studio** — No Mac ou no Windows, carregue no MonstarX Studio um modelo que aceite imagens, como o Qwen4 35B-A3B de 4 bits. Mantenha o compartilhamento pela rede desativado. Ao trocar de modelo, clique em **Refresh** no Opensky. No Studio 0.6.0, desative **Memory Saver** para usar imagens. `127.0.0.1:8080`
-- **Whisper** — Os comandos abaixo compilam o whisper.cpp e baixam o modelo multilíngue `base` (148 MB). O modelo `small` ocupa 488 MB. Você precisa de Node.js 22.18 ou posterior, CMake, ferramentas C++, curl e tar. O servidor foi testado em Apple Silicon. As versões para Windows e Linux são experimentais. `127.0.0.1:8178`
+- **Whisper** — Os comandos abaixo compilam o whisper.cpp e baixam o modelo multilíngue `base` (148 MB). O modelo `small` ocupa 488 MB. Você precisa de Node.js 22.18 ou posterior, CMake, ferramentas C++, curl e tar. O servidor foi testado em Apple Silicon. As versões para Windows e Linux ainda precisam de mais testes. `127.0.0.1:8178`
 
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
@@ -130,6 +166,8 @@ Mantenha o servidor em execução. Em **Settings → Connection**, selecione Oll
 npm run setup:opensky -- minicpm
 npm run opensky -- minicpm --memory-saver
 ```
+
+<a id="latency"></a>
 
 ## Latência e arquitetura
 
@@ -158,6 +196,8 @@ Os testes a seguir pediram aos modelos de visão que apontassem para sete contro
 
 Em outro teste, o MiniCPM Live identificou a nova cor nas seis tentativas com o modelo já carregado. A mediana até a resposta em texto foi de 1,31 s. Em uma sessão separada, **Memory Saver** reduziu o pico de memória medido no servidor de 11,47 para 9,89 GiB. [Tempos e pontuação dos modelos locais](../latency.md#local-models) · [Resultados brutos](../benchmarks/)
 
+<a id="costs"></a>
+
 ## Custos
 
 O Opensky é gratuito. Os comandos nativos e modelos locais não têm taxas de API. O ChatGPT usa sua cota do Codex. As estimativas em dólares americanos consideram 30 comandos de voz de seis segundos por hora, uma ação e um retorno por comando, e uma nova sessão a cada três comandos.
@@ -182,7 +222,11 @@ As duas linhas do Gemini Live consideram os mesmos 30 comandos. O custo muda con
 
 <a name="build-from-source"></a>
 
+<a id="build-from-source"></a>
+
 ## Compilação a partir do código-fonte
+
+O aplicativo, os testes e os pacotes foram feitos com [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) no Codex.
 
 Use Node.js 24 e npm. No Linux, instale as ferramentas de desktop primeiro. [Guia de Linux](../linux.md)
 

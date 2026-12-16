@@ -4,7 +4,7 @@ const { validate } = require("../app/commands");
 const { Guard, needsReview } = require("../app/controls/guard");
 const { controlMap, hints, hit, cleanName } = require("../app/controls/map");
 const { Access } = require("../app/controls/platform");
-const { saveConfig } = require("../app/providers");
+const { saveConfig, reviewModes } = require("../app/providers");
 const bounds = { x: 0, y: 0, width: 1200, height: 800 };
 const click = { action: "click", x: 500, y: 500 };
 const button = {
@@ -24,6 +24,7 @@ function setup({
   allow = true,
   press = () => true,
   matches = () => true,
+  reviewMode,
 } = {}) {
   const events = [];
   const guard = new Guard({
@@ -50,6 +51,7 @@ function setup({
     },
     showLabel: (s) => events.push(s),
     delay: noop,
+    reviewMode,
   });
   return { guard, events };
 }
@@ -245,6 +247,121 @@ test("an approval applies once to the original target and cannot come from model
     assert(needsReview(step));
   assert(!needsReview({ action: "scroll", dy: 100 }));
 });
+test("action approval level is saved and defaults to every action", () => {
+  const prefs = { provider: "chatgpt", model: "vision", preferences: "" };
+  assert.equal(saveConfig({}, prefs, {}, {}).reviewMode, "all");
+  for (const mode of reviewModes)
+    assert.equal(
+      saveConfig({}, { ...prefs, reviewMode: mode }, {}, {}).reviewMode,
+      mode,
+    );
+  const clicks = saveConfig({}, { ...prefs, reviewMode: "clicks" }, {}, {});
+  for (const value of [undefined, "bogus", 1, null])
+    assert.equal(
+      saveConfig(clicks, { ...prefs, reviewMode: value }, {}, {}).reviewMode,
+      "clicks",
+    );
+});
+test("a new connection or custom API root resets action approval", () => {
+  const storage = {
+    isEncryptionAvailable: () => true,
+    encryptString: (text) => Buffer.from(text),
+    decryptString: (secret) => secret.toString(),
+  };
+  const chatgpt = {
+    provider: "chatgpt",
+    model: "mock",
+    preferences: "",
+    reviewMode: "never",
+  };
+  let saved = saveConfig({}, chatgpt, storage, {});
+  assert.equal(saved.reviewMode, "never");
+  assert.equal(
+    saveConfig(saved, { ...chatgpt, slow: true }, storage, {}).reviewMode,
+    "never",
+  );
+  const custom = {
+    provider: "custom",
+    baseUrl: "https://gateway.example.com/v1/",
+    key: "key",
+    model: "vision/model",
+    preferences: "",
+    reviewMode: "never",
+  };
+  saved = saveConfig(saved, custom, storage, {});
+  assert.equal(saved.reviewMode, "all");
+  saved = saveConfig(saved, { ...custom, reviewMode: "never" }, storage, {});
+  assert.equal(saved.reviewMode, "never");
+  assert.equal(
+    saveConfig(saved, { ...custom, slow: true }, storage, {}).reviewMode,
+    "never",
+  );
+  saved = saveConfig(
+    saved,
+    { ...custom, baseUrl: "https://gateway.example.com/team/v1/" },
+    storage,
+    {},
+  );
+  assert.equal(saved.reviewMode, "all");
+  saved = saveConfig(saved, { ...chatgpt, reviewMode: "never" }, storage, {});
+  assert.equal(saved.reviewMode, "all");
+  saved = saveConfig(saved, { ...chatgpt, reviewMode: "never" }, storage, {});
+  assert.equal(saved.reviewMode, "never");
+  saved = saveConfig(saved, custom, storage, {});
+  assert.equal(saved.reviewMode, "all");
+});
+test("action approval levels ask for the selected subset of actions", async () => {
+  const others = [
+    { action: "press", text: "enter" },
+    { action: "type", text: "text" },
+    { action: "copy_region" },
+    { action: "record" },
+  ];
+  for (const [mode, askClicks, askOthers] of [
+    ["all", true, true],
+    ["clicks", true, false],
+    ["never", false, false],
+  ]) {
+    const first = setup({ reviewMode: () => mode });
+    await first.guard.observe("before");
+    await first.guard.before(click, noop);
+    assert.equal(first.events.includes("ask"), askClicks, mode);
+    for (const step of others) {
+      const { guard, events } = setup({ reviewMode: () => mode });
+      await guard.observe("before");
+      await guard.before(step, noop);
+      assert.equal(events.includes("ask"), askOthers, mode);
+    }
+  }
+  for (const reviewMode of [undefined, () => "bogus"]) {
+    const { guard, events } = setup({ reviewMode });
+    await guard.observe("before");
+    await guard.before(click, noop);
+    assert(events.includes("ask"));
+  }
+});
+test("reducing model prompts never waives sensitive workflow approvals", async () => {
+  for (const step of [
+    click,
+    { action: "press", text: "enter" },
+    { action: "type", text: "test" },
+    { action: "record", seconds: 1 },
+    { action: "copy_region" },
+  ]) {
+    const { guard, events } = setup({
+      reviewMode: () => "never",
+      allow: false,
+    });
+    await guard.observe("before");
+    await assert.rejects(
+      guard.before(step, noop, { requireReview: true }),
+      /cancelled/,
+    );
+    assert(events.includes("ask"));
+    assert(!events.includes("press"));
+  }
+});
+
 test("if an approved target changes, or a native press fails, never retry with the pointer", async () => {
   for (const options of [
     { screen: ["changed"] },
@@ -362,7 +479,7 @@ test("long plans check the view before each group and after a wait", () => {
   assert.deepEqual(indices(steps.slice(0, 8)), []);
 });
 
-test("a stable checkpoint replaces the control map without a review or model hint", async () => {
+test("a checkpoint keeps the proposal alongside a fresh control map", async () => {
   let reads = 0,
     checks = 0;
   const { guard, events } = setup({
@@ -375,7 +492,10 @@ test("a stable checkpoint replaces the control map without a review or model hin
   });
   assert.equal(checks, 2);
   assert.notEqual(guard.observation, previous);
-  assert.equal((await guard.observation.map)[0].target.control.id, "2");
+  assert.equal(guard.observation.proposal[0].target.control.id, "1");
+  assert.equal(guard.observation.map[0].target.control.id, "2");
+  await guard.checkpoint(noop);
+  await assert.rejects(guard.before(click, noop), /target changed/);
   assert.deepEqual(events, []);
 });
 
@@ -415,4 +535,59 @@ test("Stop and pointer takeover during a checkpoint keep the next group from run
   };
   await assert.rejects(guard.checkpoint(noop), { name: "AbortError" });
   assert.equal(guard.observation, null);
+});
+
+test("a nine-step plan cannot activate a replacement behind identical pixels", async () => {
+  const { needsCheckpoint } = require("../app/commands");
+  const plan = [click, ...Array(8).fill({ action: "wait" })];
+  assert.equal(needsCheckpoint(plan, 0), true);
+  for (const changed of [
+    { ...view(button), window: "replacement" },
+    view({ ...button, id: "replacement" }),
+    view({ ...button, name: "Other" }),
+    view({ ...button, role: "link" }),
+    view({ ...button, x: button.x + 1 }),
+    view(button, { ...button, id: "overlap" }),
+    view({ ...button, id: "other", x: 50 }),
+    view(),
+    null,
+  ]) {
+    const views = [view(button), changed];
+    const { guard, events } = setup({ snapshot: () => views.shift() });
+    await guard.observe("before");
+    await assert.rejects(async () => {
+      await guard.checkpoint(noop);
+      await guard.before(plan[0], noop);
+    }, /target changed/);
+    assert.deepEqual(events, []);
+  }
+});
+
+test("a stable target still receives a single reviewed activation after a wait", async () => {
+  const { guard, events } = setup({ snapshot: () => view({ ...button }) });
+  await guard.observe("before");
+  await guard.checkpoint(noop);
+  await guard.checkpoint(noop);
+  assert.deepEqual(await guard.before(click, noop), { pressed: true });
+  assert.deepEqual(events, ["ask", "press"]);
+});
+
+test("a pending proposal lookup finishes before the checkpoint takes a new snapshot", async () => {
+  const pending = Promise.withResolvers();
+  let reads = 0;
+  const { guard, events } = setup({
+    snapshot: () =>
+      ++reads === 1 ? pending.promise : view({ ...button, id: "replacement" }),
+  });
+  await guard.observe("before");
+  const result = (async () => {
+    await guard.checkpoint(noop);
+    await guard.before(click, noop);
+  })();
+  const check = assert.rejects(result, /target changed/);
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(reads, 1);
+  pending.resolve(view(button));
+  await check;
+  assert.deepEqual(events, []);
 });

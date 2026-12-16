@@ -6,6 +6,9 @@ const {
   watchMovement,
   alignWindowsPointer,
   windowsTyping,
+  typeWindowsText,
+  waitForApprovalRelease,
+  waitForEnterRelease,
 } = require("../app/input-guard");
 
 const point = (x, y = 0) => ({ x, y });
@@ -24,6 +27,144 @@ test("Windows gamepad state cannot masquerade as typing or mask real keys", () =
     windowsTyping(() => 1),
     false,
   );
+});
+
+test("Windows types one Unicode code point per turn with a fresh check", async () => {
+  const text = "hello 123\n你好🌐!";
+  const events = [];
+  await typeWindowsText(
+    text,
+    { active: () => 1n, type: (value) => events.push(value) },
+    () => events.push("check"),
+    (ms) => events.push(ms),
+  );
+  assert.deepEqual(
+    events,
+    [...text].flatMap((c) => ["check", c, 15]),
+  );
+});
+
+test("Stop or takeover during a Windows typing pause prevents further input", async () => {
+  for (const reason of ["Cancelled", "You took control"]) {
+    const typed = [];
+    const driver = { active: () => 1n, type: (value) => typed.push(value) };
+    let stopped = false;
+    const check = async () => {
+      if (stopped) throw Error(reason);
+    };
+    await assert.rejects(
+      typeWindowsText("abc", driver, check, async () => {
+        await Promise.resolve();
+        stopped = true;
+      }),
+      { message: reason },
+    );
+    assert.deepEqual(typed, ["a"]);
+  }
+});
+
+test("Windows never sends the rest of a string to another window", async () => {
+  for (const next of [2n, null]) {
+    const typed = [];
+    let active = 1n;
+    const driver = { active: () => active, type: (value) => typed.push(value) };
+    await assert.rejects(
+      typeWindowsText(
+        "abc",
+        driver,
+        () => {},
+        () => {
+          active = next;
+        },
+      ),
+      /target changed/,
+    );
+    assert.deepEqual(typed, ["a"]);
+  }
+  const missing = { active: () => null, type: assert.fail };
+  await assert.rejects(
+    typeWindowsText("abc", missing, () => {}, assert.fail),
+    /target changed/,
+  );
+});
+
+function keySamples(waitForRelease, samples, { interruptAt, stopAt } = {}) {
+  const controller = new AbortController();
+  let index = 0,
+    elapsed = 0;
+  const held = (key) =>
+    samples[Math.min(index, samples.length - 1)].includes(key) ? -32768 : 0;
+  return {
+    held,
+    elapsed: () => elapsed,
+    run: () =>
+      waitForRelease(held, {
+        signal: controller.signal,
+        interrupted: () => index === interruptAt,
+        now: () => elapsed,
+        delay: async (ms) => {
+          elapsed += ms;
+          if (++index === stopAt) controller.abort();
+        },
+      }),
+  };
+}
+
+const approvalKeys = (samples, options) =>
+  keySamples(waitForApprovalRelease, samples, options);
+const enterKeys = (samples, options) =>
+  keySamples(waitForEnterRelease, samples, options);
+
+test("Windows waits for the approval keys to lift before allowing input", async () => {
+  const chord = [13, 16, 17, 0xa0, 0xa3];
+  const keys = approvalKeys([...Array(12).fill(chord), [17, 0xa3], []]);
+  assert(windowsTyping(keys.held));
+  await keys.run();
+  assert(keys.elapsed() > 85);
+  assert(!windowsTyping(keys.held));
+  const released = approvalKeys([[]]);
+  await released.run();
+  assert.equal(released.elapsed(), 0);
+});
+
+test("Windows rejects other input, a fresh modifier or re-pressed Enter during approval", async () => {
+  for (const key of [1, 2, 4, 5, 6, 13, 18, 27, 65, 0xa1, 0xa3]) {
+    const keys = approvalKeys([[13, 16, 17], [16, 17], [16, 17, key], []]);
+    await assert.rejects(keys.run(), /You took control/);
+  }
+  const changed = approvalKeys([[16], [16], []], { interruptAt: 1 });
+  await assert.rejects(changed.run(), /You took control/);
+});
+
+test("Windows fails closed on a stuck approval shortcut or Stop", async () => {
+  const stuck = approvalKeys([[13, 16, 17]]);
+  await assert.rejects(stuck.run(), /You took control/);
+  assert.equal(stuck.elapsed(), 600);
+  const stopped = approvalKeys([[13], []], { stopAt: 1 });
+  await assert.rejects(stopped.run(), { name: "AbortError" });
+});
+
+test("Windows waits for the submitting Enter to lift alone", async () => {
+  const keys = enterKeys([[13], [13], [13], []]);
+  await keys.run();
+  assert(keys.elapsed() > 0);
+  const released = enterKeys([[]]);
+  await released.run();
+  assert.equal(released.elapsed(), 0);
+});
+
+test("Windows pauses typed commands on another key, focus change, pointer input, Stop or a stuck Enter", async () => {
+  for (const key of [1, 2, 4, 5, 6, 16, 17, 18, 27, 65]) {
+    const keys = enterKeys([[13], [13, key], []]);
+    await assert.rejects(keys.run(), /You took control/);
+  }
+  const focus = enterKeys([[13], [13], []], { interruptAt: 2 });
+  await assert.rejects(focus.run(), /You took control/);
+  const stopped = enterKeys([[13], [13], []], { stopAt: 1 });
+  await assert.rejects(stopped.run(), { name: "AbortError" });
+  const stuck = enterKeys([[13]]);
+  await assert.rejects(stuck.run(), /You took control/);
+  assert.equal(stuck.elapsed(), 600);
 });
 
 test("pointer modes have bounded defaults even with malformed preferences", () => {

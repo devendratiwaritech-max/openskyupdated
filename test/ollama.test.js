@@ -44,6 +44,32 @@ function setup(replies, overrides = {}) {
   );
   return { client, calls, events };
 }
+test("local vision rejects a blank answer when no steps ran", async () => {
+  for (const provider of ["ollama", "studio"]) {
+    for (const replies of [
+      [{ answer: "", steps: [] }],
+      [{ answer: "   ", steps: [] }],
+      [
+        { answer: "", steps: [{ action: "open", text: "YouTube" }] },
+        { answer: "", steps: [] },
+      ],
+    ]) {
+      const { client, events } = setup(replies, { provider });
+      await client.ask("Describe this page");
+      assert.deepEqual(events, ["Missing local model response."]);
+      assert.deepEqual(client.history, []);
+    }
+  }
+});
+test("local vision can finish without text after running steps", async () => {
+  const steps = [{ action: "scroll", dy: 200 }];
+  const { client, events } = setup([
+    { answer: "", steps },
+    { answer: "", steps: [] },
+  ]);
+  await client.ask("Scroll down");
+  assert.deepEqual(events, [steps, "Done"]);
+});
 test("local vision sends only the latest frame and validates action feedback", async () => {
   const steps = [{ action: "scroll", dy: 300 }];
   const { client, calls, events } = setup([

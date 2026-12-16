@@ -1,7 +1,59 @@
+const { conversation } = require("./conversation");
 const { Speech } = require("./speech");
 const { readMessage } = require("./chat-stream");
 const { instructions } = require("./realtime");
 const { tool, validate, LocalCommands } = require("./commands");
+
+// This check only adds a hint to the displayed answer. Some gateways leave
+// a closing tool tag and an extra brace after the JSON. Never dispatch it.
+function desktopAsText(content) {
+  const text = content.trim();
+  if (!text.startsWith("{") && !text.startsWith("<tool_call>")) return false;
+  try {
+    const plan = JSON.parse(
+      text.replace(/^<tool_call>/, "").replace(/}}?\s*<\/tool_call>$/, "}"),
+    );
+    if (Object.keys(plan).length !== 1) return false;
+    validate(plan.steps);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// A rejected request can quote the Authorization header, for example when the
+// key contains a line break. Match only known causes. Never show the raw error.
+function requestFailure(error) {
+  if (error?.name === "TimeoutError") return "{provider} timed out. Try again.";
+  switch (error?.cause?.code) {
+    case "ENOTFOUND":
+    case "EAI_AGAIN":
+      return "Could not resolve {provider}. Check your network and DNS.";
+    case "ECONNREFUSED":
+      return "The {provider} connection was refused. Check your network or proxy settings.";
+    case "ENETUNREACH":
+    case "EHOSTUNREACH":
+    case "ENETDOWN":
+    case "ETIMEDOUT":
+    case "UND_ERR_CONNECT_TIMEOUT":
+      return "Could not reach {provider}. Check your network or proxy settings.";
+    case "CERT_NOT_YET_VALID":
+    case "CERT_HAS_EXPIRED":
+    case "CERT_REVOKED":
+    case "CERT_UNTRUSTED":
+    case "CERT_REJECTED":
+    case "CERT_SIGNATURE_FAILURE":
+    case "DEPTH_ZERO_SELF_SIGNED_CERT":
+    case "SELF_SIGNED_CERT_IN_CHAIN":
+    case "UNABLE_TO_GET_ISSUER_CERT":
+    case "UNABLE_TO_GET_ISSUER_CERT_LOCALLY":
+    case "UNABLE_TO_VERIFY_LEAF_SIGNATURE":
+    case "ERR_TLS_CERT_ALTNAME_INVALID":
+      return "Could not verify the {provider} server certificate. Check your device clock or contact your network administrator.";
+    default:
+      return "{provider} request failed. Check your network and API key.";
+  }
+}
 
 class ChatCompletions {
   constructor(key, callbacks, request = fetch) {
@@ -37,8 +89,21 @@ class ChatCompletions {
         this.status("Transcribing locally…");
         text = await this.speech.transcript(audio, turn.signal, pending);
         if (turn.signal.aborted) return;
+        if (text) this.partial?.(text);
         if (!text) return this.done("Listening…");
+        const workflow = this.workflow?.(text);
+        if (workflow) {
+          const result = await workflow;
+          if (!turn.signal.aborted) this.done(result);
+          return;
+        }
         const step = this.shortcuts.match(text, this.language);
+        const numbered = this.numbers?.(text);
+        if (numbered) {
+          const result = await numbered;
+          if (!turn.signal.aborted) this.done(result);
+          return;
+        }
         if (step) {
           const result = await this.act(validate([step]), true);
           if (turn.signal.aborted) return;
@@ -53,7 +118,9 @@ class ChatCompletions {
         if (turn.signal.aborted) return;
         audio = null;
       }
-      const messages = [
+      const dialogue =
+        !audio && conversation(text, this.history, this.preferences);
+      const messages = dialogue || [
         { role: "system", content: instructions + "\n" + this.preferences },
         ...this.history,
       ];
@@ -66,19 +133,21 @@ class ChatCompletions {
       const seen = new Set();
       for (let i = 0; i < 20; i++) {
         this.arm();
-        this.status("Looking…");
-        const url = await this.frame();
-        if (turn.signal.aborted) return;
-        const hint = this.observe && (await this.observe(url));
-        if (turn.signal.aborted) return;
-        const content = [
-          i
-            ? { type: "text", text: "Updated screen after your actions." }
-            : prompt,
-          ...(hint ? [{ type: "text", text: hint }] : []),
-          { type: "image_url", image_url: { url } },
-        ];
-        messages.push({ role: "user", content });
+        if (!dialogue) {
+          this.status("Looking…");
+          const url = await this.frame();
+          if (turn.signal.aborted) return;
+          const hint = this.observe && (await this.observe(url));
+          if (turn.signal.aborted) return;
+          const content = [
+            i
+              ? { type: "text", text: "Updated screen after your actions." }
+              : prompt,
+            ...(hint ? [{ type: "text", text: hint }] : []),
+            { type: "image_url", image_url: { url } },
+          ];
+          messages.push({ role: "user", content });
+        }
         this.status("Thinking…");
         const requestSignal = AbortSignal.any([
           turn.signal,
@@ -97,18 +166,22 @@ class ChatCompletions {
             model: this.model,
             ...(this.constructor.stream ? { stream: true } : {}),
             messages,
-            tools: [
-              {
-                type: "function",
-                function: {
-                  name: tool.name,
-                  description: tool.description,
-                  parameters: tool.parameters,
-                },
-              },
-            ],
+            tools: dialogue
+              ? undefined
+              : [
+                  {
+                    type: "function",
+                    function: {
+                      name: tool.name,
+                      description: tool.description,
+                      parameters: tool.parameters,
+                    },
+                  },
+                ],
             ...this.options?.(),
           }),
+        }).catch((e) => {
+          throw Error(this.failure(e));
         });
         if (!res.ok)
           throw Error(
@@ -137,10 +210,17 @@ class ChatCompletions {
             { role: "user", content: text || "Previous spoken request" },
             { role: "assistant", content: message.content },
           ].slice(-8);
-          this.done(message.content);
+          let answer = message.content;
+          if (!dialogue && desktopAsText(answer)) {
+            const hint =
+              "These steps came back as text and didn’t run. Choose a model that supports native tool calls.";
+            answer += "\n\n" + (this.tr?.(hint) ?? hint);
+          }
+          this.done(answer);
           return;
         }
         if (
+          dialogue ||
           message.tool_calls.length !== 1 ||
           !message.tool_calls[0]?.id ||
           message.tool_calls[0].function?.name !== tool.name
@@ -158,7 +238,7 @@ class ChatCompletions {
         }
         const result = await this.act(validate(parsed?.steps));
         if (turn.signal.aborted) return;
-        content.splice(1);
+        messages.at(-1).content.splice(1);
         messages.push(message, {
           role: "tool",
           tool_call_id: call.id,
@@ -167,8 +247,16 @@ class ChatCompletions {
       }
       throw Error("Paused after 20 steps.");
     } catch (e) {
-      if (!turn.signal.aborted) this.fail(e.message);
+      if (turn.signal.aborted) return;
+      this.fail(e?.name === "TimeoutError" ? this.failure(e) : e.message);
     }
+  }
+  failure(error) {
+    const text = requestFailure(error);
+    const values = { provider: this.constructor.label };
+    return (
+      this.tr?.(text, values) ?? text.replace("{provider}", values.provider)
+    );
   }
   interrupt() {
     this.turn?.abort();

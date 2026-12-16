@@ -1,4 +1,5 @@
 const { whisperLanguage } = require("./languages");
+const { translate } = require("./i18n");
 // The only configurable part of a local endpoint is its TCP port. Never follow
 // redirects, send API credentials or route local requests through a hosted fallback.
 const ports = { studio: 8080, whisper: 8178, minicpm: 9060, ollama: 11434 };
@@ -167,7 +168,17 @@ const vocabulary = {
   ja: "デスクトップ、電卓、ブラウザ、メール、設定、カレンダー。",
   ko: "데스크톱, 계산기, 브라우저, 메일, 설정, 달력.",
 };
-async function transcribe(wav, request, signal, language) {
+// A request that hit its own deadline, not a turn the person cancelled.
+// The message reports the limit, so it can't drift from the timer.
+function timeoutError(error, signal, ms, text, tr) {
+  if (error?.name !== "TimeoutError" || signal?.aborted) return error;
+  const values = { seconds: ms / 1000 };
+  return Error(tr ? tr(text, values) : translate("en", text, values), {
+    cause: error,
+  });
+}
+const whisperTimeout = 30000;
+async function transcribe(wav, request, signal, language, tr) {
   const token = whisperLanguage(language);
   if (!token)
     throw Error(
@@ -185,20 +196,35 @@ async function transcribe(wav, request, signal, language) {
   form.append("translate", "false");
   const hint = vocabulary[token];
   if (hint) form.append("prompt", hint);
+  const requestSignal = AbortSignal.any([
+    signal,
+    AbortSignal.timeout(whisperTimeout),
+  ]);
+  const timeout = (error) =>
+    timeoutError(
+      error,
+      signal,
+      whisperTimeout,
+      "Local Whisper took more than {seconds} seconds. Try a shorter command or a smaller Whisper model.",
+      tr,
+    );
   const res = await request(endpoint("whisper") + "/inference", {
     method: "POST",
     body: form,
     redirect: "error",
-    signal: AbortSignal.any([signal, AbortSignal.timeout(30000)]),
+    signal: requestSignal,
   }).catch((error) => {
-    if (error.message !== "fetch failed") throw error;
-    throw Error(
-      "Local Whisper disconnected. Restart whisper-server and try again.",
-    );
+    if (error.message === "fetch failed")
+      throw Error(
+        "Local Whisper disconnected. Restart whisper-server and try again.",
+      );
+    throw timeout(error);
   });
   if (!res.ok)
     throw Error("Local speech recognition failed. Check whisper-server.");
-  const data = await res.json().catch(() => {
+  const data = await res.json().catch((error) => {
+    if (requestSignal.aborted || error?.name === "TimeoutError")
+      throw timeout(requestSignal.reason ?? error);
     throw Error("Local speech recognition failed. Check whisper-server.");
   });
   const text = data?.text;
@@ -224,4 +250,5 @@ module.exports = {
   studioModel,
   verifyOllama,
   transcribe,
+  timeoutError,
 };

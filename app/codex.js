@@ -8,6 +8,7 @@ const { tool, validate, maxSteps, LocalCommands } = require("./commands");
 const { ready, transcribe } = require("./local-services");
 const { instructions } = require("./realtime");
 const { Speech } = require("./speech");
+const { takeProviderEnvironment } = require("./providers");
 
 function command() {
   const win = process.platform === "win32";
@@ -44,12 +45,7 @@ class Server {
   constructor() {
     const [program, args] = command();
     const env = { ...process.env };
-    delete env.OPENAI_API_KEY;
-    delete env.CODEX_API_KEY;
-    delete env.OPENROUTER_API_KEY;
-    delete env.GEMINI_API_KEY;
-    delete env.AI_GATEWAY_API_KEY;
-    delete env.OPENSKY_CUSTOM_API_KEY;
+    takeProviderEnvironment(env);
     this.child = spawn(
       program,
       [
@@ -160,7 +156,7 @@ function navigation(step) {
     step?.action === "scroll" ||
     step?.action === "open" ||
     (step?.action === "press" &&
-      /^(?:primary\+[0-9tfl=-]|ctrl\+(?:shift\+)?tab|pageup|pagedown)$/.test(
+      /^(?:primary\+[0-9tfl=-]|ctrl\+(?:shift\+)?tab|pageup|pagedown|left|right|up|down)$/.test(
         step.text,
       ))
   );
@@ -208,8 +204,10 @@ class Subscription {
     if (this.localVoice) {
       this.shortcuts ??= new LocalCommands();
       this.request ??= fetch;
-      this.speech.useLocalTranscription((audio, signal) =>
-        transcribe(audio, this.request, signal, this.language),
+      this.speech.useLocalTranscription(
+        (audio, signal) =>
+          transcribe(audio, this.request, signal, this.language, this.tr),
+        this.partial && ((text) => this.partial(text)),
       );
     }
     this.ready = this.start();
@@ -286,8 +284,21 @@ class Subscription {
       );
       if (this.closed || g !== this.generation) return;
       this.voiceTurn = null;
+      if (text) this.partial?.(text);
       if (!text) return this.done("Listening…");
+      const workflow = this.workflow?.(text);
+      if (workflow) {
+        const result = await workflow;
+        if (!this.closed && g === this.generation) this.done(result);
+        return;
+      }
       const step = this.shortcuts.match(text, this.language);
+      const numbered = this.numbers?.(text);
+      if (numbered) {
+        const result = await numbered;
+        if (!this.closed && g === this.generation) this.done(result);
+        return;
+      }
       if (navigation(step)) {
         const result = await this.act(validate([step]), true);
         if (this.closed || g !== this.generation) return;

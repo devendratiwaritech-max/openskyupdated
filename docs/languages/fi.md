@@ -1,14 +1,24 @@
-[← Kielet](README.md) · [English](../../README.md)
+[← Kielet](README.md) · suomi · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="100%" alt="Opensky"></a>
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
 </p>
 
-# Opensky · suomi
+# Opensky — Paras avoimen lähdekoodin vaihtoehto OpenAI Skydive -sovellukselle
 
-Ohjaa tietokonettasi puheella tai kirjoittamalla. Opensky on kokeellinen avoimen lähdekoodin vaihtoehto, jonka esikuvana on [OpenAI Skydive](https://openai.com/index/meet-skydive/).
+**Opensky on maksuton tekoälyagentti macOS:lle, Windowsille ja Linuxille.** Pyydä sitä puhumalla tai kirjoittamalla avaamaan sovelluksia, napsauttamaan painikkeita ja syöttämään tekstiä eri ikkunoihin. Käytä [ChatGPT](#connections):tä Codexin kautta tai valitse [Gemini Live](#connections). [Ollama](#local)n ja [Whisper](#local)in avulla voit työskennellä ilman verkkoyhteyttä.
 
-Pyydä Openskyä osoittamaan videopuhelun mykistyspainiketta tai lataamaan kuva, jossa on sormuksia. Sovellus voi avata ohjelmia, napsauttaa, kirjoittaa ja toimia useassa ikkunassa macOS:ssä, Windowsissa ja Linuxissa. Projekti alkoi kokeena siitä, kuinka lähelle Skydive-esittelyn nopeutta julkisilla rajapinnoilla pääsee. Sovellus, testit ja paketit tehtiin Codexissa GPT-6.3 Astra -mallilla. Voit itse valita pyyntösi käsittelevän mallin. [OpenAI Skydive](https://openai.com/index/meet-skydive/) · [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra)
+**[Lataus ja asennus](#download)** · [Esittely · 33 s](https://saadkamal.github.io/opensky/#demo) · [Ensimmäinen käynnistys](#quick-start) · [Openskyn ja OpenAI Skydiven vertailu](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Esittely · 33 s"></a>
+</p>
+
+**”Voitko näyttää arvostelut?”** Opensky löytää vaaleanpunaisen kameran sivulta yhden arvostelun ja huomaa, että se koskee valkoista mallia.
+
+[Yhteyden valinta](#connections) · [Paikalliset mallit](#local) · [Viive ja arkkitehtuuri](#latency) · [Kustannukset](#costs) · [Kääntäminen lähdekoodista](#build-from-source)
+
+<a id="download"></a>
 
 ## Lataus ja asennus
 
@@ -24,7 +34,9 @@ Pyydä Openskyä osoittamaan videopuhelun mykistyspainiketta tai lataamaan kuva,
 
 Tarkista päivitykset kohdasta **Settings → Preferences → Check for Updates** tai ilmaisinalueelta. Halutessasi voit ottaa käyttöön päivittäisen GitHub-tarkistuksen. Sovellus voi asentaa päivityksen macOS:ssä ja Linuxin AppImage-paketissa. Päivitä `tar.gz` käsin.
 
-macOS- ja Windows-lataukset on allekirjoitettu. Apple on vahvistanut Mac-sovelluksen ja levykuvan notarointipalvelussaan. Linuxissa asennetaan alla oleva X11-työkalu tai noudatetaan Omarchy-ohjeen kokeellisen Hyprland-tuen yhdellä aktiivisella näyttöllä. Muita Wayland-tietokoneita ei tueta. `xdotool` (X11) · [Omarchy / Hyprland](../linux.md)
+macOS- ja Windows-lataukset on allekirjoitettu. Apple on vahvistanut Mac-sovelluksen ja levykuvan notarointipalvelussaan. Asenna X11:tä varten `xdotool`. Käytä Omarchyssa Hyprlandin kanssa vain yhtä aktiivista näyttöä. [Omarchy / Hyprland](../linux.md)
+
+[GNOME / Wayland · Kääntäminen lähdekoodista](../linux.md#gnome-on-wayland)
 
 ## Esittely
 
@@ -36,9 +48,11 @@ Esittelyssä Opensky löytää JB Hi-Fi -kaupasta vaaleanpunaisen Instax Mini 13
 
 [Toinen esittely · 3:40 · 2048 → LibreOffice → Excalidraw → taustakuva](https://saadkamal.github.io/opensky/#stargazing)
 
+<a id="quick-start"></a>
+
 ## Ensimmäinen käynnistys
 
-Kokeile ilman tiliä. Valitse **Skip for now**, kirjoita `label Hei` ja paina <kbd>Enter</kbd>. Tervehdys näkyy hetken näytöllä.
+Kokeile ilman tiliä. Valitse **Skip for now**, kirjoita `label Hei` ja paina <kbd>Enter</kbd>. Tervehdys näkyy hetken näytöllä. Avaa latauskansio kirjoittamalla `open downloads`.
 
 1. **Connection** — Valitse palveluntarjoaja ja malli käyttöönotossa tai kohdassa **Settings**. Opensky voi tunnistaa aiemman määrityksen tai Codexin kautta tehdyn ChatGPT-kirjautumisen. Ilman määrityksiä se tarjoaa ensimmäisenä Gemini 4 Liveä. Etsi puhekäyttöön merkintä **Voice** tai **Live audio + video**.
 2. **Continue → Check all permissions** — Salli Macissa **Accessibility** ja **Screen Recording** ja avaa Opensky uudelleen pyydettäessä. Salli puhetta varten **Microphone**. Windowsissa sovellus ei voi ohjata korotetuin oikeuksin käynnistettyjä ikkunoita. Linuxissa se tarkistaa työkalut.
@@ -85,6 +99,26 @@ Pitemmät pyynnöt riippuvat mallista. Käytä monikielistä Whisperia offline-p
 
 Näissä näytönkuvissa näkyvät macOS:n esimerkit. Luvatarkastukset vaihtelevat käyttöjärjestelmästä riippuen. [Preferences](../screenshots/preferences.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 
+<a id="compare"></a>
+
+## Openskyn ja OpenAI Skydiven vertailu
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| Lataus ja asennus | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| Yhteyden valinta | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [Kustannukset](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**Tarvitsenko ChatGPT:tä?** Et. Sisäänrakennetut komennot toimivat ilman tiliä. Pilvipalveluista voidaan veloittaa erikseen.
+
+**Toimiiko ääniohjaus ilman verkkoyhteyttä?** Kyllä. Lataa kuvia tulkitseva malli ja Whisperin monikielinen versio. Käynnistä molemmat omalla koneellasi ja poista Ollaman pilvitoiminnot käytöstä. [Paikalliset mallit](#local)
+
+**Mitä voin pyytää Openskyltä?** ”Näytä mikrofonin mykistyspainike.”
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+
+<a id="connections"></a>
+
 ## Yhteyden valinta
 
 **Settings → Connection** — Gemini Live on hyödyllinen, kun näytö muuttuu puhettaessa. Jos Codex on jo allekirjoittanut ChatGPT:n, äänimalli voi käyttää suunnitelman käyttöoikeutta ilman erillisiä API-luottoja. Valitse paikallinen vaihtoehto modellin lataamisen jälkeen, jotta voit työskennellä offline-tilassa.
@@ -99,7 +133,7 @@ Näissä näytönkuvissa näkyvät macOS:n esimerkit. Luvatarkastukset vaihtelev
 | OpenRouter API | Lähetä tekstipyyntö tai äänioikeus, jossa on näytönkuva. Valitse malli, joka tukee kuvia ja työkaluja, ja tarkista äänen tuki ennen puhetta. `google/gemini-4-neon` · [Mallikataloogi](https://openrouter.ai/models) |
 | Ollama | Käyttää asennettavaa paikallista näkömallia. [Whisper](../local.md#add-voice-with-whisper) · [Ollama](https://ollama.com/) |
 | MonstarX Studio | Käyttää tämän tietokoneen Studio -sovelluksessa ladattua näkyvyysmallia. [Whisper](../local.md#add-voice-with-whisper) · [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) |
-| MiniCPM Live | Kokeile paikallista mikrofonia ja näyttöä. Vastaukset tekstissä ilman toista mallia tai API-avainta. [MiniCPM Live](../local.md#minicpm-live) |
+| MiniCPM Live | Käsittelee mikrofonin ääntä ja näyttökuvaa paikallisesti. Vastaa tekstillä ilman toista mallia tai API-avainta. [MiniCPM Live](../local.md#minicpm-live) |
 
 - **ChatGPT** — Opensky pitää koodeksin valmiina pyyntöjen välissä. GPT-6.3 Astra:n kaltaisten tukemattomien mallien avulla nopeimmat asetukset lyhentävät käskyn päättyvän pauksen 360-260 ms:stä ja voivat käyttää enemmän käyttöoikeutta. Pidempien lauseiden keskeytysten osalta käytä oletusarvoista Codex-asetuksia. Epäonnistunut pyyntö ei siirty maksulliseen API-laskuun. **Fast** · **Ultrafast** · **Use Codex settings**
 - **Gemini Live** — Aloita jakaminen mikrofonin ohjauksella. Pysähdys päättyy molemmille virroksille. Tekstimuodi lähettää kuvia pyynnöstä ja vastaukset näkyvät paikoissa.
@@ -107,13 +141,15 @@ Näissä näytönkuvissa näkyvät macOS:n esimerkit. Luvatarkastukset vaihtelev
 - **Vercel AI Gateway** — Lisää API-avain kohdassa **Settings → Connection** ja valitse malli, joka tukee kuvia ja työkalukutsuja. Käynnistä puhetta varten Whisper ja valitse **Refresh**. Ääni pysyy tietokoneellasi. Vercel ja valittu palveluntarjoaja saavat litteroinnin ja kuvakaappaukset, kun mallia tarvitaan. `provider/model` · **Refresh** · [Gemini 4 Neon Fast](https://vercel.com/ai-gateway/models/google/gemini-4-neon-fast)
 - Liitä API-avain kohdassa **Settings** tai aseta ympäristömuuttuja ennen käynnistystä. Molemmat OpenRouter-yhteydet käyttävät samaa avainta. Palveluntarjoajan vaihto poistaa automaattisen kuuntelun käytöstä. `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 
+<a id="local"></a>
+
 ## Paikalliset mallit
 
 Laita ensin malli tiedostot. Paikalliset palvelut toimivat erikseen Openskystä ja voivat toimia ilman internet- tai API-maksuja asettamisen jälkeen. Opensky yhdistyy paikalliseen koneeseen eikä siirty pilvipalveluntarjoajalle, jos paikallinen palvelimella ei toimi. [Täydellinen paikallinen käyttöohje](../local.md)
 
 - **Ollama** — Käynnistä Ollama ja poista sen pilvitoiminnot käytöstä. Lataa kuvia tukeva malli, valitse se kohdasta **Settings → Connection → Ollama** ja tallenna muutokset. `ollama pull qwen3-vl:2b-instruct` · `127.0.0.1:11434`
 - **MonstarX Studio** — Lataa Macin tai Windowsin MonstarX Studiossa kuvamalli, esimerkiksi 4-bittinen Qwen4 35B-A3B. Pidä verkkojako pois käytöstä. Kun vaihdat mallia, valitse Openskyssä **Refresh**. Poista Studio 0.6.0:ssa **Memory Saver** käytöstä kuvia varten. `127.0.0.1:8080`
-- **Whisper** — Alla olevat komennot kääntävät whisper.cpp:n ja lataavat monikielisen `base`-mallin (148 Mt). `small`-malli vie 488 Mt. Tarvitset vähintään Node.js 22.18:n, CMake- ja C++-työkalut sekä curlin ja tarin. Palvelin on testattu Apple Siliconilla. Windows- ja Linux-versiot ovat kokeellisia. `127.0.0.1:8178`
+- **Whisper** — Alla olevat komennot kääntävät whisper.cpp:n ja lataavat monikielisen `base`-mallin (148 Mt). `small`-malli vie 488 Mt. Tarvitset vähintään Node.js 22.18:n, CMake- ja C++-työkalut sekä curlin ja tarin. Palvelin on testattu Apple Siliconilla. Apupalvelimia pitää vielä testata Windowsissa ja Linuxissa. `127.0.0.1:8178`
 
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
@@ -130,6 +166,8 @@ Jätä palvelin käyntiin. Valitse kohdasta **Settings → Connection** Ollama, 
 npm run setup:opensky -- minicpm
 npm run opensky -- minicpm --memory-saver
 ```
+
+<a id="latency"></a>
 
 ## Viive ja arkkitehtuuri
 
@@ -158,6 +196,8 @@ Seuraavassa olevissa testeissä vaadittiin näkömalleja osoittamaan seitsemän 
 
 MiniCPM Live tunnisti toisessa testissä uuden värin kaikilla kuudella yrityksellä, kun malli oli jo ladattu. Tekstivastauksen mediaani oli 1,31 s. Erillisessä istunnossa **Memory Saver** vähensi palvelimen mitattua muistihuippua 11,47:stä 9,89 GiB:iin. [Paikalliset mallien ajoitukset ja pisteet](../latency.md#local-models) · [Raaka-aineet](../benchmarks/)
 
+<a id="costs"></a>
+
 ## Kustannukset
 
 Opensky on ilmainen. Paikallisista malleista ja sisäisistä komennoista ei peritä API-maksuja. ChatGPT käyttää Codex-kiintiötäsi. Arviot ovat Yhdysvaltain dollareina. Oletuksena on 30 kuuden sekunnin puhekomentoa tunnissa, yksi toiminto ja jatkopäivitys komentoa kohti sekä uusi istunto kolmen komennon välein.
@@ -182,7 +222,11 @@ Molemmilla Gemini Live -riveillä on samat 30 komentoa. Hinta riippuu siitä, ku
 
 <a name="build-from-source"></a>
 
+<a id="build-from-source"></a>
+
 ## Kääntäminen lähdekoodista
+
+Sovellus, testit ja paketit tehtiin Codexissa [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) -mallilla.
 
 Käytä Node.js 24 ja npm. Linuxissa asennetaan ensin työpöytävälineet. [Linux-ohje](../linux.md)
 

@@ -1,6 +1,11 @@
 // Bind once. No shell or helper process on the input path.
 const ffi = require("koffi");
-const { windowsTyping } = require("./input-guard");
+const {
+  windowsTyping,
+  waitForApprovalRelease,
+  waitForEnterRelease,
+} = require("./input-guard");
+const { normalizeShortcut } = require("./commands");
 const mac = process.platform === "darwin";
 const keys = {
   enter: [36, 13],
@@ -128,6 +133,9 @@ function windows() {
     active,
     focus,
     typing: () => windowsTyping(held),
+    enterHeld: () => held(13) < 0,
+    waitForApprovalRelease: (options) => waitForApprovalRelease(held, options),
+    waitForEnterRelease: (options) => waitForEnterRelease(held, options),
     move: (p) => {
       if (!move(p.x, p.y)) throw Error("Windows could not move the pointer.");
     },
@@ -148,10 +156,7 @@ function windows() {
 }
 const driver = mac ? quartz() : windows();
 driver.press = (value) => {
-  const chord = value
-    .toLowerCase()
-    .split("+")
-    .map((s) => s.trim());
+  const chord = normalizeShortcut(value).split("+");
   const modifiers = {
     primary: 1 << 20,
     meta: 1 << 20,

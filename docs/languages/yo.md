@@ -1,12 +1,24 @@
-[← Àwọn èdè](README.md) · [English](../../README.md)
+[← Àwọn èdè](README.md) · Yorùbá · [English](../../README.md)
 
-[![Opensky](../banner.png)](https://saadkamal.github.io/opensky/)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+</p>
 
-# Opensky · Yorùbá
+# Opensky — Ètò tó dára jù lọ láti fi rọ́pò OpenAI Skydive tí kóòdù rẹ̀ sì ṣí sí gbogbo ènìyàn
 
-Opensky jẹ́ ètò àdánwò olókóòdù ṣíṣí tó dá lórí èrò [OpenAI Skydive](https://openai.com/index/meet-skydive/). Darí kọ̀ǹpútà rẹ pẹ̀lú ohùn tàbí ọ̀rọ̀ kíkọ.
+**Opensky jẹ́ olùrànlọ́wọ́ AI ọ̀fẹ́ fún macOS, Windows àti Linux.** Fi ohùn tàbí àkọsílẹ̀ sọ fún un pé kí ó ṣí àwọn ohun èlò, tẹ bọ́tìnì, kí ó sì tẹ ọ̀rọ̀ sí orí àwọn fèrèsé ọ̀tọ̀ọ̀tọ̀. Lo [ChatGPT](#connections) nípasẹ̀ Codex tàbí yan [Gemini Live](#connections). Lo [Ollama](#local) àti [Whisper](#local) láti ṣiṣẹ́ láìsí ìkànnì ayélujára.
 
-Opensky ń ṣí ètò, ó ń tẹ bọ́tìnì, ó sì ń kọ ọ̀rọ̀ nínú fèrèsé macOS, Windows àti Linux. Nígbà ìpè fídíò, sọ pé “Fi bọ́tìnì ìdákẹ́jẹ hàn mí”. Ìyára àpẹẹrẹ Skydive ló mú kí a dán ohun tí API gbogbo ènìyàn lè ṣe wò. A kọ ètò, ìdánwò àti àpò ìfisílẹ̀ pẹ̀lú [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) nínú Codex. Ìwọ ló yan àwòṣe.
+**[Ìgbàsílẹ̀](#download)** · [Rírà pẹ̀lú ohùn · 33 s](https://saadkamal.github.io/opensky/#demo) · [Bí a ṣe bẹ̀rẹ̀](#quick-start) · [Ìfiwéra Opensky àti OpenAI Skydive](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Rírà pẹ̀lú ohùn · 33 s"></a>
+</p>
+
+**“Ṣé o lè fi èrò àwọn oníbàárà hàn mí?”** Opensky ṣàkíyèsí pé èrò kan ṣoṣo tó wà lójú ìwé kámẹ́rà aláwọ̀ pọ́ńkì dá lórí èyí tó funfun.
+
+[Àṣẹ inú kọ̀ǹpútà](#commands) · [Yan ìsopọ̀](#connections) · [Àwòṣe inú kọ̀ǹpútà](#local) · [Bí ìdáhùn ṣe yára](#latency) · [Iye owó](#costs) · [Kọ láti inú kóòdù](#build-from-source)
+
+<a id="download"></a>
 
 ## Ìgbàsílẹ̀
 
@@ -18,15 +30,19 @@ Opensky ń ṣí ètò, ó ń tẹ bọ́tìnì, ó sì ń kọ ọ̀rọ̀ nín
 | Windows · x64 · 0.7.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Ṣí `Setup.exe`. Fún ZIP, tú gbogbo àpò fáìlì náà, ṣí `Opensky.exe`. |
 | Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | Fi [irinṣẹ́ ojú iṣẹ́](../linux.md) sí ẹ̀rọ, tú àpò fáìlì, ṣiṣẹ́ `./opensky`. Láti ṣiṣẹ́ AppImage (`chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`). |
 
-A fọwọ́ sí àpò Mac àti Windows. Apple fìdí ètò Mac àti àwòrán disiki rẹ̀ múlẹ̀. X11 ń lo `xdotool`. Fún Omarchy, tẹ̀lé ìtọ́sọ́nà Hyprland fún igi tó máa dúró lókè àti àwọn abuja. Hyprland jẹ́ àdánwò, ó sì nílò ìbojú kan tó ń ṣiṣẹ́.
+A fọwọ́ sí àpò Mac àti Windows. Apple fìdí ètò Mac àti àwòrán disiki rẹ̀ múlẹ̀. X11 ń lo `xdotool`. Fún Omarchy, tẹ̀lé ìtọ́sọ́nà Hyprland fún igi tó máa dúró lókè àti àwọn abuja. Hyprland nílò ìbojú kan tó ń ṣiṣẹ́.
+
+[GNOME / Wayland · Kọ láti inú kóòdù](../linux.md#gnome-on-wayland)
 
 **Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Ṣàyẹ̀wò àtúnṣe ní **Settings → Preferences → Check for Updates** tàbí ní àgbègbè àmì ètò. O lè tan **Check GitHub daily for updates** tí o bá fẹ́. Lórí Mac àti Linux AppImage, o lè fi àtúnṣe sí ẹ̀rọ láti inú ètò náà. Ṣe àtúnṣe àpò tar.gz fúnra rẹ.
 
+<a id="quick-start"></a>
+
 ## Bí a ṣe bẹ̀rẹ̀
 
-1. Fún ìdánwò láìsí àkọọ́lẹ̀, yan **Skip for now**. Kọ `label Ẹ káàbọ̀`, tẹ <kbd>Enter</kbd>. Ìkíni náà yóò hàn.
+1. Fún ìdánwò láìsí àkọọ́lẹ̀, yan **Skip for now**. Kọ `label Ẹ káàbọ̀`, tẹ <kbd>Enter</kbd>. Ìkíni náà yóò hàn. Tẹ `open downloads` láti ṣí fódà Downloads.
 2. Fún ohùn tàbí ìbéèrè nípa ìbojú, ṣí **Settings → Connection**. Yan àwòṣe tí ó ní **Voice** tàbí **Live audio + video**. Pẹ̀lú kọ́kọ́rọ́ Google AI Studio, Gemini 4 Live ni àkọ́kọ́. Opensky tún lè rí ìwọlé ChatGPT nínú Codex. Yan **Continue → Check all permissions**. Lórí Mac, fún **Accessibility** àti **Screen Recording** láṣẹ, ṣí Opensky padà tí a bá ní kí o ṣe bẹ́ẹ̀. Fún **Microphone** láṣẹ fún ohùn. Windows kò lè darí fèrèsé tí a ṣí bí alákóso. Linux máa ṣàyẹ̀wò irinṣẹ́ ojú iṣẹ́.
 3. Yan **Start listening** tàbí **Use text only**. Fún àwòṣe ọ̀rọ̀ kíkọ, tẹ **Save changes**. Olùpèsè àti àwòṣe yóò hàn lábẹ́ ibi tí o ti ń kọ. Ṣí igi pẹ̀lú <kbd>Ctrl</kbd> + <kbd>Space</kbd> tàbí **Show Opensky** ní àgbègbè àmì ètò. Igi náà a fara pamọ́ nígbà iṣẹ́. Wo **Preferences** bí abuja bá bá ètò míì jà.
 
@@ -37,6 +53,8 @@ Lórí Mac, yan **Settings → Permissions → Microphone → Allow**. Bí a kò
 Ṣí **Settings → Connection → Language**. Yan **Automatic** fún yíyí èdè, tàbí yan Yorùbá fún àṣẹ ohùn kúkúrú àti ìdáhùn. Kọ `Yi lọ sí ìsàlẹ̀` láti yí ojú ìwé lọ láìlo àwòṣe. Ìbéèrè tó jinlẹ̀ nílò àwòṣe tó mọ Yorùbá.
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [Whisper · 12](../benchmarks/whisper.md)
+
+<a id="commands"></a>
 
 ## Àṣẹ inú kọ̀ǹpútà
 
@@ -77,6 +95,26 @@ Nínú fídíò Opensky rí Instax Mini 13 aláwọ̀ pínkì ní JB Hi-Fi, ó �
 
 [Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
 
+<a id="compare"></a>
+
+## Ìfiwéra Opensky àti OpenAI Skydive
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| Ìgbàsílẹ̀ | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| Yan ìsopọ̀ | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [Iye owó](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**Ṣé mo nílò ChatGPT?** Rárá. Àwọn àṣẹ tó wà nínú ètò náà ń ṣiṣẹ́ láìsí àkọọ́lẹ̀. Àwọn iṣẹ́ orí íńtánẹ́ẹ̀tì lè gba àfikún owó.
+
+**Ṣé mo lè fi ohùn pàṣẹ láìsí íńtánẹ́ẹ̀tì?** Bẹ́ẹ̀ ni. Ṣe ìgbàsílẹ̀ àwòṣe tó lóye àwòrán àti Whisper tó gbọ́ ọ̀pọ̀ èdè. Lo méjèèjì lórí kọ̀ǹpútà rẹ kí o sì pa àwọn iṣẹ́ cloud inú Ollama. [Àwòṣe inú kọ̀ǹpútà](#local)
+
+**Kí ni mo lè ní kí Opensky ṣe?** “Fi bọ́tìnì tó ń pa ohùn máìkì hàn mí.”
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+
+<a id="connections"></a>
+
 ## Yan ìsopọ̀
 
 | Ìsopọ̀ | Bí ó ṣe ń ṣiṣẹ́ |
@@ -90,6 +128,8 @@ Nínú fídíò Opensky rí Instax Mini 13 aláwọ̀ pínkì ní JB Hi-Fi, ó �
 `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 
 Fi kọ́kọ́rọ́ sí **Settings → Connection** tàbí ṣètò àwọn oníyípadà ṣáájú ìbẹ̀rẹ̀. Ìsopọ̀ OpenRouter méjèèjì ń lo kọ́kọ́rọ́ kan. Yíyí olùpèsè mú ìgbọ́ran aládàáṣiṣẹ́ dúró. Pa iṣẹ́ cloud ti [Ollama](https://ollama.com/download), ṣiṣẹ́ `ollama pull qwen3-vl:2b-instruct`, yan àwòṣe ní `127.0.0.1:11434`. Nínú [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) lórí Mac tàbí Windows, gbé àwòṣe àwòrán bí Qwen4 wọlé. Pa pínpín nẹ́tíwọ́kì, fi API sí `127.0.0.1:8080`, tẹ **Refresh**.
+
+<a id="local"></a>
 
 ## Àwòṣe inú kọ̀ǹpútà
 
@@ -117,6 +157,8 @@ Gemini Live àti MiniCPM Live ń pín gbohùngbohùn àti ìbojú àkọ́kọ́
 
 [SECURITY.md](../../SECURITY.md) · [Linux / Omarchy](../linux.md)
 
+<a id="latency"></a>
+
 ## Bí ìdáhùn ṣe yára
 
 Nínú ìdánwò, àwọ̀ ẹ̀yìn yí láti búlúù sí pupa nígbà ọ̀rọ̀. Gbogbo ìdáhùn mẹ́jọ sọ pé pupa. Àkókò ìsopọ̀ àti láti òpin ìsọ̀rọ̀ sí ìbéèrè iṣẹ́ jẹ́ 0.83 àti 1.31 s fún Gemini 4 Live, 3.47 àti 1.16 s fún Gemini 3.8 Live ní OpenRouter. A kò ka àkókò títẹ bọ́tìnì. Gemini lè rán [àwòrán kan ní ìṣẹ́jú àáyá kọ̀ọ̀kan](https://aistudio.google.com/docs/live-api/capabilities#sending-video). Ìdánwò [Skydive](https://learn.chatgpt.com/docs/features/skydive) ń ka rírí ìyípadà àti títẹ bọ́tìnì.
@@ -132,6 +174,8 @@ Ní M3 Max tó ní 48 GB, Whisper tó ti ṣetán béèrè yíyí ojú ìwé l�
 | Qwen3-VL 8B · Ollama | 4.94 s | 7/7 |
 
 [Opensky](https://saadkamal.github.io/opensky/inside-opensky/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
+
+<a id="costs"></a>
 
 ## Iye owó
 
@@ -152,7 +196,11 @@ Opensky jẹ́ ọ̀fẹ́. Àṣẹ àti àwòṣe inú kọ̀ǹpútà kò ná 
 
 Bí àtòjọ bá ṣófo, bẹ̀rẹ̀ olupin, tẹ **Refresh**. Bí **Text only** bá hàn, ṣàyẹ̀wò Whisper àti àṣẹ gbohùngbohùn. Lórí Mac, ṣí padà lẹ́yìn fífi àṣẹ fún un. Lórí Linux, ṣàyẹ̀wò irinṣẹ́ ojú iṣẹ́ àti àgbègbè àmì, ṣí Secret Service tàbí KWallet láti tọ́jú kọ́kọ́rọ́. Dá iṣẹ́ dúró bí ó bá tẹ ibi tí kò tọ́. Yọ àwòṣe ńlá míì nínú ìrántí tí MiniCPM kò bá wọlé.
 
+<a id="build-from-source"></a>
+
 ## Kọ láti inú kóòdù
+
+A kọ ètò, ìdánwò àti àpò ìfisílẹ̀ pẹ̀lú [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) nínú Codex.
 
 Lo Node.js 24 àti npm. Lórí Linux, kọ́kọ́ fi [irinṣẹ́ ojú iṣẹ́](../linux.md) sí ẹ̀rọ.
 

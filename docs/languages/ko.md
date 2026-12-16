@@ -1,12 +1,22 @@
-[← 언어 목록](README.md) · [English](../../README.md)
+[← 언어 목록](README.md) · 한국어 · [English](../../README.md)
 
-[![Opensky](../banner.png)](https://saadkamal.github.io/opensky/)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+</p>
 
-# Opensky · 한국어
+# Opensky — OpenAI Skydive를 대체할 최고의 오픈 소스 앱
 
-[다운로드](#download) · [빠른 시작](#quick-start) · [연결과 모델 선택](#connections) · [로컬에서 실행하기](#local) · [응답 속도](#latency) · [비용](#costs) · [소스에서 빌드하기](#build-from-source)
+**Opensky는 macOS, Windows, Linux에서 사용할 수 있는 무료 데스크톱 AI 에이전트입니다.** 음성이나 텍스트로 앱을 열거나 여러 창에서 버튼을 누르고 글자를 입력해 달라고 요청하세요. Codex를 통해 [ChatGPT](#connections)를 사용하거나 [Gemini Live](#connections)를 선택할 수 있습니다. [Ollama](#local)와 [Whisper](#local)를 함께 쓰면 인터넷 연결 없이도 작동합니다.
 
-Opensky는 음성이나 텍스트로 macOS, Windows, Linux 데스크톱을 조작하는 실험적인 오픈 소스 앱입니다. 화상 통화에서 “음소거 버튼을 가리켜 줘”, 사진을 보면서 “고리가 있는 사진을 내려받아 줘”라고 요청해 보세요. 앱을 열고 여러 창에서 마우스 클릭과 키보드 입력을 할 수 있습니다. [OpenAI Skydive](https://openai.com/index/meet-skydive/) 데모의 반응 속도에 영감을 얻어 공개 API로 어디까지 지연을 줄일 수 있는지 실험했습니다. Codex의 [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra)로 앱과 테스트를 작성하고 응답 속도를 개선하며 세 플랫폼용 배포 파일을 만들었습니다. 실행할 때 원하는 모델을 선택하세요.
+**[다운로드](#download)** · [음성으로 쇼핑하기 · 33초](https://saadkamal.github.io/opensky/#demo) · [빠른 시작](#quick-start) · [Opensky와 OpenAI Skydive 비교](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="음성으로 쇼핑하기 · 33초"></a>
+</p>
+
+**“리뷰 좀 보여 줄래?”** Opensky가 분홍색 카메라 페이지에서 리뷰를 하나 찾아, 흰색 모델에 대한 리뷰라고 알려 줍니다.
+
+[연결과 모델 선택](#connections) · [로컬에서 실행하기](#local) · [응답 속도](#latency) · [비용](#costs) · [소스에서 빌드하기](#build-from-source)
 
 <a id="download"></a>
 
@@ -24,7 +34,9 @@ Opensky는 음성이나 텍스트로 macOS, Windows, Linux 데스크톱을 조�
 | Windows · x64 · 0.7.0 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | 설치 파일을 실행합니다. ZIP은 폴더 전체를 압축 해제한 뒤 `Opensky.exe`를 실행합니다. |
 | Linux · x64 · 0.7.0 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | AppImage를 사용한다면 `chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** · [데스크톱 도구](../linux.md)를 설치하고 압축을 푼 디렉터리에서 `./opensky`를 실행합니다. |
 
-Mac과 Windows 다운로드 파일은 서명되었습니다. Apple은 Mac 앱과 디스크 이미지도 공증했습니다. Hyprland 지원은 실험 단계이며 디스플레이를 하나만 활성화해야 합니다. X11에는 `xdotool`이 필요합니다.
+Mac과 Windows 다운로드 파일은 서명되었습니다. Apple은 Mac 앱과 디스크 이미지도 공증했습니다. Hyprland에서는 디스플레이를 하나만 활성화하세요. X11에는 `xdotool`이 필요합니다.
+
+[GNOME / Wayland · 소스에서 빌드하기](../linux.md#gnome-on-wayland)
 
 ## 음성으로 쇼핑하기
 
@@ -40,7 +52,7 @@ Mac과 Windows 다운로드 파일은 서명되었습니다. Apple은 Mac 앱과
 
 ## 빠른 시작
 
-계정 없이 시험하려면 **Skip for now**를 선택하고 `label 안녕하세요`를 입력한 후 <kbd>Enter</kbd>를 누릅니다. 화면에 잠시 라벨이 나타납니다.
+계정 없이 시험하려면 **Skip for now**를 선택하고 `label 안녕하세요`를 입력한 후 <kbd>Enter</kbd>를 누릅니다. 화면에 잠시 라벨이 나타납니다. `open downloads`를 입력하면 다운로드 폴더가 열립니다.
 
 1. 음성이나 화면에 관한 질문을 사용하려면 설정에서 **Connection**을 엽니다. Google AI Studio 키가 있으면 기본 모델은 **Gemini 4 Live**입니다. 설정된 서비스나 Codex의 ChatGPT 로그인도 감지합니다. 설정이 없으면 Gemini 4 Live를 먼저 제안합니다. 음성에는 **Voice** 또는 **Live audio + video**가 표시된 모델을 고릅니다.
 2. **Continue → Check all permissions**를 선택합니다. Mac에서는 **Accessibility**와 **Screen Recording**을 허용하고 필요하면 앱을 다시 엽니다. Windows에서 관리자 권한으로 실행된 창은 조작할 수 없습니다. Linux에서는 데스크톱 도구가 있는지 검사합니다. 음성 사용 시 **Microphone**을 허용합니다.
@@ -69,6 +81,24 @@ macOS에서 예시 데이터로 촬영한 화면입니다. 권한 검사는 운�
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+
+<a id="compare"></a>
+
+## Opensky와 OpenAI Skydive 비교
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| 다운로드 | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| 연결과 모델 선택 | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [비용](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**ChatGPT가 필요한가요?** 아니요. 기본 명령은 계정 없이 쓸 수 있습니다. 클라우드 서비스에는 별도 요금이 부과될 수 있습니다.
+
+**오프라인에서도 음성으로 제어할 수 있나요?** 네. 이미지를 이해하는 모델과 다국어 버전의 Whisper를 내려받으세요. 둘 다 내 컴퓨터에서 실행하고 Ollama의 클라우드 기능을 끄세요. [로컬에서 실행하기](#local)
+
+**어떤 요청을 할 수 있나요?** “마이크 음소거 버튼을 가리켜 줘.”
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -172,6 +202,8 @@ Opensky는 무료입니다. 내장 명령과 로컬 모델에는 API 비용이 �
 <a id="build-from-source"></a>
 
 ## 소스에서 빌드하기
+
+Codex의 [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra)로 앱과 테스트를 작성하고 응답 속도를 개선하며 세 플랫폼용 배포 파일을 만들었습니다.
 
 Node.js 24와 npm을 사용합니다. Linux에서는 먼저 [데스크톱 도구](../linux.md)를 설치합니다.
 

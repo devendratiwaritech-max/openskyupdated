@@ -1,6 +1,11 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { local, LocalCommands, validate } = require("../app/commands");
+const {
+  local,
+  LocalCommands,
+  normalizeShortcut,
+  validate,
+} = require("../app/commands");
 const { chord } = require("../app/linux");
 const LocalVision = require("../app/local-vision");
 const { Vercel } = require("../app/vercel");
@@ -14,7 +19,18 @@ test("allow only named folders and apps, including polite spoken requests", () =
     ["Open the desktop", "desktop"],
     ["Open my documents", "documents"],
     ["Could you open pictures, please?", "pictures"],
+    ["Please can you open Chrome?", "chrome"],
+    [
+      "Hey Opensky, please could you please open my Downloads folder",
+      "downloads",
+    ],
     ["open videos", "videos"],
+    ["Open Safari", "browser"],
+    ["open Google Chrome", "chrome"],
+    ["Open up Finder.", "files"],
+    ["open the calculator app", "calculator"],
+    ["Can you open System Settings?", "settings"],
+    ["open up my downloads", "downloads"],
   ]) {
     const step = local(input);
     assert.deepEqual(step, { action: "open", text: name });
@@ -26,8 +42,17 @@ test("allow only named folders and apps, including polite spoken requests", () =
     "open https://example.com",
     "don't open Chrome",
     "open constructor",
+    "open the downloads app",
+    "open the safari folder",
+    "open app",
+    "open up",
+    "open google chrome and safari",
     "click and scroll down",
     "press enter then click",
+    "Please don't press primary+.",
+    "Please can you not open Chrome",
+    "Please press primary+. then click",
+    "Could you press primary+",
     "scroll more",
     "scroll up if needed",
     "open downloads and erase them",
@@ -43,6 +68,35 @@ test("allow only named folders and apps, including polite spoken requests", () =
     () => validate([{ action: "open", text: "/tmp" }]),
     /Unsupported app/,
   );
+});
+
+test("Chinese arrow commands send one key only for an exact request", () => {
+  for (const language of ["auto", "zh", "zh-Hans", "zh-Hant"]) {
+    for (const [direction, text] of [
+      ["左", "left"],
+      ["右", "right"],
+      ["上", "up"],
+      ["下", "down"],
+    ]) {
+      for (const input of [`按向${direction}键。`, `按下向${direction}鍵！ `]) {
+        const step = local(input, language);
+        assert.deepEqual(step, { action: "press", text }, input);
+        validate([step]);
+      }
+    }
+    for (const input of [
+      "向左",
+      "按左键",
+      "不要按向上键",
+      "按向右鍵兩次",
+      "按向下键然后回车",
+      "按 Shift 和向左键",
+      "按向上键？",
+    ])
+      assert.equal(local(input, language), undefined, input);
+  }
+  assert.equal(local("按向左键", "ja"), undefined);
+  assert.equal(local("按向右鍵", "yue"), undefined);
 });
 
 test("model shortcuts are checked before any step in the batch runs", () => {
@@ -61,6 +115,118 @@ test("model shortcuts are checked before any step in the batch runs", () => {
     validate([{ action: "press", text }]);
     chord(text);
   }
+});
+test("normalizeShortcut maps common aliases onto keys every driver supports", () => {
+  for (const [value, expected] of [
+    ["control+return", "ctrl+enter"],
+    ["Ctrl + Option + Del", "ctrl+alt+delete"],
+    ["cmd+shift+p", "primary+shift+p"],
+    ["win+r", "meta+r"],
+    ["super+e", "meta+e"],
+    ["opt+bs", "alt+backspace"],
+    ["esc", "escape"],
+    ["cr", "enter"],
+    ["spacebar", "space"],
+    ["Space Bar", "space"],
+    ["option+arrowleft", "alt+left"],
+    ["arrow_right", "right"],
+    ["page_up", "pageup"],
+    ["shift+pgdn", "shift+pagedown"],
+    ["alt+prior", "alt+pageup"],
+    ["next", "pagedown"],
+    ["equal", "="],
+    ["minus", "-"],
+    ["dash", "-"],
+    ["comma", ","],
+    ["dot", "."],
+    ["forwardslash", "/"],
+    ["bracketleft", "["],
+    ["rightbracket", "]"],
+    ["Ctrl+Alt+T", "ctrl+alt+t"],
+  ]) {
+    assert.equal(normalizeShortcut(value), expected, value);
+    assert.equal(normalizeShortcut(expected), expected, value);
+  }
+});
+test("normalizeShortcut keeps every component, leaving empty ones invalid", () => {
+  for (const [value, normalized] of [
+    ["+delete", "+delete"],
+    ["ctrl++a", "ctrl++a"],
+    ["ctrl+enter+", "ctrl+enter+"],
+    ["ctrl++", "ctrl++"],
+    ["primary + +", "primary++"],
+    ["ctrl+shift++", "ctrl+shift++"],
+    ["+", "+"],
+    ["alt+", "alt+"],
+    ["a+b", "a+b"],
+  ])
+    assert.equal(normalizeShortcut(value), normalized, value);
+  for (const text of ["f5", "shift", "ctrl+--help", "__proto__", "plus"])
+    assert.throws(
+      () => validate([{ action: "press", text }]),
+      /Unsupported shortcut/,
+      text,
+    );
+});
+test("validate accepts alias spellings and stores the canonical chord", () => {
+  for (const [text, canonical] of [
+    ["control+esc", "ctrl+escape"],
+    ["cmd+comma", "primary+,"],
+    ["option+page_down", "alt+pagedown"],
+  ]) {
+    const [step] = validate([{ action: "press", text }]);
+    assert.equal(step.text, canonical, text);
+    chord(canonical);
+  }
+});
+test("press commands accept key aliases and stay strict about non-chords", () => {
+  for (const [input, text] of [
+    ["press control+enter", "ctrl+enter"],
+    ["press Option + Arrow Right", "alt+right"],
+    ["Hey Opensky, press cmd+tab.", "primary+tab"],
+    ["press del", "delete"],
+  ]) {
+    const step = local(input);
+    assert.deepEqual(step, { action: "press", text }, input);
+    validate([step]);
+    chord(step.text);
+  }
+  for (const input of ["press enter then click", "press shift", "press f5"])
+    assert.equal(local(input), undefined, input);
+});
+test("malformed plus spellings are rejected by local, validate and batches", () => {
+  for (const text of ["+delete", "ctrl++a", "ctrl+enter+", "plus", "+"]) {
+    assert.equal(local("press " + text), undefined, text);
+    assert.throws(
+      () => validate([{ action: "press", text }]),
+      /Unsupported shortcut/,
+      text,
+    );
+    assert.throws(
+      () =>
+        validate([
+          { action: "click", x: 10, y: 10 },
+          { action: "type", text: "hello" },
+          { action: "press", text },
+        ]),
+      /Unsupported shortcut/,
+      text,
+    );
+  }
+});
+test("press candidates are normalized and validated in order", () => {
+  for (const [input, text] of [
+    ["press enter.", "enter"],
+    ["press enter please", "enter"],
+    ["Please press primary+.", "primary+."],
+  ]) {
+    const step = local(input);
+    assert.deepEqual(step, { action: "press", text }, input);
+    validate([step]);
+    chord(step.text);
+  }
+  for (const input of ["don't press enter", "press enter and click"])
+    assert.equal(local(input), undefined, input);
 });
 test("navigation, selection and formatting send chords supported by each platform", () => {
   for (const [input, other, mac = other] of [
@@ -88,6 +254,10 @@ test("navigation, selection and formatting send chords supported by each platfor
     ["bold selected text", "primary+b"],
     ["press the right arrow key", "right"],
     ["press primary+.", "primary+."],
+    ["Please press primary+.", "primary+."],
+    ["Hey Opensky, could you press ctrl+.", "ctrl+."],
+    ["press  .", "."],
+    ["Please press enter.", "enter"],
   ]) {
     for (const platform of ["linux", "win32", "darwin"]) {
       const step = local(input, "en", platform);
@@ -115,6 +285,12 @@ test("pointer actions use the current location and literals preserve punctuation
   assert.equal(local("type Hello,   please?").text, "Hello,   please?");
   assert.equal(local("label Already\nDone!").text, "Already\nDone!");
   assert.throws(() => validate([local("scroll down 3001")]), /Invalid scroll/);
+});
+test("type preserves spaces after the first separator, including at the end", () => {
+  assert.deepEqual(local("type Hello, "), { action: "type", text: "Hello, " });
+  assert.equal(local("  TYPE   Hello!  ").text, "  Hello!  ");
+  assert.equal(local("type   "), undefined);
+  assert.equal(local("label Hello!  ").text, "Hello!");
 });
 test("exact shortcuts accept whitespace after sentence-final punctuation", () => {
   const commands = new LocalCommands();
@@ -217,6 +393,8 @@ for (const Client of [LocalVision, Vercel])
         "Next tab.",
         "向下捲動。",
         "再滚动一点。",
+        "按向左键。",
+        "按下向右鍵！",
       ];
       const steps = [];
       const client = new Client(
@@ -247,6 +425,8 @@ for (const Client of [LocalVision, Vercel])
         { action: "press", text: "ctrl+tab" },
         { action: "scroll", dy: 600 },
         { action: "scroll", dy: 200 },
+        { action: "press", text: "left" },
+        { action: "press", text: "right" },
       ]);
     },
   );

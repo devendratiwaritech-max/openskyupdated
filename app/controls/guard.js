@@ -1,3 +1,4 @@
+const { isDeepStrictEqual } = require("node:util");
 const { setTimeout: wait } = require("node:timers/promises");
 const { controlMap, hints, hit, pointTarget, findLabel } = require("./map");
 
@@ -51,6 +52,7 @@ class Guard {
     patchMatches,
     showLabel,
     delay = wait,
+    reviewMode = () => "all",
   }) {
     Object.assign(this, {
       access,
@@ -60,13 +62,24 @@ class Guard {
       patchMatches,
       showLabel,
       delay,
+      reviewMode,
     });
     this.reset();
   }
-  reset() {
+  asks(step, item) {
+    // A numbered selection is chosen locally from a badge, so it always gets
+    // the preview and one-time approval promised in SECURITY.md.
+    if (item?.number != null) return true;
+    const mode = this.reviewMode();
+    if (mode === "never") return false;
+    if (mode === "clicks") return step.action.includes("click");
+    return true;
+  }
+  reset(keepAccess = false) {
     this.controller?.abort();
     this.controller = new AbortController();
-    this.access.close();
+    // A numbered selection spans two commands and needs the original AX references.
+    if (!keepAccess) this.access.close();
     this.observation = this.retry = this.cached = this.attempt = null;
     this.unverified = false;
   }
@@ -77,6 +90,17 @@ class Guard {
     const bounds = this.bounds();
     if (!bounds) return Promise.resolve([]);
     return this.access.run("snapshot").then((s) => controlMap(s, bounds));
+  }
+  // Bind the review to the exact control shown, even when several have
+  // the same name. Never replace it with a new snapshot at this position.
+  async select(item) {
+    const { signal } = this;
+    if (!(await this.access.run("matches", item.target))) stale();
+    signal.throwIfAborted();
+    const frame = await this.read();
+    signal.throwIfAborted();
+    if (!frame || hit([item], item.x, item.y) !== item) stale();
+    this.observation = { frame, map: [item] };
   }
   async point(text, language) {
     const target = pointTarget(text, language);
@@ -116,16 +140,17 @@ class Guard {
     this.cached = null;
     return cached && performance.now() - cached.at < 180 ? cached.frame : null;
   }
-  // Check the whole frame between groups. A new map must not silently
-  // rebind a plan to a different target while the desktop is changing.
   async checkpoint(check) {
     const { signal, observation } = this;
     if (!observation?.frame || this.unverified) stale();
     await check();
     signal.throwIfAborted();
-    const frame = await this.read();
+    // Starting a snapshot cancels any pending one. Keep the original map
+    // through waits and moves until a verified action changes the view.
+    const proposal = observation.proposal ?? (await observation.map);
     signal.throwIfAborted();
-    await check();
+    if (observation !== this.observation) stale();
+    const frame = await this.read();
     signal.throwIfAborted();
     if (
       observation !== this.observation ||
@@ -133,11 +158,19 @@ class Guard {
       !this.patchMatches(observation.frame, frame, { action: "wait" })
     )
       stale();
-    this.cached = null;
-    await this.observe(frame);
+    const map = await this.map();
     signal.throwIfAborted();
+    await check();
+    signal.throwIfAborted();
+    if (
+      observation !== this.observation ||
+      (proposal?.length && proposal[0].target.window !== map[0]?.target.window)
+    )
+      stale();
+    this.cached = null;
+    this.observation = { frame, map, proposal };
   }
-  async before(step, check) {
+  async before(step, check, { requireReview = false } = {}) {
     const { signal, observation } = this;
     this.cached = null;
     signal.throwIfAborted();
@@ -149,6 +182,12 @@ class Guard {
         ? hit(await (observation.map ??= this.map()), step.x, step.y)
         : null;
     signal.throwIfAborted();
+    // A pointer-relative click only has coordinates at dispatch. Compare
+    // the actual hit, including its native identity, before showing a review.
+    if (click && step.x != null && observation?.proposal) {
+      const original = hit(observation.proposal, step.x, step.y);
+      if (!isDeepStrictEqual(original?.target, item?.target)) stale();
+    }
     if (mutates(step)) {
       this.attempt = signature(step, item);
       if (this.attempt === this.retry)
@@ -161,7 +200,9 @@ class Guard {
     if (!observation) this.observation = { frame, map: null };
     signal.throwIfAborted();
     if (!frame) stale();
-    if (review) {
+    // A saved sequence can outlive the connection for which someone
+    // reduced model prompts. Always review its sensitive steps.
+    if (review && (requireReview || this.asks(step, item))) {
       if (!(await this.approve({ step, item, frame, signal })))
         throw Error("Action cancelled");
       signal.throwIfAborted();

@@ -62,6 +62,31 @@ test("Chinese privacy and review prompts preserve recipients, consent and diagno
   }
 });
 
+test("the action approval warning covers the risks in every UI language", () => {
+  const html = require("node:fs").readFileSync(
+    require.resolve("../app/bar.html"),
+    "utf8",
+  );
+  const warning = html
+    .match(/<p id="reviewHint">([^<]+)<\/p>/)[1]
+    .trim()
+    .replace(/\s+/g, " ");
+  for (const [locale, risks] of [
+    [
+      "en",
+      /type.*keyboard shortcuts.*record your screen.*clipboard.*Numbered selections/,
+    ],
+    ["ko", /텍스트.*단축키.*녹화.*클립보드.*번호/],
+    ["zh-Hans", /输入.*快捷键.*录制.*剪贴板.*编号/],
+    ["zh-Hant", /輸入.*快速鍵.*錄製.*剪貼簿.*編號/],
+  ]) {
+    const text = translate(locale, warning);
+    assert.match(text, risks, locale);
+    assert(text.includes(translate(locale, "Ask for clicks only")), locale);
+    assert(text.includes(translate(locale, "Never ask")), locale);
+  }
+});
+
 test("provider notices preserve dynamic values and privacy details", () => {
   const notice =
     "Opening Opensky will stream your mic and primary screen to {provider} until you stop. API charges may apply.";
@@ -111,4 +136,44 @@ test("static localization updates text and ARIA, but not option values or script
     assert.equal(attrs.get("placeholder"), settings);
     assert.equal(attrs.get("value"), "Settings");
   }
+});
+
+test("launch-at-login preferences are localized without changing the English copy", () => {
+  const html = require("node:fs").readFileSync(
+    require.resolve("../app/bar.html"),
+    "utf8",
+  );
+  const labels = [
+    /<label\b[^>]*\bfor="startAtLogin"[^>]*>([^<]+)<input/,
+    /<p id="loginHint">([^<]+)<\/p>/,
+    /<p id="loginUnavailable" hidden>([^<]+)<\/p>/,
+  ].map((pattern) => html.match(pattern)[1].trim().replace(/\s+/g, " "));
+  const expected = {
+    en: [
+      "Start Opensky at login",
+      "Opens quietly in the tray with the shortcut ready. The microphone and screen stay off until you ask. Quit closes Opensky until the next login or launch.",
+      "Available in the installed app. Use an OS launcher shortcut to open Opensky from a closed state.",
+    ],
+    ko: [
+      "로그인할 때 Opensky 시작",
+      "Opensky가 트레이에서 조용히 시작되며 단축키를 바로 사용할 수 있습니다. 사용자가 요청하기 전에는 마이크와 화면 공유가 꺼져 있습니다. 종료하면 다음에 로그인하거나 앱을 실행할 때까지 Opensky가 닫혀 있습니다.",
+      "설치된 앱에서 사용할 수 있습니다. Opensky가 종료된 상태에서는 운영체제의 앱 실행 바로가기로 열 수 있습니다.",
+    ],
+    "zh-Hans": [
+      "登录系统时启动 Opensky",
+      "Opensky 会在系统托盘中静默启动，快捷键可立即使用。麦克风和屏幕共享在你主动发起请求前保持关闭。退出后，Opensky 会保持关闭，直到下次登录或手动启动。",
+      "仅已安装的应用支持此选项。Opensky 已退出时，可以通过操作系统的启动快捷方式重新打开。",
+    ],
+    "zh-Hant": [
+      "登入系統時啟動 Opensky",
+      "Opensky 會在系統匣中靜默啟動，快速鍵可立即使用。麥克風與螢幕分享在你主動提出請求前保持關閉。結束程式後，Opensky 會保持關閉，直到下次登入或手動啟動。",
+      "僅已安裝的應用程式支援此選項。Opensky 已結束時，可以透過作業系統的啟動捷徑重新開啟。",
+    ],
+  };
+  for (const [locale, copy] of Object.entries(expected))
+    assert.deepEqual(
+      labels.map((label) => translate(locale, label)),
+      copy,
+      locale,
+    );
 });

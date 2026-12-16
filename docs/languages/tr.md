@@ -1,12 +1,24 @@
-[← Diller](README.md) · [English](../../README.md)
+[← Diller](README.md) · Türkçe · [English](../../README.md)
 
-[![Opensky](../banner.png)](https://saadkamal.github.io/opensky/)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+</p>
 
-# Opensky · Türkçe
+# Opensky — OpenAI Skydive’a en iyi açık kaynaklı alternatif
 
-Bilgisayarınızı sesli veya yazılı komutlarla yönetin. Opensky, [OpenAI Skydive](https://openai.com/index/meet-skydive/) projesinden esinlenen deneysel, açık kaynaklı bir alternatiftir.
+**Opensky, macOS, Windows ve Linux için ücretsiz bir yapay zekâ asistanıdır.** Hangi uygulamaları açacağını, nereye tıklayacağını ve farklı pencerelere ne yazacağını sesle veya metinle belirtin. [ChatGPT](#connections)’yi Codex üzerinden kullanın ya da [Gemini Live](#connections)’ı seçin. [Ollama](#local) ve [Whisper](#local) ile çevrimdışı çalışabilirsiniz.
 
-Opensky macOS, Windows ve Linux’ta uygulama açabilir, farklı pencerelerde tıklayabilir ve metin yazabilir. Örneğin, bir görüntülü görüşmede “Sessize alma düğmesini göster” diye sorun. Skydive demosundaki hız bu deneyi başlattı. Fareyle düğmeyi daha erken bulabiliyorsanız asistanı beklemeye değmez. Uygulama herkese açık API’lerle bu hıza ne kadar yaklaşılabileceğini araştırıyor. Uygulama, testler ve üç platformun paketleri Codex’te [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) ile hazırlandı. Kullanacağınız modeli siz seçersiniz.
+**[İndirme](#download)** · [Sesle alışveriş · 33 s](https://saadkamal.github.io/opensky/#demo) · [İlk kurulum](#quick-start) · [Opensky ve OpenAI Skydive karşılaştırması](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Sesle alışveriş · 33 s"></a>
+</p>
+
+**“Yorumları gösterebilir misin?”** Opensky, pembe fotoğraf makinesinin sayfasındaki tek yorumun beyaz modelle ilgili olduğunu fark ediyor.
+
+[Yerel komutlar](#commands) · [Bağlantı ve model seçimi](#connections) · [Yerel modelleri çalıştırma](#local) · [Yanıt süresi](#latency) · [Ücretler](#costs) · [Kaynak koddan derleme](#build-from-source)
+
+<a id="download"></a>
 
 ## İndirme
 
@@ -18,15 +30,19 @@ Opensky macOS, Windows ve Linux’ta uygulama açabilir, farklı pencerelerde t�
 | Windows · x64 · 0.7.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | `Setup.exe` dosyasını çalıştırın. ZIP kullanırsanız klasörün tamamını çıkarıp `Opensky.exe` dosyasını açın. |
 | Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | [Gerekli masaüstü araçlarını](../linux.md) kurun. Arşivi açıp `./opensky` komutunu çalıştırın. AppImage’ı çalıştırmak için (`chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`). |
 
-Mac ve Windows paketleri imzalıdır. Mac uygulaması ve disk görüntüsü Apple tarafından noter onayından geçirilmiştir. X11’de `xdotool` kullanılır. Omarchy’de paneli yüzer yapmak ve kısayol atamak için Hyprland kılavuzunu izleyin. Deneysel Hyprland desteği tek etkin ekran gerektirir.
+Mac ve Windows paketleri imzalıdır. Mac uygulaması ve disk görüntüsü Apple tarafından noter onayından geçirilmiştir. X11’de `xdotool` kullanılır. Omarchy’de paneli yüzer yapmak ve kısayol atamak için Hyprland kılavuzunu izleyin. Hyprland kullanırken yalnızca bir ekranı etkin bırakın.
+
+[GNOME / Wayland · Kaynak koddan derleme](../linux.md#gnome-on-wayland)
 
 **Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 **Settings → Preferences → Check for Updates** bölümünden veya sistem tepsisinden güncellemeleri denetleyin. Dilerseniz **Check GitHub daily for updates** seçeneğini açın. Mac ve Linux AppImage güncellemelerini uygulamadan yükleyebilirsiniz. tar.gz paketini elle güncelleyin.
 
+<a id="quick-start"></a>
+
 ## İlk kurulum
 
-1. Hesap açmadan denemek için **Skip for now** düğmesine tıklayın, `label Merhaba` yazın ve <kbd>Enter</kbd> tuşuna basın. Ekranda bir selamlama belirecek.
+1. Hesap açmadan denemek için **Skip for now** düğmesine tıklayın, `label Merhaba` yazın ve <kbd>Enter</kbd> tuşuna basın. Ekranda bir selamlama belirecek. İndirilenler klasörünü açmak için `open downloads` yazın.
 2. Sesli komut veya ekranla ilgili sorular için **Settings → Connection** bölümünü açın. **Voice** veya **Live audio + video** yazan bir model seçin. Google AI Studio anahtarıyla önerilen model Gemini 4 Live’dır. Opensky daha önce yapılandırılmış bir sağlayıcıyı veya Codex oturumunu da algılayabilir. **Continue → Check all permissions** ile izinleri denetleyin. Mac’te **Accessibility** ve **Screen Recording** izinlerini verin, istendiğinde uygulamayı yeniden açın. Ses için **Microphone** izni gerekir. Windows’ta yükseltilmiş yetkiyle açılan pencereler denetlenemez. Linux’ta gerekli araçlar denetlenir.
 3. **Start listening** veya **Use text only** seçin. Metin modeli için **Save changes** düğmesini kullanın. Sağlayıcı ile model girişin altında görünür. Çubuğu <kbd>Ctrl</kbd> + <kbd>Space</kbd> ya da sistem tepsisindeki **Show Opensky** ile açın. İşlem sırasında çubuk gizlenir. Kısayol çakışırsa **Preferences** bölümüne bakın.
 
@@ -37,6 +53,8 @@ Mac’te **Settings → Permissions → Microphone → Allow** seçeneğini kull
 **Settings → Connection → Language** bölümünü açın. Birden fazla dil arasında geçiş için **Automatic** seçeneğini kullanın, kısa sesli komut ve yanıtlar için Türkçeyi seçin. `Aşağı kaydır` komutu model kullanmadan sayfayı kaydırır. Daha karmaşık istekler için Türkçeyi anlayan bir model seçin.
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [Whisper · 12](../benchmarks/whisper.md)
+
+<a id="commands"></a>
 
 ## Yerel komutlar
 
@@ -77,6 +95,26 @@ Videoda Opensky, JB Hi‑Fi’de pembe bir Instax Mini 13 buluyor, incelemeleri 
 
 [Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
 
+<a id="compare"></a>
+
+## Opensky ve OpenAI Skydive karşılaştırması
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| İndirme | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| Bağlantı ve model seçimi | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [Ücretler](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**ChatGPT gerekli mi?** Hayır. Yerleşik komutlar hesap olmadan çalışır. Bulut hizmetleri ek ücret alabilir.
+
+**İnternet olmadan sesli komut verebilir miyim?** Evet. Görselleri anlayan bir model ve Whisper’ın çok dilli sürümünü indirin. İkisini de bilgisayarınızda çalıştırın ve Ollama’nın bulut özelliklerini kapatın. [Yerel modelleri çalıştırma](#local)
+
+**Opensky’den ne isteyebilirim?** “Mikrofonu sessize alma düğmesini göster.”
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+
+<a id="connections"></a>
+
 ## Bağlantı ve model seçimi
 
 | Bağlantı | Çalışma biçimi ve gereksinimler |
@@ -90,6 +128,8 @@ Videoda Opensky, JB Hi‑Fi’de pembe bir Instax Mini 13 buluyor, incelemeleri 
 `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 
 Anahtarları **Settings → Connection** altında girin veya uygulamayı başlatmadan önce ilgili ortam değişkenini tanımlayın. İki OpenRouter bağlantısı aynı anahtarı kullanır. Sağlayıcı değişince otomatik dinleme kapanır. Yerelde [Ollama](https://ollama.com/download) kurup bulut özelliklerini kapatın. `ollama pull qwen3-vl:2b-instruct` çalıştırın, **Ollama** bağlantısını ve `127.0.0.1:11434` üzerindeki modeli seçip kaydedin. Mac veya Windows’ta [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) ile Qwen4 gibi bir görüntü modeli yükleyin, ağ paylaşımını kapalı tutup `127.0.0.1:8080` adresindeki yerel API’yi açık bırakın. Opensky’da **Refresh** ile listeyi güncelleyin.
+
+<a id="local"></a>
 
 ## Yerel modelleri çalıştırma
 
@@ -117,6 +157,8 @@ Gemini Live ve MiniCPM Live sessizlikte de mikrofonu ve birincil ekranı paylaş
 
 [SECURITY.md](../../SECURITY.md) · [Linux / Omarchy](../linux.md)
 
+<a id="latency"></a>
+
 ## Yanıt süresi
 
 Benzetilmiş masaüstü testinde konuşma sırasında arka plan maviden kırmızıya değişti ve sekiz denemenin tamamında yanıt kırmızı oldu. Gemini 4 Live’da bağlantı 0.83 s, konuşma sonundan ilk eylem isteğine 1.31 s sürdü. OpenRouter üzerinden Gemini 3.8 Live’da bu medyanlar 3.47 ve 1.16 s idi. Ölçüm eylem uygulanmadan durur. Gemini Live [saniyede bir kare](https://aistudio.google.com/docs/live-api/capabilities#sending-video) ile sınırlıdır. [Skydive](https://learn.chatgpt.com/docs/features/skydive) eylem sırasında izleyip dinler. OpenAI ölçümü değişikliğin görülmesini ve tıklamayı süreye dahil eder.
@@ -132,6 +174,8 @@ Benzetilmiş masaüstü testinde konuşma sırasında arka plan maviden kırmız
 | Qwen3-VL 8B · Ollama | 4.94 s | 7/7 |
 
 [Opensky](https://saadkamal.github.io/opensky/inside-opensky/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
+
+<a id="costs"></a>
 
 ## Ücretler
 
@@ -152,7 +196,11 @@ Opensky ücretsizdir. Yerel komut ve modeller API ücreti çıkarmaz. ChatGPT se
 
 Model listesi boşsa sunucuyu başlatıp **Refresh** düğmesine basın. **Text only** görürseniz Whisper’ı ve **Microphone** iznini kontrol edin. Mac’te izinlerden sonra Opensky’ı yeniden açın. Windows’ta yönetici olarak çalıştırılmayan bir pencereyle deneyin. Linux’ta masaüstü sürücüsünün araçlarını ve sistem tepsisi desteğini kontrol edin. Tıklama yanlış yere gidiyorsa durdurun. MiniCPM yüklenmezse diğer büyük modelleri bellekten çıkarın. Linux’ta API anahtarını kaydetmek için Secret Service veya KWallet’ın kilidini açın.
 
+<a id="build-from-source"></a>
+
 ## Kaynak koddan derleme
+
+Uygulama, testler ve üç platformun paketleri Codex’te [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) ile hazırlandı.
 
 Node.js 24 ve npm kullanın. Linux’ta önce [masaüstü araçlarını](../linux.md) kurun.
 

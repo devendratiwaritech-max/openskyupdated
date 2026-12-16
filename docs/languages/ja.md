@@ -1,12 +1,22 @@
-[← 言語一覧](README.md) · [English](../../README.md)
+[← 言語一覧](README.md) · 日本語 · [English](../../README.md)
 
-[![Opensky](../banner.png)](https://saadkamal.github.io/opensky/)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+</p>
 
-# Opensky · 日本語
+# Opensky — OpenAI Skydive に代わる最高のオープンソースアプリ
 
-[ダウンロード](#download) · [クイックスタート](#quick-start) · [接続先とモデル](#connections) · [ローカルで動かす](#local) · [応答速度](#latency) · [料金](#costs) · [ソースからビルド](#build-from-source)
+**Opensky は macOS、Windows、Linux で使える無料のデスクトップ AI エージェントです。** 音声やテキストで頼むと、アプリを開いたり、複数のウィンドウをまたいでクリックや文字入力をしたりできます。Codex 経由で [ChatGPT](#connections) を使うことも、[Gemini Live](#connections) を選ぶこともできます。[Ollama](#local) と [Whisper](#local) を組み合わせればオフラインでも動作します。
 
-Opensky は macOS、Windows、Linux のデスクトップを音声やテキストで操作する、実験的なオープンソースアプリです。「ミュートボタンを指して」「輪のある写真をダウンロードして」のように頼むと、アプリを開いたり、ウィンドウをまたいでクリックや入力をしたりできます。[OpenAI Skydive](https://openai.com/index/meet-skydive/) のデモの速さに触発され、公開 API でどこまで待ち時間を短くできるか試すために作りました。開発とテスト、各 OS 向けのパッケージ作成には Codex の [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) を使いました。実行時のモデルは自分で選べます。
+**[ダウンロード](#download)** · [音声で買い物 · 33 秒](https://saadkamal.github.io/opensky/#demo) · [クイックスタート](#quick-start) · [Opensky と OpenAI Skydive の違い](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="音声で買い物 · 33 秒"></a>
+</p>
+
+**「レビューを見せてくれる？」** Opensky はピンクのカメラのページでレビューを1件見つけ、白いモデルについての投稿だと教えてくれます。
+
+[接続先とモデル](#connections) · [ローカルで動かす](#local) · [応答速度](#latency) · [料金](#costs) · [ソースからビルド](#build-from-source)
 
 <a id="download"></a>
 
@@ -24,7 +34,9 @@ Opensky は macOS、Windows、Linux のデスクトップを音声やテキス�
 | Windows · x64 · 0.7.0 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | セットアップを実行します。ZIP の場合はフォルダー全体を展開し、`Opensky.exe` を開きます。 |
 | Linux · x64 · 0.7.0 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | AppImage の場合 `chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** · [デスクトップ用ツール](../linux.md)を導入し、展開したフォルダーで `./opensky` を実行します。 |
 
-Mac と Windows の配布物は署名済みです。Mac のアプリとディスクイメージは Apple の公証も済んでいます。X11 では `xdotool` が必要です。Omarchy / Hyprland の対応は実験段階で、有効なディスプレイは 1 台にしてください。
+Mac と Windows の配布物は署名済みです。Mac のアプリとディスクイメージは Apple の公証も済んでいます。X11 では `xdotool` が必要です。Omarchy / Hyprland では、ディスプレイを 1 台だけ有効にしてください。
+
+[GNOME / Wayland · ソースからビルド](../linux.md#gnome-on-wayland)
 
 ## 音声で買い物
 
@@ -40,7 +52,7 @@ JB Hi-Fi でピンクの Instax Mini 13 を探し、レビューを開いて、�
 
 ## クイックスタート
 
-アカウントなしで試すには **Skip for now** を選び、`label こんにちは` と入力して <kbd>Enter</kbd> を押します。画面に一時的なラベルが出ます。
+アカウントなしで試すには **Skip for now** を選び、`label こんにちは` と入力して <kbd>Enter</kbd> を押します。画面に一時的なラベルが出ます。`open downloads` と入力するとダウンロードフォルダが開きます。
 
 1. 音声操作や画面についての質問にはセットアップの **Connection** を開きます。Google AI Studio のキーがあれば既定は **Gemini 4 Live** です。設定済みの接続先や Codex の ChatGPT ログインも検出します。音声には **Voice** または **Live audio + video** 対応のモデルを選びます。
 2. **Continue → Check all permissions** を選びます。Mac では **Accessibility** と **Screen Recording** を許可し、指示があればアプリを開き直します。Windows では管理者権限で実行しているウィンドウは操作できません。Linux ではツールの有無を確認します。音声には **Microphone** を許可します。
@@ -69,6 +81,24 @@ macOS でサンプルデータを表示しています。権限チェックは O
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+
+<a id="compare"></a>
+
+## Opensky と OpenAI Skydive の違い
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| ダウンロード | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| 接続先とモデル | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [料金](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**ChatGPT は必要ですか？** いいえ。内蔵コマンドはアカウントなしで使えます。クラウドサービスには別途料金がかかる場合があります。
+
+**オフラインでも音声で操作できますか？** はい。画像を理解できるモデルと多言語版の Whisper をダウンロードし、両方を自分のパソコンで実行します。Ollama のクラウド機能はオフにしてください。 [ローカルで動かす](#local)
+
+**どんなことを頼めますか？** 「ミュートボタンを指して。」
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -172,6 +202,8 @@ Opensky は無料で、組み込み指示とローカルモデルに API 料金�
 <a id="build-from-source"></a>
 
 ## ソースからビルド
+
+開発とテスト、各 OS 向けのパッケージ作成には Codex の [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) を使いました。
 
 Node.js 24 と npm を使います。Linux では先に[デスクトップ用ツール](../linux.md)を入れてください。
 

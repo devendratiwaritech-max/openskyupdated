@@ -1,12 +1,22 @@
-[← 語言一覽](README.md) · [English](../../README.md)
+[← 語言一覽](README.md) · 粵語 · [English](../../README.md)
 
-[![Opensky](../banner.png)](https://saadkamal.github.io/opensky/)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+</p>
 
-# Opensky · 粵語
+# Opensky — OpenAI Skydive 嘅最佳開源替代方案
 
-[下載](#download) · [快速上手](#quick-start) · [揀連線同模型](#connections) · [喺自己部機度行](#local) · [反應有幾快](#latency) · [費用](#costs) · [用原始碼建置](#build-from-source)
+**Opensky 係免費嘅 AI 桌面助手，支援 macOS、Windows 同 Linux。** 你可以用把聲或者打字叫佢開程式、撳掣，仲可以喺唔同視窗入面打字。你可以經 Codex 用 [ChatGPT](#connections)，或者揀 [Gemini Live](#connections)。想離線用，就配搭 [Ollama](#local) 同 [Whisper](#local)。
 
-Opensky 係個實驗性開源應用程式，可以用把聲或者打字操作 macOS、Windows 同 Linux 嘅桌面。開緊視像會議搵唔到掣？試吓講「指畀我睇靜音掣喺邊」。睇緊相簿就可以叫佢「下載有圓環嗰張」。佢可以開程式、撳掣、打字，亦可以跨視窗做嘢。[OpenAI Skydive](https://openai.com/index/meet-skydive/) 示範嘅反應速度啟發咗呢個實驗，想睇吓公開 API 可以做到幾快。我用 Codex 嘅 [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) 寫應用程式、做測試、縮短等候時間同砌好三個平台嘅安裝檔。用嗰陣由你自己揀模型。
+**[下載](#download)** · [用把聲買嘢 · 33 秒](https://saadkamal.github.io/opensky/#demo) · [快速上手](#quick-start) · [Opensky 同 OpenAI Skydive 有咩分別？](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="用把聲買嘢 · 33 秒"></a>
+</p>
+
+**「可唔可以開啲評價畀我睇？」** Opensky 搵到粉紅色相機頁面上唯一一則評價，仲留意到講嘅係白色嗰款。
+
+[揀連線同模型](#connections) · [喺自己部機度行](#local) · [反應有幾快](#latency) · [費用](#costs) · [用原始碼建置](#build-from-source)
 
 <a id="download"></a>
 
@@ -24,7 +34,9 @@ Opensky 係個實驗性開源應用程式，可以用把聲或者打字操作 ma
 | Windows · x64 · 0.7.0 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | 執行安裝程式。用 ZIP 嘅話就解壓成個資料夾，再開 `Opensky.exe`。 |
 | Linux · x64 · 0.7.0 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | 用 AppImage 就行 `chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** · 裝好[桌面工具](../linux.md)，解壓後喺個資料夾入面執行 `./opensky`。 |
 
-Mac 同 Windows 嘅下載檔都有簽署。Apple 已經公證 Mac 應用程式同磁碟映像檔。Omarchy / Hyprland 仲係實驗功能，要得一個啟用咗嘅螢幕。X11 用 `xdotool`。
+Mac 同 Windows 嘅下載檔都有簽署。Apple 已經公證 Mac 應用程式同磁碟映像檔。用 Omarchy / Hyprland 嗰陣，只可以開一個螢幕。X11 用 `xdotool`。
+
+[GNOME / Wayland · 用原始碼建置](../linux.md#gnome-on-wayland)
 
 ## 用把聲買嘢
 
@@ -40,7 +52,7 @@ Mac 同 Windows 嘅下載檔都有簽署。Apple 已經公證 Mac 應用程式�
 
 ## 快速上手
 
-想唔開帳戶試吓，可以揀 **Skip for now**，打 `label 你好` 再撳 <kbd>Enter</kbd>，畫面會短暫顯示個標籤。
+想唔開帳戶試吓，可以揀 **Skip for now**，打 `label 你好` 再撳 <kbd>Enter</kbd>，畫面會短暫顯示個標籤。輸入 `open downloads` 就可以打開下載資料夾。
 
 1. 想用把聲指揮，或者問畫面上有乜，就去設定入面嘅 **Connection**。有 Google AI Studio 密鑰就預設用 **Gemini 4 Live**。應用程式亦會睇吓有冇設定好其他供應商，或者 Codex 有冇登入 ChatGPT。揀語音模型嗰陣睇有冇 **Voice** 或 **Live audio + video**。
 2. 揀 **Continue → Check all permissions**。Mac 要畀 **Accessibility** 同 **Screen Recording** 權限，有提示就重新開 Opensky。Windows 控制唔到用提升權限開嘅視窗。Linux 會檢查所需嘅桌面工具。用把聲要開 **Microphone**。
@@ -69,6 +81,24 @@ Mac 同 Windows 嘅下載檔都有簽署。Apple 已經公證 Mac 應用程式�
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+
+<a id="compare"></a>
+
+## Opensky 同 OpenAI Skydive 有咩分別？
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| 下載 | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| 揀連線同模型 | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [費用](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**一定要用 ChatGPT 嗎？** 唔使。內置指令唔需要帳戶。雲端服務可能會另外收費。
+
+**冇上網都可以用把聲控制電腦嗎？** 得。先下載識睇圖嘅模型同多語言版 Whisper，喺自己部電腦行晒兩個，再關咗 Ollama 嘅雲端功能。 [喺自己部機度行](#local)
+
+**可以叫 Opensky 做啲咩？** 「指畀我睇邊個掣可以熄咪。」
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -172,6 +202,8 @@ Opensky 免費。內置指令同本機模型冇 API 費，ChatGPT 會用 Codex �
 <a id="build-from-source"></a>
 
 ## 用原始碼建置
+
+我用 Codex 嘅 [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) 寫應用程式、做測試、縮短等候時間同砌好三個平台嘅安裝檔。
 
 用 Node.js 24 同 npm。Linux 先裝[桌面工具](../linux.md)。
 

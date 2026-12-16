@@ -86,7 +86,14 @@ class MiniCPM {
           this.response = null;
           return;
         }
-        if (typeof event.text !== "string" || !event.text.trim()) return;
+        if (typeof event.text !== "string" || !event.text) return;
+        // A separator can arrive in its own delta. Keep it for the next
+        // word without emitting the same trimmed caption twice.
+        if (!event.text.trim()) {
+          if (event.type === "response.output.delta" && this.caption)
+            this.caption = (this.caption + event.text).slice(-3000);
+          return;
+        }
         // Some builds send only a final answer. Others split speech across chunks.
         if (
           event.type === "response.done" &&

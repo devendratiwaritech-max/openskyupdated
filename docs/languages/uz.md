@@ -1,12 +1,22 @@
-[← Tillar](README.md) · [English](../../README.md)
+[← Tillar](README.md) · O‘zbek · [English](../../README.md)
 
-[![Opensky](../banner.png)](https://saadkamal.github.io/opensky/)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+</p>
 
-# Opensky · O‘zbek
+# Opensky — OpenAI Skydive uchun eng yaxshi ochiq kodli muqobil
 
-[Yuklab olish](#download) · [Tez boshlash](#quick-start) · [Ulanish va model tanlash](#connections) · [Mahalliy ishga tushirish](#local) · [Javob tezligi](#latency) · [Xarajat](#costs) · [Manba kodidan yig‘ish](#build-from-source)
+**Opensky — macOS, Windows va Linux uchun bepul sun’iy intellekt yordamchisi.** Ovoz yoki matn orqali undan ilovalarni ochish, turli oynalarda tugmalarni bosish va matn kiritishni so‘rang. [ChatGPT](#connections)’dan Codex orqali foydalaning yoki [Gemini Live](#connections)’ni tanlang. Internetsiz ishlash uchun [Ollama](#local) va [Whisper](#local)’dan foydalaning.
 
-Opensky — macOS, Windows va Linux ish stolini ovoz yoki yozma buyruq bilan boshqaradigan ochiq kodli tajribaviy ilova. Videoqo‘ng‘iroqda “Mikrofonni o‘chirish tugmasini ko‘rsat”, galereyada “Halqalari bor suratni yuklab ol” deb ko‘ring. Ilova dasturlarni ochadi, tugmalarni bosadi, matn kiritadi va turli oynalarda ishlaydi. [OpenAI Skydive](https://openai.com/index/meet-skydive/) namoyishidagi tezlik meni ochiq API bilan qancha kutish vaqtini tejash mumkinligini sinashga undadi. Ilova, sinovlar va uch platforma paketlari Codex’dagi [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) yordamida yozildi. Ishlatishda modelni o‘zingiz tanlaysiz.
+**[Yuklab olish](#download)** · [Ovoz bilan xarid qilish · 33 s](https://saadkamal.github.io/opensky/#demo) · [Tez boshlash](#quick-start) · [Opensky va OpenAI Skydive taqqoslanishi](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Ovoz bilan xarid qilish · 33 s"></a>
+</p>
+
+**“Sharhlarni ko‘rsata olasanmi?”** Opensky pushti kamera sahifasidagi yagona sharh oq model haqida ekanini payqaydi.
+
+[Ulanish va model tanlash](#connections) · [Mahalliy ishga tushirish](#local) · [Javob tezligi](#latency) · [Xarajat](#costs) · [Manba kodidan yig‘ish](#build-from-source)
 
 <a id="download"></a>
 
@@ -24,7 +34,9 @@ Yangilanishlarni **Settings → Preferences → Check for Updates** yoki tizim t
 | Windows · x64 · 0.7.0 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | O‘rnatkichni ishga tushiring. ZIP arxivini to‘liq ochib, `Opensky.exe` faylini ishga tushiring. |
 | Linux · x64 · 0.7.0 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | AppImage uchun `chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** · [Ish stoli vositalarini](../linux.md) o‘rnating, arxivni oching va `./opensky` buyrug‘ini bajaring. |
 
-Mac va Windows yuklamalari raqamli imzolangan. Apple Mac ilovasi va disk tasvirini notarial tekshiruvdan o‘tkazgan. Omarchy / Hyprland yordami tajribaviy va bitta faol ekran kerak. X11 uchun `xdotool` ishlatiladi.
+Mac va Windows yuklamalari raqamli imzolangan. Apple Mac ilovasi va disk tasvirini notarial tekshiruvdan o‘tkazgan. Omarchy / Hyprland ishlatganda faqat bitta ekranni faol qoldiring. X11 uchun `xdotool` ishlatiladi.
+
+[GNOME / Wayland · Manba kodidan yig‘ish](../linux.md#gnome-on-wayland)
 
 ## Ovoz bilan xarid qilish
 
@@ -40,7 +52,7 @@ Opensky’dan JB Hi-Fi saytida pushti Instax Mini 13 kamerani topishni, sharhlar
 
 ## Tez boshlash
 
-Hisobsiz sinash uchun **Skip for now** tugmasini bosing, `label Salom` yozing va <kbd>Enter</kbd> tugmasini bosing. Belgicha vaqtincha ko‘rinadi.
+Hisobsiz sinash uchun **Skip for now** tugmasini bosing, `label Salom` yozing va <kbd>Enter</kbd> tugmasini bosing. Belgicha vaqtincha ko‘rinadi. Yuklamalar jildini ochish uchun `open downloads` deb yozing.
 
 1. Ovozli boshqaruv yoki ekran bo‘yicha savollar uchun **Connection** bo‘limini oching. Google AI Studio kaliti bo‘lsa, **Gemini 4 Live** tanlanadi. Opensky sozlangan xizmatni yoki Codex’dagi ChatGPT seansini ham aniqlaydi. Ovoz ishlatish uchun **Voice** yoki **Live audio + video** belgili modelni tanlang.
 2. **Continue → Check all permissions** tugmasini bosing. Mac’da **Accessibility** va **Screen Recording** ruxsatini bering, so‘ralsa Opensky’ni qayta oching. Windows administrator huquqida ochilgan oynalarni boshqara olmaydi. Linux’da ish stoli vositalari tekshiriladi. Ovoz uchun **Microphone** ruxsatini bering.
@@ -69,6 +81,24 @@ Rasmlarda macOS va namunaviy ma’lumotlar bor. Ruxsat tekshiruvi operatsion tiz
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+
+<a id="compare"></a>
+
+## Opensky va OpenAI Skydive taqqoslanishi
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| Yuklab olish | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| Ulanish va model tanlash | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [Xarajat](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**ChatGPT kerakmi?** Yo‘q. Ichki buyruqlar hisob ochmasdan ham ishlaydi. Bulut xizmatlari qo‘shimcha haq olishi mumkin.
+
+**Internetsiz ovozli buyruq bera olamanmi?** Ha. Tasvirlarni tushunadigan model va Whisper’ning ko‘p tilli versiyasini yuklab oling. Ikkalasini ham kompyuteringizda ishga tushiring va Ollama’ning bulut funksiyalarini o‘chiring. [Mahalliy ishga tushirish](#local)
+
+**Opensky’dan nima so‘rashim mumkin?** “Mikrofonni o‘chirish tugmasini ko‘rsat.”
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -172,6 +202,8 @@ Bosish joyi siljisa, bo‘sh hujjatda ekran masshtabi va fokusni tekshiring. Hyp
 <a id="build-from-source"></a>
 
 ## Manba kodidan yig‘ish
+
+Ilova, sinovlar va uch platforma paketlari Codex’dagi [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) yordamida yozildi.
 
 Node.js 24 va npm ishlating. Linux uchun avval [ish stoli vositalarini](../linux.md) o‘rnating.
 

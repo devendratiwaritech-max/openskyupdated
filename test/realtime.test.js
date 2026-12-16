@@ -276,3 +276,69 @@ test("an invalid later tool cannot leak its arguments or run a partial batch", a
   assert.deepEqual(acted, []);
   assert.deepEqual(done, []);
 });
+
+test("Realtime connection failures use fixed messages without upstream text", () => {
+  const { translate } = require("../app/i18n");
+  const unreachable =
+    "Could not reach OpenAI Realtime. Check your network or proxy settings.";
+  const certificate =
+    "Could not verify the OpenAI Realtime server certificate. Check your device clock or contact your network administrator.";
+  const failed = "OpenAI Realtime connection failed. Try again.";
+  const unavailable =
+    "OpenAI Realtime is temporarily unavailable. Try again shortly.";
+  for (const locale of ["en", "ko", "zh-Hans", "zh-Hant"]) {
+    const tr = (text) => translate(locale, text);
+    for (const [status, message] of [
+      [401, "Check your OpenAI API key."],
+      [403, "Check your OpenAI API key and access to this Realtime model."],
+      [
+        429,
+        "OpenAI rate limit or quota reached. Check your usage and try again.",
+      ],
+      [500, unavailable],
+      [503, unavailable],
+      [404, "OpenAI Realtime refused the connection."],
+    ]) {
+      const { ws, errors } = setup({ tr });
+      let resumed = false;
+      ws.emit(
+        "unexpected-response",
+        {},
+        { statusCode: status, resume: () => (resumed = true) },
+      );
+      ws.emit("error", Error("Unexpected server response: " + status));
+      ws.emit("close");
+      assert.ok(resumed);
+      assert.deepEqual(errors, [tr(message)]);
+      if (locale !== "en") assert.notEqual(tr(message), message);
+    }
+    for (const [error, message] of [
+      [
+        { code: "ENOTFOUND" },
+        "Could not resolve OpenAI Realtime. Check your network and DNS.",
+      ],
+      [{ code: "ECONNREFUSED" }, unreachable],
+      [{ code: "ECONNRESET" }, unreachable],
+      [{ code: "EHOSTUNREACH" }, unreachable],
+      [{ code: "CERT_HAS_EXPIRED" }, certificate],
+      [{ code: "ERR_TLS_CERT_ALTNAME_INVALID" }, certificate],
+      [
+        { message: "Opening handshake has timed out" },
+        "OpenAI Realtime connection timed out. Try again.",
+      ],
+      [{ code: "CERT_UNKNOWN" }, failed],
+      [{}, failed],
+    ]) {
+      const { ws, errors } = setup({ tr });
+      ws.emit(
+        "error",
+        Object.assign(
+          Error(error.message ?? "connect 192.0.2.1:443 api.openai.com"),
+          error,
+        ),
+      );
+      assert.deepEqual(errors, [tr(message)]);
+      if (locale !== "en") assert.notEqual(tr(message), message);
+    }
+  }
+});

@@ -1,14 +1,24 @@
-[← Limbi](README.md) · [English](../../README.md)
+[← Limbi](README.md) · română · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="100%" alt="Opensky"></a>
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
 </p>
 
-# Opensky · română
+# Opensky — Cea mai bună alternativă cu sursă deschisă la OpenAI Skydive
 
-Controlează calculatorul prin comenzi vocale sau scrise. Opensky este o alternativă experimentală cu sursă deschisă, inspirată de [OpenAI Skydive](https://openai.com/index/meet-skydive/).
+**Opensky este un agent AI gratuit pentru macOS, Windows și Linux.** Spune-i sau scrie-i ce aplicații să deschidă, unde să dea clic și ce să tasteze în ferestre diferite. Folosește [ChatGPT](#connections) prin Codex sau alege [Gemini Live](#connections). Cu [Ollama](#local) și [Whisper](#local) poți lucra fără internet.
 
-Cere-i lui Opensky să-ți arate butonul de dezactivare a microfonului într-un apel video sau să descarce imaginea cu inelele. Deschide aplicații, dă clic, tastează și lucrează în mai multe ferestre pe macOS, Windows și Linux. Proiectul a pornit ca un experiment pentru a afla cât de aproape pot ajunge API-urile publice de viteza demonstrației Skydive. Aplicația, testele și pachetele au fost realizate cu GPT-6.3 Astra în Codex. Tu alegi modelul care îți procesează cererile. [OpenAI Skydive](https://openai.com/index/meet-skydive/) · [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra)
+**[Descărcare și instalare](#download)** · [Demonstrație · 33 s](https://saadkamal.github.io/opensky/#demo) · [Prima pornire](#quick-start) · [Comparație între Opensky și OpenAI Skydive](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Demonstrație · 33 s"></a>
+</p>
+
+**„Îmi poți arăta recenziile?”** Opensky găsește o singură recenzie pe pagina aparatului foto roz și observă că se referă la modelul alb.
+
+[Alegerea conexiunii](#connections) · [Modele locale](#local) · [Latență și arhitectură](#latency) · [Costuri](#costs) · [Compilare din codul sursă](#build-from-source)
+
+<a id="download"></a>
 
 ## Descărcare și instalare
 
@@ -24,7 +34,9 @@ Cere-i lui Opensky să-ți arate butonul de dezactivare a microfonului într-un 
 
 Verifică actualizările din **Settings → Preferences → Check for Updates** sau din zona de notificare. Poți activa o verificare zilnică în GitHub. Instalarea din aplicație funcționează pe macOS și cu AppImage pe Linux. Actualizează manual arhiva `tar.gz`.
 
-Fișierele pentru macOS și Windows sunt semnate digital. Apple a verificat aplicația pentru Mac și imaginea de disc prin serviciul său de notarizare. Pe Linux, instalați instrumentul X11 de mai jos sau urmați ghidul Omarchy pentru suport experimental Hyprland cu un display activ. Alte desktop-uri Wayland nu sunt susţinute. `xdotool` (X11) · [Omarchy / Hyprland](../linux.md)
+Fișierele pentru macOS și Windows sunt semnate digital. Apple a verificat aplicația pentru Mac și imaginea de disc prin serviciul său de notarizare. Pe Linux, instalați instrumentul X11 de mai jos sau urmați ghidul Omarchy pentru a folosi Hyprland cu un singur ecran activ. `xdotool` (X11) · [Omarchy / Hyprland](../linux.md)
+
+[GNOME / Wayland · Compilare din codul sursă](../linux.md#gnome-on-wayland)
 
 ## Demonstrație
 
@@ -36,9 +48,11 @@ Fișierele pentru macOS și Windows sunt semnate digital. Apple a verificat apli
 
 [A doua demonstrație · 3:40 · 2048 → LibreOffice → Excalidraw → fundalul desktopului](https://saadkamal.github.io/opensky/#stargazing)
 
+<a id="quick-start"></a>
+
 ## Prima pornire
 
-Pentru a încerca fără cont, alege **Skip for now**, scrie `label Salut` și apasă <kbd>Enter</kbd>. Vei vedea salutul pe ecran.
+Pentru a încerca fără cont, alege **Skip for now**, scrie `label Salut` și apasă <kbd>Enter</kbd>. Vei vedea salutul pe ecran. Scrie `open downloads` pentru a deschide dosarul cu fișiere descărcate.
 
 1. **Connection** — Alege furnizorul și modelul la configurare sau în **Settings**. Opensky poate găsi un furnizor deja configurat sau o autentificare ChatGPT prin Codex. Fără configurare, propune întâi Gemini 4 Live. Pentru vorbire, caută **Voice** sau **Live audio + video**.
 2. **Continue → Check all permissions** — Pe Mac, permite **Accessibility** și **Screen Recording**. Redeschide Opensky dacă ți se cere. Pentru vorbire, permite **Microphone**. Pe Windows, Opensky nu poate controla ferestrele cu privilegii ridicate. Pe Linux verifică instrumentele necesare.
@@ -85,6 +99,26 @@ Cererile mai lungi depind de model. Pentru vorbirea offline folosiți Whisper mu
 
 Aceste ecranuri arată date de exemplu pe macOS. Verificările de autorizare variază în funcție de sistemul de operare. [Preferences](../screenshots/preferences.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 
+<a id="compare"></a>
+
+## Comparație între Opensky și OpenAI Skydive
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| Descărcare și instalare | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| Alegerea conexiunii | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [Costuri](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**Am nevoie de ChatGPT?** Nu. Comenzile integrate funcționează fără cont. Serviciile cloud pot avea costuri suplimentare.
+
+**Pot folosi comenzi vocale fără internet?** Da. Descarcă un model care înțelege imagini și versiunea multilingvă a Whisper. Rulează-le pe ambele pe calculator și dezactivează funcțiile cloud din Ollama. [Modele locale](#local)
+
+**Ce îi pot cere aplicației Opensky?** „Arată-mi butonul pentru oprirea microfonului.”
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+
+<a id="connections"></a>
+
 ## Alegerea conexiunii
 
 **Settings → Connection** — Gemini Live este util atunci când ecranul se schimbă în timp ce vorbeşti. În cazul în care Codex este deja semnat la ChatGPT, un model vocal poate folosi permisiunea planului fără credite API separate. Alegeți o opțiune locală după descărcarea modelului pentru a lucra offline.
@@ -99,7 +133,7 @@ Aceste ecranuri arată date de exemplu pe macOS. Verificările de autorizare var
 | OpenRouter API | Trimite o cerere de text sau clip vocal cu o captura de ecran. Alege un model care să susțină imagini și apeluri cu instrumente și verifică dacă există suport vocal înainte de a utiliza vorbă. `google/gemini-4-neon` · [Catalogul modelului](https://openrouter.ai/models) |
 | Ollama | Utilizează un model de viziune local instalat. [Whisper](../local.md#add-voice-with-whisper) · [Ollama](https://ollama.com/) |
 | MonstarX Studio | Utilizează modelul de viziune încărcat în aplicația Studio pe acest calculator. [Whisper](../local.md#add-voice-with-whisper) · [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) |
-| MiniCPM Live | Experimental microfon local și flux de ecran. Răspunsuri în text fără un al doilea model sau o cheie API. [MiniCPM Live](../local.md#minicpm-live) |
+| MiniCPM Live | Procesează local sunetul și imaginile de pe ecran. Răspunde în scris fără un al doilea model sau o cheie API. [MiniCPM Live](../local.md#minicpm-live) |
 
 - **ChatGPT** — Opensky ţine Codexul gata între cereri. Cu modele susținute cum ar fi GPT-6.3 Astra, setările mai rapide scurtează pauza care încheie o comandă de la 360 la 260 ms și poate folosi mai mult de permisiunea dvs. Pentru pauze mai lungi în fraze, folosiți setările standard Codex. O cerere ratată nu trece la facturarea API plătită. **Fast** · **Ultrafast** · **Use Codex settings**
 - **Gemini Live** — Începe să împărtăşeşti cu controlul microfonului. Stop încheie ambele curse. Modul de text trimite imagini la cerere și răspunsurile apar în bară.
@@ -107,13 +141,15 @@ Aceste ecranuri arată date de exemplu pe macOS. Verificările de autorizare var
 - **Vercel AI Gateway** — În **Settings → Connection**, lipește cheia API și alege un model care acceptă imagini și apeluri de instrumente. Pentru vorbire, pornește Whisper și apasă **Refresh**. Sunetul rămâne pe calculator. Când e nevoie de model, Vercel și furnizorul ales primesc transcrierea și capturile de ecran. `provider/model` · **Refresh** · [Gemini 4 Neon Fast](https://vercel.com/ai-gateway/models/google/gemini-4-neon-fast)
 - Lipește cheia API în **Settings** sau setează variabila de mediu înainte de pornire. Cele două opțiuni OpenRouter folosesc aceeași cheie. Schimbarea furnizorului dezactivează ascultarea automată. `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 
+<a id="local"></a>
+
 ## Modele locale
 
 Descărcaţi mai întâi fişierele de model. Serviciile locale funcționează separat de Opensky și pot funcționa fără comisioane de internet sau API după instalare. Opensky se conectează la mașina locală și nu trece la un furnizor de cloud dacă serverul local nu funcționează. [Guidă completă pentru instalarea locală](../local.md)
 
 - **Ollama** — Pornește Ollama și dezactivează funcțiile cloud. Descarcă un model care acceptă imagini, selectează-l la **Settings → Connection → Ollama** și salvează setările. `ollama pull qwen3-vl:2b-instruct` · `127.0.0.1:11434`
 - **MonstarX Studio** — Pe Mac sau Windows, încarcă în MonstarX Studio un model care acceptă imagini, precum Qwen4 35B-A3B pe 4 biți. Lasă partajarea în rețea dezactivată. După schimbarea modelului, apasă **Refresh** în Opensky. În Studio 0.6.0, dezactivează **Memory Saver** pentru a trimite imagini. `127.0.0.1:8080`
-- **Whisper** — Comenzile de mai jos compilează whisper.cpp și descarcă modelul multilingv `base` (148 MB). Modelul `small` ocupă 488 MB. Ai nevoie de Node.js 22.18 sau mai nou, CMake, instrumente C++, curl și tar. Serverul a fost testat pe Apple Silicon. Versiunile pentru Windows și Linux sunt experimentale. `127.0.0.1:8178`
+- **Whisper** — Comenzile de mai jos compilează whisper.cpp și descarcă modelul multilingv `base` (148 MB). Modelul `small` ocupă 488 MB. Ai nevoie de Node.js 22.18 sau mai nou, CMake, instrumente C++, curl și tar. Serverul a fost testat pe Apple Silicon. Versiunile pentru Windows și Linux mai au nevoie de teste. `127.0.0.1:8178`
 
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
@@ -130,6 +166,8 @@ Lasă serverul să ruleze. În **Settings → Connection**, selectează Ollama, 
 npm run setup:opensky -- minicpm
 npm run opensky -- minicpm --memory-saver
 ```
+
+<a id="latency"></a>
 
 ## Latență și arhitectură
 
@@ -158,6 +196,8 @@ Testele de mai jos au cerut modelelor de viziune să pună la punct șapte contr
 
 În alt test, MiniCPM Live a identificat culoarea nouă în toate cele șase încercări cu modelul deja încărcat. Mediana până la răspunsul textual a fost de 1,31 s. Într-o sesiune separată, **Memory Saver** a redus vârful de memorie măsurat al serverului de la 11,47 la 9,89 GiB. [Timpuri și punctajuri locale ale modelului](../latency.md#local-models) · [Rezultatele brute](../benchmarks/)
 
+<a id="costs"></a>
+
 ## Costuri
 
 Opensky este gratuit. Comenzile integrate și modelele locale nu au costuri API. ChatGPT folosește cota din Codex. Estimările în dolari SUA presupun 30 de comenzi vocale a câte șase secunde pe oră, o acțiune și o cerere ulterioară per comandă și o sesiune nouă la fiecare trei comenzi.
@@ -182,7 +222,11 @@ Ambele rânduri pentru Gemini Live pornesc de la aceleași 30 de comenzi. Costul
 
 <a name="build-from-source"></a>
 
+<a id="build-from-source"></a>
+
 ## Compilare din codul sursă
+
+Aplicația, testele și pachetele au fost realizate cu [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) în Codex.
 
 Foloseşte Node.js 24 şi npm. Pe Linux, instalaţi mai întâi instrumentele desktop. [Ghidul Linux](../linux.md)
 

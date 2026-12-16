@@ -1,12 +1,22 @@
-[← Языки](README.md) · [English](../../README.md)
+[← Языки](README.md) · Русский · [English](../../README.md)
 
-[![Opensky](../banner.png)](https://saadkamal.github.io/opensky/)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+</p>
 
-# Opensky · Русский
+# Opensky — Лучшая альтернатива OpenAI Skydive с открытым исходным кодом
 
-[Скачать](#download) · [Быстрый старт](#quick-start) · [Подключения и модели](#connections) · [Запуск на своём компьютере](#local) · [Время отклика](#latency) · [Стоимость](#costs) · [Сборка из исходников](#build-from-source)
+**Opensky — бесплатный ИИ-агент для macOS, Windows и Linux.** Скажите или напишите, какие приложения открыть, куда нажать и что ввести в разных окнах. Используйте [ChatGPT](#connections) через Codex или выберите [Gemini Live](#connections). С [Ollama](#local) и [Whisper](#local) можно работать без интернета.
 
-Opensky — экспериментальное приложение с открытым кодом для управления компьютером голосом или текстом в macOS, Windows и Linux. На видеозвонке попросите «Покажи кнопку выключения микрофона», а в галерее — «Скачай снимок с кольцами». Opensky открывает приложения, нажимает кнопки и вводит текст в разных окнах. Проект вдохновлён скоростью демонстрации [OpenAI Skydive](https://openai.com/index/meet-skydive/). Я хотел проверить, сколько времени займут похожие операции с общедоступными API. Приложение, тесты и пакеты для трёх платформ созданы с помощью [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) в Codex. Модель для работы выбираете вы.
+**[Скачать](#download)** · [Покупки голосом · 33 с](https://saadkamal.github.io/opensky/#demo) · [Быстрый старт](#quick-start) · [Сравнение Opensky и OpenAI Skydive](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Покупки голосом · 33 с"></a>
+</p>
+
+**«Покажешь отзывы?»** Opensky находит на странице розового фотоаппарата единственный отзыв и замечает, что он о белой модели.
+
+[Подключения и модели](#connections) · [Запуск на своём компьютере](#local) · [Время отклика](#latency) · [Стоимость](#costs) · [Сборка из исходников](#build-from-source)
 
 <a id="download"></a>
 
@@ -24,7 +34,9 @@ Opensky — экспериментальное приложение с откр�
 | Windows · x64 · 0.7.0 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Запустите установщик. Если скачали ZIP, распакуйте всю папку и откройте `Opensky.exe`. |
 | Linux · x64 · 0.7.0 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | Для AppImage выполните `chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** · Установите [утилиты для рабочего стола](../linux.md), распакуйте архив и запустите `./opensky`. |
 
-Загрузки для Mac и Windows подписаны. Apple также нотариально заверила приложение и образ диска Mac. Поддержка Omarchy с Hyprland экспериментальная и рассчитана на один активный дисплей. В X11 используется `xdotool`.
+Загрузки для Mac и Windows подписаны. Apple также нотариально заверила приложение и образ диска Mac. В Omarchy с Hyprland оставьте активным только один дисплей. В X11 используется `xdotool`.
+
+[GNOME / Wayland · Сборка из исходников](../linux.md#gnome-on-wayland)
 
 ## Покупки голосом
 
@@ -40,7 +52,7 @@ Opensky — экспериментальное приложение с откр�
 
 ## Быстрый старт
 
-Для пробы без учётной записи выберите **Skip for now**, введите `label Привет` и нажмите <kbd>Enter</kbd>. На экране появится временная надпись.
+Для пробы без учётной записи выберите **Skip for now**, введите `label Привет` и нажмите <kbd>Enter</kbd>. На экране появится временная надпись. Введите `open downloads`, чтобы открыть папку загрузок.
 
 1. Для голосового управления и вопросов об экране откройте **Connection** при настройке. Если есть ключ Google AI Studio, по умолчанию используется **Gemini 4 Live**. Opensky также находит настроенного поставщика или вход в ChatGPT через Codex. Для голоса ищите **Voice** или **Live audio + video**.
 2. Выберите **Continue → Check all permissions**. На Mac разрешите **Accessibility** и **Screen Recording**, затем при необходимости перезапустите Opensky. В Windows окна с повышенными правами недоступны для управления. В Linux проверяется наличие утилит. Для голоса дайте доступ к **Microphone**.
@@ -69,6 +81,24 @@ Opensky — экспериментальное приложение с откр�
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+
+<a id="compare"></a>
+
+## Сравнение Opensky и OpenAI Skydive
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| Скачать | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| Подключения и модели | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [Стоимость](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**Нужен ли ChatGPT?** Нет. Встроенные команды работают без учётной записи. Облачные сервисы могут взимать отдельную плату.
+
+**Можно ли управлять компьютером голосом без интернета?** Да. Скачайте модель, которая понимает изображения, и многоязычную версию Whisper. Запустите обе на своём компьютере и отключите облачные функции Ollama. [Запуск на своём компьютере](#local)
+
+**О чём можно попросить Opensky?** «Покажи кнопку отключения микрофона.»
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -172,6 +202,8 @@ Opensky бесплатен. Встроенные команды и локаль�
 <a id="build-from-source"></a>
 
 ## Сборка из исходников
+
+Приложение, тесты и пакеты для трёх платформ созданы с помощью [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) в Codex.
 
 Нужны Node.js 24 и npm. В Linux сначала установите [утилиты рабочего стола](../linux.md).
 

@@ -12,6 +12,51 @@ function toolSteps(call) {
   return validate(parsed?.steps);
 }
 
+// ws errors can quote the server response or a network address. Match only
+// known codes. Never show the raw error.
+function connectionFailure(error) {
+  if (error?.message === "Opening handshake has timed out")
+    return "OpenAI Realtime connection timed out. Try again.";
+  switch (error?.code) {
+    case "ENOTFOUND":
+    case "EAI_AGAIN":
+      return "Could not resolve OpenAI Realtime. Check your network and DNS.";
+    case "ECONNREFUSED":
+    case "ECONNRESET":
+    case "ENETUNREACH":
+    case "EHOSTUNREACH":
+    case "ENETDOWN":
+    case "ETIMEDOUT":
+      return "Could not reach OpenAI Realtime. Check your network or proxy settings.";
+    case "CERT_NOT_YET_VALID":
+    case "CERT_HAS_EXPIRED":
+    case "CERT_REVOKED":
+    case "CERT_UNTRUSTED":
+    case "CERT_REJECTED":
+    case "CERT_SIGNATURE_FAILURE":
+    case "DEPTH_ZERO_SELF_SIGNED_CERT":
+    case "SELF_SIGNED_CERT_IN_CHAIN":
+    case "UNABLE_TO_GET_ISSUER_CERT":
+    case "UNABLE_TO_GET_ISSUER_CERT_LOCALLY":
+    case "UNABLE_TO_VERIFY_LEAF_SIGNATURE":
+    case "ERR_TLS_CERT_ALTNAME_INVALID":
+      return "Could not verify the OpenAI Realtime server certificate. Check your device clock or contact your network administrator.";
+    default:
+      return "OpenAI Realtime connection failed. Try again.";
+  }
+}
+function refused(status) {
+  if (status >= 500)
+    return "OpenAI Realtime is temporarily unavailable. Try again shortly.";
+  return (
+    {
+      401: "Check your OpenAI API key.",
+      403: "Check your OpenAI API key and access to this Realtime model.",
+      429: "OpenAI rate limit or quota reached. Check your usage and try again.",
+    }[status] || "OpenAI Realtime refused the connection."
+  );
+}
+
 class Live {
   constructor(key, callbacks, Socket = WebSocket) {
     Object.assign(this, callbacks);
@@ -72,8 +117,15 @@ class Live {
         if (g === this.generation) this.fail(e.message);
       });
     });
-    this.ws.on("error", (e) => this.fail(e.message));
+    this.ws.on("unexpected-response", (_, res) => {
+      res.resume();
+      this.fail(this.say(refused(res.statusCode)));
+    });
+    this.ws.on("error", (e) => this.fail(this.say(connectionFailure(e))));
     this.ws.on("close", () => this.fail("Disconnected. Try again."));
+  }
+  say(message) {
+    return this.tr?.(message) ?? message;
   }
   fail(message) {
     if (!this.closed) {

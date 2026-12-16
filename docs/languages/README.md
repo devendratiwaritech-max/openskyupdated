@@ -2,7 +2,9 @@
 
 # Opensky in your language
 
-Choose one of 74 translated READMEs below, or [read in English](../../README.md). Each guide covers downloads, permissions, voice setup, model choices, costs, latency, troubleshooting and building from source. Setting names match the English interface.
+Choose one of 74 translated READMEs below, or [read in English](../../README.md). Each guide explains what Opensky spotted in the shopping demo, compares Opensky with OpenAI Skydive and shows you how to try two commands without an account.
+
+You’ll also find downloads, permissions, offline voice setup, model choices, costs, latency, troubleshooting and build instructions. Setting names match the English interface.
 
 [Watch the Linux demo](https://saadkamal.github.io/opensky/#stargazing) · [Local commands](../commands.md) · [Report a problem](https://github.com/saadkamal/opensky/issues/new?template=bug.yml)
 
@@ -95,4 +97,4 @@ In [the current downloads](../../README.md#download), go to **Settings → Conne
 
 ## Help with translations
 
-I used AI to draft these guides. They still need review by native speakers. If a phrase sounds off, [suggest a change](../../CONTRIBUTING.md) in the corresponding Markdown file. Keep the names of settings and the literal `label` command in English.
+I used AI to draft these guides. They still need review by native speakers. If a phrase sounds off, [suggest a change](../../CONTRIBUTING.md) in the corresponding Markdown file. Keep the names of settings and the literal commands `label` and `open downloads` in English. You can translate the greeting after `label`.

@@ -1,12 +1,22 @@
-[← ભાષાઓ](README.md) · [English](../../README.md)
+[← ભાષાઓ](README.md) · ગુજરાતી · [English](../../README.md)
 
-[![Opensky](../banner.png)](https://saadkamal.github.io/opensky/)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+</p>
 
-# Opensky · ગુજરાતી
+# Opensky — OpenAI Skydive નો શ્રેષ્ઠ ઓપન સોર્સ વિકલ્પ
 
-[ડાઉનલોડ](#download) · [ઝડપી શરૂઆત](#quick-start) · [કનેક્શન અને મોડેલ](#connections) · [પોતાના કમ્પ્યુટર પર ચલાવો](#local) · [પ્રતિભાવની ઝડપ](#latency) · [ખર્ચ](#costs) · [સોર્સ કોડ પરથી બનાવો](#build-from-source)
+**Opensky એ macOS, Windows અને Linux માટે મફત AI સહાયક છે.** એપ ખોલવા, અલગ અલગ વિન્ડોમાં ક્લિક કરવા કે લખાણ ટાઇપ કરવા માટે બોલીને અથવા લખીને સૂચના આપો. Codex મારફતે [ChatGPT](#connections) વાપરો અથવા [Gemini Live](#connections) પસંદ કરો. ઇન્ટરનેટ વિના કામ કરવા [Ollama](#local) અને [Whisper](#local) વાપરો.
 
-Opensky એક પ્રાયોગિક ઓપન સોર્સ ઍપ છે. તે macOS, Windows અને Linux પર બોલીને કે લખીને ડેસ્કટોપ ચલાવે છે. વીડિયો કૉલમાં “મ્યૂટ બટન બતાવો” અથવા ગૅલરીમાં “જે ફોટામાં વીંટીઓ છે તે ડાઉનલોડ કરો” કહી જુઓ. તે ઍપ ખોલે, ક્લિક કરે, લખે અને અલગ વિન્ડોમાં કામ કરે છે. [OpenAI Skydive](https://openai.com/index/meet-skydive/) ના ડેમોની ઝડપ જોઈને મેં તપાસ્યું કે જાહેર API થી રાહ કેટલી ઘટાડી શકાય. Codex માં [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) વડે ઍપ, પરીક્ષણ અને ત્રણ પ્લૅટફૉર્મનાં પૅકેજ બનાવ્યાં. ચલાવતી વખતે મોડેલ તમે પસંદ કરો છો.
+**[ડાઉનલોડ](#download)** · [બોલીને ખરીદી · 33 s](https://saadkamal.github.io/opensky/#demo) · [ઝડપી શરૂઆત](#quick-start) · [Opensky અને OpenAI Skydive ની સરખામણી](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="બોલીને ખરીદી · 33 s"></a>
+</p>
+
+**“રિવ્યૂ બતાવશો?”** ગુલાબી કેમેરાના પેજ પર એક જ રિવ્યૂ છે. Opensky ધ્યાન દોરે છે કે આ રિવ્યૂ સફેદ મૉડલનો છે.
+
+[કનેક્શન અને મોડેલ](#connections) · [પોતાના કમ્પ્યુટર પર ચલાવો](#local) · [પ્રતિભાવની ઝડપ](#latency) · [ખર્ચ](#costs) · [સોર્સ કોડ પરથી બનાવો](#build-from-source)
 
 <a id="download"></a>
 
@@ -24,7 +34,9 @@ Opensky એક પ્રાયોગિક ઓપન સોર્સ ઍપ છ�
 | Windows · x64 · 0.7.0 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | ઇન્સ્ટૉલર ચલાવો. ZIP હોય તો આખું ફોલ્ડર કાઢીને `Opensky.exe` ચલાવો. |
 | Linux · x64 · 0.7.0 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | AppImage ચલાવવા `chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** · [ડેસ્કટોપ ટૂલ્સ](../linux.md) ઇન્સ્ટૉલ કરો, આર્કાઇવ ખોલો અને `./opensky` ચલાવો. |
 
-Mac અને Windows ડાઉનલોડ ડિજિટલ રીતે સહી કરેલા છે. Apple એ Mac ઍપ અને ડિસ્ક ઇમેજ નોટરાઇઝ કર્યાં છે. Omarchy / Hyprland નો સપોર્ટ પ્રાયોગિક છે અને એક જ સક્રિય ડિસ્પ્લે જોઈએ. X11 માટે `xdotool` વપરાય છે.
+Mac અને Windows ડાઉનલોડ ડિજિટલ રીતે સહી કરેલા છે. Apple એ Mac ઍપ અને ડિસ્ક ઇમેજ નોટરાઇઝ કર્યાં છે. Omarchy / Hyprland માં એક જ ડિસ્પ્લે સક્રિય રાખો. X11 માટે `xdotool` વપરાય છે.
+
+[GNOME / Wayland · સોર્સ કોડ પરથી બનાવો](../linux.md#gnome-on-wayland)
 
 ## બોલીને ખરીદી
 
@@ -40,7 +52,7 @@ Mac અને Windows ડાઉનલોડ ડિજિટલ રીતે સ�
 
 ## ઝડપી શરૂઆત
 
-ખાતા વિના અજમાવવા **Skip for now** પસંદ કરો. `label નમસ્તે` લખીને <kbd>Enter</kbd> દબાવો. સ્ક્રીન પર થોડી વાર લેબલ દેખાશે.
+ખાતા વિના અજમાવવા **Skip for now** પસંદ કરો. `label નમસ્તે` લખીને <kbd>Enter</kbd> દબાવો. સ્ક્રીન પર થોડી વાર લેબલ દેખાશે. ડાઉનલોડ્સ ફોલ્ડર ખોલવા માટે `open downloads` લખો.
 
 1. બોલીને સૂચના આપવા કે સ્ક્રીન વિશે પૂછવા **Connection** ખોલો. Google AI Studio કી હોય તો **Gemini 4 Live** પ્રારંભિક પસંદગી છે. ઍપ અગાઉ સેટ કરેલી સેવા અથવા Codex માં ChatGPT લૉગિન પણ શોધે છે. અવાજ માટે **Voice** અથવા **Live audio + video** જુઓ.
 2. **Continue → Check all permissions** પસંદ કરો. Mac પર **Accessibility** અને **Screen Recording** મંજૂર કરો અને કહેવામાં આવે તો ઍપ ફરી ખોલો. Windows પર ઍડમિન હકવાળી વિન્ડો ચલાવી શકાતી નથી. Linux પર ડેસ્કટોપ ટૂલ્સ તપાસાય છે. અવાજ માટે **Microphone** મંજૂર કરો.
@@ -69,6 +81,24 @@ Mac પર **Settings → Permissions → Microphone → Allow** પસંદ �
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+
+<a id="compare"></a>
+
+## Opensky અને OpenAI Skydive ની સરખામણી
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| ડાઉનલોડ | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| કનેક્શન અને મોડેલ | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [ખર્ચ](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**શું મારે ChatGPT જોઈએ?** ના. બિલ્ટ-ઇન કમાન્ડ ખાતા વિના ચાલે છે. ક્લાઉડ સેવાઓ માટે અલગથી શુલ્ક લાગી શકે છે.
+
+**શું ઇન્ટરનેટ વિના બોલીને કામ કરી શકું?** હા. ચિત્રો સમજી શકે એવું મોડલ અને Whisperનું બહુભાષી સંસ્કરણ ડાઉનલોડ કરો. બંનેને તમારા કમ્પ્યુટર પર ચલાવો અને Ollamaની ક્લાઉડ સુવિધાઓ બંધ કરો. [પોતાના કમ્પ્યુટર પર ચલાવો](#local)
+
+**હું Opensky ને શું કહી શકું?** “માઇક બંધ કરવાનું બટન બતાવ.”
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -172,6 +202,8 @@ Opensky મફત છે. બિલ્ટ-ઇન આદેશ અને સ્�
 <a id="build-from-source"></a>
 
 ## સોર્સ કોડ પરથી બનાવો
+
+Codex માં [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) વડે ઍપ, પરીક્ષણ અને ત્રણ પ્લૅટફૉર્મનાં પૅકેજ બનાવ્યાં.
 
 Node.js 24 અને npm લો. Linux પર પહેલાં [ડેસ્કટોપ ટૂલ્સ](../linux.md) ઇન્સ્ટૉલ કરો.
 

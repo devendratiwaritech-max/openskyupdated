@@ -1,4 +1,23 @@
 const korean = {
+  "Choose TrustedRouter for this key.":
+    "이 키를 사용하려면 TrustedRouter를 선택하세요.",
+  "TrustedRouter and the model provider receive prompts and screenshots on demand. Voice uses local Whisper.":
+    "요청 시 TrustedRouter와 모델 제공업체에 프롬프트와 화면 캡처가 전송됩니다. 음성은 로컬 Whisper에서 처리합니다.",
+  "Couldn’t load the TrustedRouter catalog. Check the model ID or refresh.":
+    "TrustedRouter 모델 목록을 불러오지 못했습니다. 모델 ID를 확인하거나 새로고침하세요.",
+  "Add your TrustedRouter API key in Settings.":
+    "설정에서 TrustedRouter API 키를 추가하세요.",
+  "Try scroll, screenshot, open or label.":
+    "scroll, screenshot, open 또는 label을 사용하세요.",
+  "Paused · The target changed. Ask again.":
+    "일시 중지 · 대상이 변경되었습니다. 다시 요청하세요.",
+  "Wayland · Local commands only": "Wayland · 로컬 명령만 사용",
+  "Focus a window before opening Opensky.":
+    "Opensky를 열기 전에 대상 창을 선택하세요.",
+  "Use one active display on niri or Sway.":
+    "niri 또는 Sway에서는 디스플레이 하나만 활성화하세요.",
+  "Check your niri or Sway session.": "niri 또는 Sway 세션을 확인하세요.",
+  "Cannot read the Wayland session.": "Wayland 세션을 읽을 수 없습니다.",
   "Couldn’t match a control in the active window.":
     "활성 창에서 일치하는 컨트롤을 찾지 못했습니다.",
   "No visible change. Check the result before continuing.":
@@ -6,10 +25,22 @@ const korean = {
   "Display changed. Ask again.":
     "디스플레이가 변경되었습니다. 다시 요청해 주세요.",
   Marked: "표시됨",
+  "Say or type “click 1” or “hide numbers”.":
+    "“click 1” 또는 “hide numbers”라고 말하거나 입력하세요.",
+  "Numbers hidden.": "번호를 숨겼습니다.",
+  "No matching number. Try “show numbers”.":
+    "일치하는 번호가 없습니다. “show numbers”를 사용하세요.",
+  "No supported controls found in the active window.":
+    "활성 창에서 지원되는 컨트롤을 찾지 못했습니다.",
+  "Stop live sharing before showing numbers.":
+    "번호를 표시하려면 먼저 실시간 공유를 중지하세요.",
   "Share control names with the model": "모델에 컨트롤 이름 공유",
   "Opensky checks targets locally. This also sends active window labels and positions with screen requests. Labels may include private text you can’t see.":
     "Opensky는 기기에서 대상을 확인합니다. 이 옵션을 켜면 화면 요청과 함께 활성 창의 컨트롤 이름과 위치도 보냅니다. 화면에 보이지 않는 개인 정보가 포함될 수 있습니다.",
   "Review this action": "작업 확인",
+  "Waiting for approval": "승인 대기 중",
+  "Check the active app before continuing.":
+    "계속하기 전에 활성 앱을 확인하세요.",
   "Allow once": "한 번 허용",
   "Check the active app before continuing. Esc cancels.":
     "계속하기 전에 활성 앱을 확인하세요. Esc 키로 취소합니다.",
@@ -73,6 +104,11 @@ const korean = {
   "Updates from GitHub": "GitHub 업데이트",
   "Check GitHub daily for updates": "매일 GitHub에서 업데이트 확인",
   Language: "언어",
+  "Start Opensky at login": "로그인할 때 Opensky 시작",
+  "Opens quietly in the tray with the shortcut ready. The microphone and screen stay off until you ask. Quit closes Opensky until the next login or launch.":
+    "Opensky가 트레이에서 조용히 시작되며 단축키를 바로 사용할 수 있습니다. 사용자가 요청하기 전에는 마이크와 화면 공유가 꺼져 있습니다. 종료하면 다음에 로그인하거나 앱을 실행할 때까지 Opensky가 닫혀 있습니다.",
+  "Available in the installed app. Use an OS launcher shortcut to open Opensky from a closed state.":
+    "설치된 앱에서 사용할 수 있습니다. Opensky가 종료된 상태에서는 운영체제의 앱 실행 바로가기로 열 수 있습니다.",
   "Pointer tolerance": "포인터 이동 허용 범위",
   "Sensitive · 5 px": "민감 · 5 px",
   "Standard · 10 px": "표준 · 10 px",
@@ -98,6 +134,8 @@ const korean = {
   "Save the new API URL first. You can then turn on automatic listening here.":
     "먼저 새 API URL을 저장하세요. 그다음 여기서 자동 듣기를 켤 수 있습니다.",
   "Leave blank if no key is required": "키가 필요 없으면 비워 두세요",
+  "These steps came back as text and didn’t run. Choose a model that supports native tool calls.":
+    "이 단계는 텍스트로 반환되어 실행되지 않았습니다. 도구 호출을 기본 지원하는 모델을 선택하세요.",
   "Choose a model that accepts images and tool calls. Your server receives prompts and screenshots on demand. Whisper keeps microphone audio on this computer.":
     "이미지와 도구 호출을 지원하는 모델을 선택하세요. 필요할 때만 서버로 프롬프트와 화면 캡처를 보냅니다. Whisper는 이 컴퓨터에서만 마이크 음성을 처리합니다.",
   "Audio stays on this computer. If Whisper stops, you can still type. ChatGPT plan limits apply to model requests.":
@@ -116,7 +154,12 @@ const korean = {
     "클릭과 입력을 사용하려면 손쉬운 사용 권한을 허용하세요.",
   "Standard apps only. Windows protects elevated windows.":
     "일반 앱만 제어할 수 있습니다. 관리자 권한으로 실행되는 창은 Windows가 보호합니다.",
-  "Use Hyprland or an X11 session.": "Hyprland 또는 X11 세션을 사용하세요.",
+  "Use GNOME, Hyprland or an X11 session.":
+    "GNOME, Hyprland 또는 X11 세션을 사용하세요.",
+  "Choose a display and turn on “Allow Remote Interaction”.":
+    "디스플레이를 선택하고 원격 상호작용을 허용하세요.",
+  "Uses the same GNOME permission as desktop control.":
+    "데스크톱 제어와 같은 GNOME 권한을 사용합니다.",
   "Hyprland tools found. Use one display.":
     "Hyprland 도구가 준비됐습니다. 디스플레이를 하나만 사용하세요.",
   "X11 input via xdotool.": "xdotool을 통해 X11 입력을 제어합니다.",
@@ -164,6 +207,12 @@ const korean = {
   "Custom instructions": "사용자 지정 지침",
   "How should Opensky work with you?": "Opensky가 어떻게 작업하면 좋을까요?",
   "Slower mouse movement": "마우스를 천천히 움직이기",
+  "Action approval": "작업 승인",
+  "Ask for every action": "모든 작업 전에 확인",
+  "Ask for clicks only": "클릭만 확인",
+  "Never ask": "묻지 않음",
+  "“Ask for clicks only” and “Never ask” let the model type, use keyboard shortcuts, record your screen and replace your clipboard without asking. “Never ask” also allows clicks. Numbered selections always require approval.":
+    "‘클릭만 확인’과 ‘묻지 않음’을 선택하면 모델이 승인 없이 텍스트를 입력하고, 단축키를 사용하고, 화면을 녹화하고, 클립보드 내용을 덮어쓸 수 있습니다. ‘묻지 않음’에서는 클릭도 허용됩니다. 번호로 선택할 때는 항상 승인이 필요합니다.",
   "While working, Opensky moves to the tray. Use the shortcut to bring it back, or choose Stop from the tray.":
     "작업 중에는 Opensky가 트레이로 이동합니다. 단축키로 다시 열거나 트레이에서 ‘중지’를 선택하세요.",
   "Local commands & shortcuts": "로컬 명령 및 단축키",
@@ -182,6 +231,8 @@ const korean = {
     "듣는 동안에는 아무 말도 하지 않아도 마이크 음성과 주 화면이 초당 최대 1프레임으로 OpenRouter와 Google에 전송됩니다. OpenRouter 키와 크레딧을 사용하며, 실시간 기능은 알파 단계입니다.",
   "Gemini 4 Neon Fast uses Vercel’s higher-priced Fast tier. Vercel and the model provider receive prompts and screenshots on demand. Voice uses local Whisper.":
     "Gemini 4 Neon Fast는 요금이 더 높은 Vercel Fast 등급을 사용합니다. 요청 시 프롬프트와 화면 캡처가 Vercel과 모델 제공업체에 전송됩니다. 음성은 로컬 Whisper에서 처리합니다.",
+  "DeepSeek receives prompts and screenshots on demand. Thinking is off for faster, steadier clicks. Voice uses local Whisper.":
+    "요청 시 프롬프트와 화면 캡처가 DeepSeek에 전송됩니다. 더 빠르고 안정적인 클릭을 위해 사고 모드는 꺼져 있습니다. 음성은 로컬 Whisper에서 처리합니다.",
   "OpenRouter bills your API account. Your prompts, screen images and voice clips may go to third-party model providers.":
     "OpenRouter API 계정에 요금이 청구됩니다. 프롬프트, 화면 이미지, 음성 클립이 제3자 모델 제공업체에 전송될 수 있습니다.",
   "Choose a local vision model. Turn off Ollama cloud features. Whisper runs on this computer for voice commands.":
@@ -227,6 +278,8 @@ const korean = {
     "텍스트만 사용 가능 · 음성을 사용하려면 Whisper를 시작하세요",
   "Couldn’t load the gateway catalog. Check the model ID or refresh.":
     "게이트웨이 모델 목록을 불러오지 못했습니다. 모델 ID를 확인하거나 새로고침하세요.",
+  "Couldn’t load DeepSeek models. Check your key or refresh.":
+    "DeepSeek 모델 목록을 불러오지 못했습니다. 키를 확인하거나 새로고침하세요.",
   "Checking local services…": "로컬 서비스 확인 중…",
   "Looking for models…": "모델 검색 중…",
   "Live server ready · On this computer":
@@ -276,21 +329,92 @@ const korean = {
   "Screenshot copied": "화면 캡처를 복사했습니다",
   "Connecting to ChatGPT…": "ChatGPT 연결 중…",
   "Connecting to Gemini Live…": "Gemini Live 연결 중…",
+  "The Gemini Live connection was refused. Check your network or proxy settings.":
+    "Gemini Live 연결이 거부되었습니다. 네트워크 또는 프록시 설정을 확인하세요.",
+  "Could not reach Gemini Live. Check your network or proxy settings.":
+    "Gemini Live에 연결할 수 없습니다. 네트워크 또는 프록시 설정을 확인하세요.",
+  "Could not verify the Gemini Live server certificate. Check your device clock or contact your network administrator.":
+    "Gemini Live 서버 인증서를 확인할 수 없습니다. 기기의 날짜와 시간을 확인하거나 네트워크 관리자에게 문의하세요.",
+  "Gemini Live connection failed. Try again.":
+    "Gemini Live 연결에 실패했습니다. 다시 시도하세요.",
+  "{provider} timed out. Try again.":
+    "{provider} 응답 시간이 초과되었습니다. 다시 시도하세요.",
+  "Could not resolve {provider}. Check your network and DNS.":
+    "{provider} 서버 주소를 찾을 수 없습니다. 네트워크와 DNS를 확인하세요.",
+  "The {provider} connection was refused. Check your network or proxy settings.":
+    "{provider} 연결이 거부되었습니다. 네트워크 또는 프록시 설정을 확인하세요.",
+  "Could not reach {provider}. Check your network or proxy settings.":
+    "{provider}에 연결할 수 없습니다. 네트워크 또는 프록시 설정을 확인하세요.",
+  "Could not verify the {provider} server certificate. Check your device clock or contact your network administrator.":
+    "{provider} 서버 인증서를 확인할 수 없습니다. 기기의 날짜와 시간을 확인하거나 네트워크 관리자에게 문의하세요.",
+  "{provider} request failed. Check your network and API key.":
+    "{provider} 요청에 실패했습니다. 네트워크와 API 키를 확인하세요.",
+  "OpenAI Realtime connection timed out. Try again.":
+    "OpenAI Realtime 연결 시간이 초과되었습니다. 다시 시도하세요.",
+  "Could not resolve OpenAI Realtime. Check your network and DNS.":
+    "OpenAI Realtime 서버 주소를 찾을 수 없습니다. 네트워크와 DNS를 확인하세요.",
+  "Could not reach OpenAI Realtime. Check your network or proxy settings.":
+    "OpenAI Realtime에 연결할 수 없습니다. 네트워크 또는 프록시 설정을 확인하세요.",
+  "Could not verify the OpenAI Realtime server certificate. Check your device clock or contact your network administrator.":
+    "OpenAI Realtime 서버 인증서를 확인할 수 없습니다. 기기의 날짜와 시간을 확인하거나 네트워크 관리자에게 문의하세요.",
+  "OpenAI Realtime connection failed. Try again.":
+    "OpenAI Realtime 연결에 실패했습니다. 다시 시도하세요.",
+  "OpenAI Realtime is temporarily unavailable. Try again shortly.":
+    "OpenAI Realtime을 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도하세요.",
+  "Check your OpenAI API key.": "OpenAI API 키를 확인하세요.",
+  "Check your OpenAI API key and access to this Realtime model.":
+    "OpenAI API 키와 이 Realtime 모델에 대한 접근 권한을 확인하세요.",
+  "OpenAI rate limit or quota reached. Check your usage and try again.":
+    "OpenAI 사용량 한도 또는 할당량에 도달했습니다. 사용량을 확인한 뒤 다시 시도하세요.",
+  "OpenAI Realtime refused the connection.":
+    "OpenAI Realtime이 연결을 거부했습니다.",
   "Preparing OpenRouter…": "OpenRouter 연결 준비 중…",
   "Loading MiniCPM Live…": "MiniCPM Live 불러오는 중…",
+  "Local Whisper took more than {seconds} seconds. Try a shorter command or a smaller Whisper model.":
+    "로컬 Whisper가 {seconds}초 안에 응답하지 않았습니다. 더 짧은 명령이나 더 작은 Whisper 모델을 사용하세요.",
+  "The local model took more than {seconds} seconds to reply. Try a smaller model or a shorter request.":
+    "로컬 모델이 {seconds}초 안에 응답하지 않았습니다. 더 작은 모델을 사용하거나 요청을 줄여 보세요.",
 };
 
 const simplifiedChinese = {
+  "Choose TrustedRouter for this key.": "要使用此密钥，请选择 TrustedRouter。",
+  "TrustedRouter and the model provider receive prompts and screenshots on demand. Voice uses local Whisper.":
+    "提示词和截图会按需发送给 TrustedRouter 和模型提供商。语音由本地 Whisper 处理。",
+  "Couldn’t load the TrustedRouter catalog. Check the model ID or refresh.":
+    "无法加载 TrustedRouter 模型列表。请检查模型 ID 或刷新。",
+  "Add your TrustedRouter API key in Settings.":
+    "请在设置中添加 TrustedRouter API 密钥。",
+  "Try scroll, screenshot, open or label.":
+    "请使用 scroll、screenshot、open 或 label。",
+  "Paused · The target changed. Ask again.":
+    "已暂停 · 目标已改变，请重新发出命令。",
+  "Wayland · Local commands only": "Wayland · 仅限本地命令",
+  "Focus a window before opening Opensky.":
+    "打开 Opensky 前，请先选中目标窗口。",
+  "Use one active display on niri or Sway.":
+    "在 niri 或 Sway 中，请只启用一台显示器。",
+  "Check your niri or Sway session.": "请检查 niri 或 Sway 会话。",
+  "Cannot read the Wayland session.": "无法读取 Wayland 会话。",
   "Couldn’t match a control in the active window.":
     "在当前窗口中找不到匹配的控件。",
   "No visible change. Check the result before continuing.":
     "画面没有明显变化。请确认操作结果后再继续。",
   "Display changed. Ask again.": "显示设置已更改。请重新发出指令。",
   Marked: "已标记",
+  "Say or type “click 1” or “hide numbers”.":
+    "请说出或输入“click 1”或“hide numbers”。",
+  "Numbers hidden.": "已隐藏编号。",
+  "No matching number. Try “show numbers”.":
+    "找不到匹配的编号。请尝试“show numbers”。",
+  "No supported controls found in the active window.":
+    "当前窗口中没有找到支持的控件。",
+  "Stop live sharing before showing numbers.": "请先停止实时共享，再显示编号。",
   "Share control names with the model": "与模型共享控件名称",
   "Opensky checks targets locally. This also sends active window labels and positions with screen requests. Labels may include private text you can’t see.":
     "Opensky 会在本机核对操作目标。开启后，请求模型分析屏幕时还会发送当前窗口中的控件标签和位置。标签可能包含屏幕上看不到的私密文本。",
   "Review this action": "确认此操作",
+  "Waiting for approval": "正在等待批准",
+  "Check the active app before continuing.": "继续前请确认当前应用。",
   "Allow once": "仅允许一次",
   "Check the active app before continuing. Esc cancels.":
     "继续前请确认当前应用。按 Esc 取消。",
@@ -350,6 +474,11 @@ const simplifiedChinese = {
   "Updates from GitHub": "从 GitHub 获取更新",
   "Check GitHub daily for updates": "每天在 GitHub 上检查更新",
   Language: "语言",
+  "Start Opensky at login": "登录系统时启动 Opensky",
+  "Opens quietly in the tray with the shortcut ready. The microphone and screen stay off until you ask. Quit closes Opensky until the next login or launch.":
+    "Opensky 会在系统托盘中静默启动，快捷键可立即使用。麦克风和屏幕共享在你主动发起请求前保持关闭。退出后，Opensky 会保持关闭，直到下次登录或手动启动。",
+  "Available in the installed app. Use an OS launcher shortcut to open Opensky from a closed state.":
+    "仅已安装的应用支持此选项。Opensky 已退出时，可以通过操作系统的启动快捷方式重新打开。",
   "Pointer tolerance": "指针移动容差",
   "Sensitive · 5 px": "灵敏 · 5 像素",
   "Standard · 10 px": "标准 · 10 像素",
@@ -375,6 +504,8 @@ const simplifiedChinese = {
   "Save the new API URL first. You can then turn on automatic listening here.":
     "请先保存新的 API 地址，再在此开启自动监听。",
   "Leave blank if no key is required": "无需密钥时留空",
+  "These steps came back as text and didn’t run. Choose a model that supports native tool calls.":
+    "模型以文本形式返回了这些步骤，因此未执行。请选择原生支持工具调用的模型。",
   "Choose a model that accepts images and tool calls. Your server receives prompts and screenshots on demand. Whisper keeps microphone audio on this computer.":
     "请选择支持图像输入和工具调用的模型。提示词和截图会按需发送到你的服务器。Whisper 在本机处理麦克风音频。",
   "Audio stays on this computer. If Whisper stops, you can still type. ChatGPT plan limits apply to model requests.":
@@ -439,6 +570,12 @@ const simplifiedChinese = {
   "Custom instructions": "自定义指令",
   "How should Opensky work with you?": "希望 Opensky 如何配合你工作？",
   "Slower mouse movement": "减慢鼠标移动速度",
+  "Action approval": "操作审批",
+  "Ask for every action": "每次操作前询问",
+  "Ask for clicks only": "仅点击前询问",
+  "Never ask": "从不询问",
+  "“Ask for clicks only” and “Never ask” let the model type, use keyboard shortcuts, record your screen and replace your clipboard without asking. “Never ask” also allows clicks. Numbered selections always require approval.":
+    "选择“仅点击前询问”或“从不询问”后，模型可以直接输入文字、使用键盘快捷键、录制屏幕和覆盖剪贴板内容。“从不询问”还允许直接点击。按编号选择时始终需要确认。",
   "While working, Opensky moves to the tray. Use the shortcut to bring it back, or choose Stop from the tray.":
     "执行任务时，Opensky 会移到系统托盘。按快捷键可再次显示，或在托盘中选择“停止”。",
   "Local commands & shortcuts": "本地指令与快捷键",
@@ -457,6 +594,8 @@ const simplifiedChinese = {
     "监听期间，即使你没有说话，OpenRouter 和 Google 也会接收麦克风音频和主屏幕画面（每秒最多 1 帧）。使用你的 OpenRouter 密钥和额度。Realtime 仍处于 Alpha 测试阶段。",
   "Gemini 4 Neon Fast uses Vercel’s higher-priced Fast tier. Vercel and the model provider receive prompts and screenshots on demand. Voice uses local Whisper.":
     "Gemini 4 Neon Fast 使用 Vercel 收费较高的 Fast 档位。提示词和截图会按需发送给 Vercel 和模型提供商。语音由本地 Whisper 处理。",
+  "DeepSeek receives prompts and screenshots on demand. Thinking is off for faster, steadier clicks. Voice uses local Whisper.":
+    "提示词和截图会按需发送给 DeepSeek。思考模式已关闭，点击更快、更稳。语音由本地 Whisper 处理。",
   "OpenRouter bills your API account. Your prompts, screen images and voice clips may go to third-party model providers.":
     "OpenRouter 会向你的 API 账户收取费用。提示词、屏幕画面和语音片段可能会发送给第三方模型提供商。",
   "Choose a local vision model. Turn off Ollama cloud features. Whisper runs on this computer for voice commands.":
@@ -502,6 +641,8 @@ const simplifiedChinese = {
     "仅限文字 · 启动 Whisper 以使用语音",
   "Couldn’t load the gateway catalog. Check the model ID or refresh.":
     "无法加载网关模型列表。请检查模型 ID 或刷新。",
+  "Couldn’t load DeepSeek models. Check your key or refresh.":
+    "无法加载 DeepSeek 模型列表。请检查密钥或刷新。",
   "Checking local services…": "正在检查本地服务…",
   "Looking for models…": "正在查找模型…",
   "Live server ready · On this computer": "实时服务已就绪 · 在本机上运行",
@@ -546,6 +687,43 @@ const simplifiedChinese = {
   "Screenshot copied": "已复制截图",
   "Connecting to ChatGPT…": "正在连接 ChatGPT…",
   "Connecting to Gemini Live…": "正在连接 Gemini Live…",
+  "The Gemini Live connection was refused. Check your network or proxy settings.":
+    "连接 Gemini Live 的请求被拒绝。请检查网络或代理设置。",
+  "Could not reach Gemini Live. Check your network or proxy settings.":
+    "无法连接到 Gemini Live。请检查网络或代理设置。",
+  "Could not verify the Gemini Live server certificate. Check your device clock or contact your network administrator.":
+    "无法验证 Gemini Live 服务器证书。请检查设备的日期和时间，或联系网络管理员。",
+  "Gemini Live connection failed. Try again.":
+    "连接 Gemini Live 失败。请重试。",
+  "{provider} timed out. Try again.": "{provider} 响应超时。请重试。",
+  "Could not resolve {provider}. Check your network and DNS.":
+    "无法解析 {provider} 的服务器地址。请检查网络和 DNS。",
+  "The {provider} connection was refused. Check your network or proxy settings.":
+    "连接 {provider} 的请求被拒绝。请检查网络或代理设置。",
+  "Could not reach {provider}. Check your network or proxy settings.":
+    "无法连接到 {provider}。请检查网络或代理设置。",
+  "Could not verify the {provider} server certificate. Check your device clock or contact your network administrator.":
+    "无法验证 {provider} 服务器证书。请检查设备的日期和时间，或联系网络管理员。",
+  "{provider} request failed. Check your network and API key.":
+    "{provider} 请求失败。请检查网络和 API 密钥。",
+  "OpenAI Realtime connection timed out. Try again.":
+    "连接 OpenAI Realtime 超时。请重试。",
+  "Could not resolve OpenAI Realtime. Check your network and DNS.":
+    "无法解析 OpenAI Realtime 的服务器地址。请检查网络和 DNS。",
+  "Could not reach OpenAI Realtime. Check your network or proxy settings.":
+    "无法连接到 OpenAI Realtime。请检查网络或代理设置。",
+  "Could not verify the OpenAI Realtime server certificate. Check your device clock or contact your network administrator.":
+    "无法验证 OpenAI Realtime 服务器证书。请检查设备的日期和时间，或联系网络管理员。",
+  "OpenAI Realtime connection failed. Try again.":
+    "连接 OpenAI Realtime 失败。请重试。",
+  "OpenAI Realtime is temporarily unavailable. Try again shortly.":
+    "OpenAI Realtime 暂时不可用。请稍后重试。",
+  "Check your OpenAI API key.": "请检查你的 OpenAI API 密钥。",
+  "Check your OpenAI API key and access to this Realtime model.":
+    "请检查你的 OpenAI API 密钥以及对此 Realtime 模型的访问权限。",
+  "OpenAI rate limit or quota reached. Check your usage and try again.":
+    "已达到 OpenAI 的速率限制或额度上限。请检查用量后重试。",
+  "OpenAI Realtime refused the connection.": "OpenAI Realtime 拒绝了连接。",
   "Preparing OpenRouter…": "正在准备 OpenRouter…",
   "Loading MiniCPM Live…": "正在加载 MiniCPM Live…",
   "Automatic · Match my request": "自动 · 跟随指令语言",
@@ -615,6 +793,8 @@ const simplifiedChinese = {
   "The environment key is active.": "正在使用环境变量中的密钥。",
   "Choose Vercel AI Gateway for this key.":
     "要使用此密钥，请选择 Vercel AI Gateway。",
+  "Choose OpenAI API · Realtime for this key.":
+    "要使用此密钥，请选择 OpenAI API · Realtime。",
   "Use a Vercel AI Gateway API key.": "请使用 Vercel AI Gateway 的 API 密钥。",
   "Choose OpenRouter for this key.": "要使用此密钥，请选择 OpenRouter。",
   "Use an OpenRouter key beginning with sk-or-.":
@@ -641,24 +821,58 @@ const simplifiedChinese = {
     "请先在设置中选择连接方式并保存，再共享屏幕。",
   "Add your Vercel AI Gateway API key in Settings.":
     "请在设置中添加 Vercel AI Gateway API 密钥。",
+  "Add your DeepSeek API key in Settings.":
+    "请在设置中添加 DeepSeek API 密钥。",
   "Add your OpenRouter API key in Settings.":
     "请在设置中添加 OpenRouter API 密钥。",
   "Add an OpenAI API key in Settings for voice and screen requests.":
     "要使用语音和屏幕功能，请在设置中添加 OpenAI API 密钥。",
   "Saved {file}": "已保存至 {file}",
+  "Local Whisper took more than {seconds} seconds. Try a shorter command or a smaller Whisper model.":
+    "本地 Whisper 超过 {seconds} 秒未完成识别。请缩短命令或换用更小的 Whisper 模型。",
+  "The local model took more than {seconds} seconds to reply. Try a smaller model or a shorter request.":
+    "本地模型超过 {seconds} 秒未回复。请换用更小的模型或缩短请求。",
 };
 
 const traditionalChinese = {
+  "Choose TrustedRouter for this key.": "要使用此金鑰，請選擇 TrustedRouter。",
+  "TrustedRouter and the model provider receive prompts and screenshots on demand. Voice uses local Whisper.":
+    "提示詞和螢幕截圖會按需傳送給 TrustedRouter 和模型供應商。語音由本機 Whisper 處理。",
+  "Couldn’t load the TrustedRouter catalog. Check the model ID or refresh.":
+    "無法載入 TrustedRouter 模型清單。請檢查模型 ID 或重新整理。",
+  "Add your TrustedRouter API key in Settings.":
+    "請在設定中新增 TrustedRouter API 金鑰。",
+  "Try scroll, screenshot, open or label.":
+    "請使用 scroll、screenshot、open 或 label。",
+  "Paused · The target changed. Ask again.":
+    "已暫停 · 目標已變更，請重新發出指令。",
+  "Wayland · Local commands only": "Wayland · 僅限本機指令",
+  "Focus a window before opening Opensky.":
+    "開啟 Opensky 前，請先選取目標視窗。",
+  "Use one active display on niri or Sway.":
+    "在 niri 或 Sway 中，請只啟用一台顯示器。",
+  "Check your niri or Sway session.": "請檢查 niri 或 Sway 工作階段。",
+  "Cannot read the Wayland session.": "無法讀取 Wayland 工作階段。",
   "Couldn’t match a control in the active window.":
     "在目前的視窗中找不到相符的控制項。",
   "No visible change. Check the result before continuing.":
     "畫面沒有明顯變化。請確認操作結果後再繼續。",
   "Display changed. Ask again.": "顯示設定已變更。請重新下達指令。",
   Marked: "已標記",
+  "Say or type “click 1” or “hide numbers”.":
+    "請說出或輸入「click 1」或「hide numbers」。",
+  "Numbers hidden.": "已隱藏編號。",
+  "No matching number. Try “show numbers”.":
+    "找不到相符的編號。請試試「show numbers」。",
+  "No supported controls found in the active window.":
+    "目前的視窗中找不到支援的控制項。",
+  "Stop live sharing before showing numbers.": "請先停止即時分享，再顯示編號。",
   "Share control names with the model": "與模型分享控制項名稱",
   "Opensky checks targets locally. This also sends active window labels and positions with screen requests. Labels may include private text you can’t see.":
     "Opensky 會在本機核對操作目標。開啟後，要求模型分析螢幕時也會傳送目前視窗中的控制項標籤和位置。標籤可能包含螢幕上看不到的私人文字。",
   "Review this action": "確認此操作",
+  "Waiting for approval": "正在等候核准",
+  "Check the active app before continuing.": "繼續前請確認目前的應用程式。",
   "Allow once": "僅允許一次",
   "Check the active app before continuing. Esc cancels.":
     "繼續前請確認目前的應用程式。按 Esc 取消。",
@@ -718,6 +932,11 @@ const traditionalChinese = {
   "Updates from GitHub": "從 GitHub 取得更新",
   "Check GitHub daily for updates": "每天在 GitHub 上檢查更新",
   Language: "語言",
+  "Start Opensky at login": "登入系統時啟動 Opensky",
+  "Opens quietly in the tray with the shortcut ready. The microphone and screen stay off until you ask. Quit closes Opensky until the next login or launch.":
+    "Opensky 會在系統匣中靜默啟動，快速鍵可立即使用。麥克風與螢幕分享在你主動提出請求前保持關閉。結束程式後，Opensky 會保持關閉，直到下次登入或手動啟動。",
+  "Available in the installed app. Use an OS launcher shortcut to open Opensky from a closed state.":
+    "僅已安裝的應用程式支援此選項。Opensky 已結束時，可以透過作業系統的啟動捷徑重新開啟。",
   "Pointer tolerance": "指標移動容許值",
   "Sensitive · 5 px": "靈敏 · 5 像素",
   "Standard · 10 px": "標準 · 10 像素",
@@ -743,6 +962,8 @@ const traditionalChinese = {
   "Save the new API URL first. You can then turn on automatic listening here.":
     "請先儲存新的 API 網址，再於此處開啟自動聆聽。",
   "Leave blank if no key is required": "不需要金鑰時請留空",
+  "These steps came back as text and didn’t run. Choose a model that supports native tool calls.":
+    "模型以文字形式傳回這些步驟，因此未執行。請選擇原生支援工具呼叫的模型。",
   "Choose a model that accepts images and tool calls. Your server receives prompts and screenshots on demand. Whisper keeps microphone audio on this computer.":
     "請選擇支援影像輸入和工具呼叫的模型。提示詞和螢幕截圖會視需要傳送至你的伺服器。Whisper 在本機處理麥克風音訊。",
   "Audio stays on this computer. If Whisper stops, you can still type. ChatGPT plan limits apply to model requests.":
@@ -808,6 +1029,12 @@ const traditionalChinese = {
   "Custom instructions": "自訂指令",
   "How should Opensky work with you?": "希望 Opensky 如何配合你工作？",
   "Slower mouse movement": "降低滑鼠移動速度",
+  "Action approval": "操作核准",
+  "Ask for every action": "每次操作前詢問",
+  "Ask for clicks only": "僅點擊前詢問",
+  "Never ask": "從不詢問",
+  "“Ask for clicks only” and “Never ask” let the model type, use keyboard shortcuts, record your screen and replace your clipboard without asking. “Never ask” also allows clicks. Numbered selections always require approval.":
+    "選擇「僅點擊前詢問」或「從不詢問」後，模型可以直接輸入文字、使用鍵盤快速鍵、錄製螢幕和覆寫剪貼簿內容。「從不詢問」還允許直接點擊。以編號選取時一律需要確認。",
   "While working, Opensky moves to the tray. Use the shortcut to bring it back, or choose Stop from the tray.":
     "執行任務時，Opensky 會移至系統匣。按快速鍵可再次顯示，或在系統匣選擇「停止」。",
   "Local commands & shortcuts": "本機指令與快速鍵",
@@ -826,6 +1053,8 @@ const traditionalChinese = {
     "聆聽期間，即使你沒有說話，OpenRouter 和 Google 也會收到麥克風音訊和主螢幕畫面（每秒最多 1 張）。使用你的 OpenRouter 金鑰和額度。Realtime 仍處於 Alpha 測試階段。",
   "Gemini 4 Neon Fast uses Vercel’s higher-priced Fast tier. Vercel and the model provider receive prompts and screenshots on demand. Voice uses local Whisper.":
     "Gemini 4 Neon Fast 使用 Vercel 費用較高的 Fast 方案。提示詞和螢幕截圖會視需要傳送給 Vercel 和模型供應商。語音由本機 Whisper 處理。",
+  "DeepSeek receives prompts and screenshots on demand. Thinking is off for faster, steadier clicks. Voice uses local Whisper.":
+    "提示詞和螢幕截圖會視需要傳送給 DeepSeek。思考模式已關閉，點擊更快、更穩。語音由本機 Whisper 處理。",
   "OpenRouter bills your API account. Your prompts, screen images and voice clips may go to third-party model providers.":
     "OpenRouter 會向你的 API 帳戶收費。提示詞、螢幕畫面和語音片段可能會傳送給第三方模型供應商。",
   "Choose a local vision model. Turn off Ollama cloud features. Whisper runs on this computer for voice commands.":
@@ -871,6 +1100,8 @@ const traditionalChinese = {
     "僅限文字 · 啟動 Whisper 以使用語音",
   "Couldn’t load the gateway catalog. Check the model ID or refresh.":
     "無法載入閘道模型清單。請檢查模型 ID 或重新整理。",
+  "Couldn’t load DeepSeek models. Check your key or refresh.":
+    "無法載入 DeepSeek 模型清單。請檢查金鑰或重新整理。",
   "Checking local services…": "正在檢查本機服務…",
   "Looking for models…": "正在尋找模型…",
   "Live server ready · On this computer": "即時伺服器已就緒 · 在本機執行",
@@ -915,6 +1146,43 @@ const traditionalChinese = {
   "Screenshot copied": "已複製螢幕截圖",
   "Connecting to ChatGPT…": "正在連線至 ChatGPT…",
   "Connecting to Gemini Live…": "正在連線至 Gemini Live…",
+  "The Gemini Live connection was refused. Check your network or proxy settings.":
+    "連線至 Gemini Live 的要求遭拒。請檢查網路或 Proxy 設定。",
+  "Could not reach Gemini Live. Check your network or proxy settings.":
+    "無法連線至 Gemini Live。請檢查網路或 Proxy 設定。",
+  "Could not verify the Gemini Live server certificate. Check your device clock or contact your network administrator.":
+    "無法驗證 Gemini Live 伺服器憑證。請檢查裝置的日期和時間，或聯絡網路管理員。",
+  "Gemini Live connection failed. Try again.":
+    "連線至 Gemini Live 失敗。請重試。",
+  "{provider} timed out. Try again.": "{provider} 回應逾時。請重試。",
+  "Could not resolve {provider}. Check your network and DNS.":
+    "無法解析 {provider} 的伺服器位址。請檢查網路和 DNS。",
+  "The {provider} connection was refused. Check your network or proxy settings.":
+    "連線至 {provider} 的要求遭拒。請檢查網路或 Proxy 設定。",
+  "Could not reach {provider}. Check your network or proxy settings.":
+    "無法連線至 {provider}。請檢查網路或 Proxy 設定。",
+  "Could not verify the {provider} server certificate. Check your device clock or contact your network administrator.":
+    "無法驗證 {provider} 伺服器憑證。請檢查裝置的日期和時間，或聯絡網路管理員。",
+  "{provider} request failed. Check your network and API key.":
+    "{provider} 要求失敗。請檢查網路和 API 金鑰。",
+  "OpenAI Realtime connection timed out. Try again.":
+    "連線至 OpenAI Realtime 逾時。請重試。",
+  "Could not resolve OpenAI Realtime. Check your network and DNS.":
+    "無法解析 OpenAI Realtime 的伺服器位址。請檢查網路和 DNS。",
+  "Could not reach OpenAI Realtime. Check your network or proxy settings.":
+    "無法連線至 OpenAI Realtime。請檢查網路或 Proxy 設定。",
+  "Could not verify the OpenAI Realtime server certificate. Check your device clock or contact your network administrator.":
+    "無法驗證 OpenAI Realtime 伺服器憑證。請檢查裝置的日期和時間，或聯絡網路管理員。",
+  "OpenAI Realtime connection failed. Try again.":
+    "連線至 OpenAI Realtime 失敗。請重試。",
+  "OpenAI Realtime is temporarily unavailable. Try again shortly.":
+    "OpenAI Realtime 暫時無法使用。請稍後再試。",
+  "Check your OpenAI API key.": "請檢查你的 OpenAI API 金鑰。",
+  "Check your OpenAI API key and access to this Realtime model.":
+    "請檢查你的 OpenAI API 金鑰以及此 Realtime 模型的存取權限。",
+  "OpenAI rate limit or quota reached. Check your usage and try again.":
+    "已達到 OpenAI 的速率限制或額度上限。請檢查用量後再試。",
+  "OpenAI Realtime refused the connection.": "OpenAI Realtime 拒絕了連線。",
   "Preparing OpenRouter…": "正在準備 OpenRouter…",
   "Loading MiniCPM Live…": "正在載入 MiniCPM Live…",
   "Automatic · Match my request": "自動 · 跟隨指令語言",
@@ -984,6 +1252,8 @@ const traditionalChinese = {
   "The environment key is active.": "正在使用環境變數中的金鑰。",
   "Choose Vercel AI Gateway for this key.":
     "若要使用此金鑰，請選擇 Vercel AI Gateway。",
+  "Choose OpenAI API · Realtime for this key.":
+    "若要使用此金鑰，請選擇 OpenAI API · Realtime。",
   "Use a Vercel AI Gateway API key.": "請使用 Vercel AI Gateway 的 API 金鑰。",
   "Choose OpenRouter for this key.": "若要使用此金鑰，請選擇 OpenRouter。",
   "Use an OpenRouter key beginning with sk-or-.":
@@ -1010,11 +1280,17 @@ const traditionalChinese = {
     "請先在設定中選擇連線方式並儲存，再分享螢幕。",
   "Add your Vercel AI Gateway API key in Settings.":
     "請在設定中新增 Vercel AI Gateway API 金鑰。",
+  "Add your DeepSeek API key in Settings.":
+    "請在設定中新增 DeepSeek API 金鑰。",
   "Add your OpenRouter API key in Settings.":
     "請在設定中新增 OpenRouter API 金鑰。",
   "Add an OpenAI API key in Settings for voice and screen requests.":
     "若要使用語音和螢幕功能，請在設定中新增 OpenAI API 金鑰。",
   "Saved {file}": "已儲存至 {file}",
+  "Local Whisper took more than {seconds} seconds. Try a shorter command or a smaller Whisper model.":
+    "本機 Whisper 超過 {seconds} 秒仍未完成辨識。請縮短指令或改用較小的 Whisper 模型。",
+  "The local model took more than {seconds} seconds to reply. Try a smaller model or a shorter request.":
+    "本機模型超過 {seconds} 秒仍未回覆。請改用較小的模型或縮短請求。",
 };
 
 const translations = {

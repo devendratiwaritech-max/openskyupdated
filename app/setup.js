@@ -4,7 +4,9 @@ const names = {
   gemini: "Google Gemini",
   routerlive: "OpenRouter",
   openrouter: "OpenRouter",
+  trustedrouter: "TrustedRouter",
   vercel: "Vercel AI Gateway",
+  deepseek: "DeepSeek",
   custom: "OpenAI-compatible API",
   ollama: "Ollama",
   studio: "MonstarX Studio",
@@ -20,10 +22,14 @@ const descriptions = {
     "While listening, OpenRouter and Google receive mic audio and your primary screen at up to 1 frame/sec, even during silence. Uses your OpenRouter key and credits. Realtime is in alpha.",
   vercel:
     "Gemini 4 Neon Fast uses Vercel’s higher-priced Fast tier. Vercel and the model provider receive prompts and screenshots on demand. Voice uses local Whisper.",
+  deepseek:
+    "DeepSeek receives prompts and screenshots on demand. Thinking is off for faster, steadier clicks. Voice uses local Whisper.",
   custom:
     "Choose a model that accepts images and tool calls. Your server receives prompts and screenshots on demand. Whisper keeps microphone audio on this computer.",
   openrouter:
     "OpenRouter bills your API account. Your prompts, screen images and voice clips may go to third-party model providers.",
+  trustedrouter:
+    "TrustedRouter and the model provider receive prompts and screenshots on demand. Voice uses local Whisper.",
   ollama:
     "Choose a local vision model. Turn off Ollama cloud features. Whisper runs on this computer for voice commands.",
   studio:
@@ -45,9 +51,10 @@ const selected = () => $("provider").value;
 const modelId = () =>
   $("model").hidden ? $("modelList").value : $("model").value.trim();
 const chatWhisper = () => selected() === "chatgpt" && $("localVoice").checked;
+const gatewayProviders = ["trustedrouter", "vercel", "deepseek", "custom"];
 const usesWhisper = () =>
   chatWhisper() ||
-  ["studio", "ollama", "vercel", "custom"].includes(selected());
+  ["studio", "ollama", ...gatewayProviders].includes(selected());
 const languageEntry = () =>
   prefs.languages.find(({ id }) => id === $("language").value);
 const speechBlocked = () => usesWhisper() && languageEntry()?.whisper === false;
@@ -57,7 +64,7 @@ const canSpeak = () =>
     ? localSpeech && choices.some((m) => m.id === modelId())
     : choices.some((m) => m.id === modelId() && m.audio) ||
       selected() === "api" ||
-      (["ollama", "vercel", "custom"].includes(selected()) && localSpeech));
+      (["ollama", ...gatewayProviders].includes(selected()) && localSpeech));
 
 let languageNames;
 function loadLanguages() {
@@ -136,9 +143,15 @@ function buttons() {
   $("save").disabled =
     checking ||
     (!choices.length &&
-      ["chatgpt", "openrouter", "vercel", "studio", "minicpm"].includes(
-        selected(),
-      ));
+      [
+        "chatgpt",
+        "openrouter",
+        "trustedrouter",
+        "vercel",
+        "deepseek",
+        "studio",
+        "minicpm",
+      ].includes(selected()));
   $("secondary").disabled = checking;
 }
 function tabs(name) {
@@ -334,7 +347,7 @@ async function loadProvider(login = false, detect = false, refresh = false) {
       prefs.provider === id &&
       prefs.autoListen &&
       (id !== "chatgpt" || chatWhisper() === !!prefs.localVoice);
-  $("controlOptions").hidden = id === "minicpm" || prefs.hypr;
+  $("controlOptions").hidden = id === "minicpm" || prefs.hypr || prefs.gnome;
   if (!refresh)
     $("shareControls").checked = prefs.provider === id && !!prefs.shareControls;
   $("getKey").hidden = !cred || !!cred.env || id === "custom";
@@ -377,7 +390,9 @@ async function loadProvider(login = false, detect = false, refresh = false) {
             ? tr("Paste your Google AI Studio key")
             : id === "openrouter" || id === "routerlive"
               ? "sk-or-…"
-              : "sk-…";
+              : id === "trustedrouter"
+                ? "sk-tr-v1-…"
+                : "sk-…";
     $("remove").hidden = !cred.saved || !!cred.env;
   }
   if (prefs.liveModels[id]) {
@@ -395,13 +410,16 @@ async function loadProvider(login = false, detect = false, refresh = false) {
     );
     return;
   }
-  if (id === "vercel" || id === "custom") {
+  if (gatewayProviders.includes(id)) {
     $("localState").textContent = tr("Checking local Whisper…");
-    if (id === "vercel" || !refresh) populate([]);
-    if (id === "vercel")
-      $("modelList").replaceChildren(
-        new Option(tr("Loading vision models…"), ""),
-      );
+    // A refresh keeps the menu, so an overlapping refresh still sees the pick.
+    if (!refresh) {
+      populate([]);
+      if (id !== "custom")
+        $("modelList").replaceChildren(
+          new Option(tr("Loading vision models…"), ""),
+        );
+    }
     const result = await sky.invoke("gatewayModels", id);
     if (ticket !== generation) return;
     localSpeech = result.speech;
@@ -412,14 +430,27 @@ async function loadProvider(login = false, detect = false, refresh = false) {
       refreshVoice();
       return;
     }
-    if (!result.models.length) {
+    // DeepSeek lists models only with a key, so a new user sees the default.
+    const listed = id !== "deepseek" || cred.saved || cred.env;
+    if (!result.models.length && listed) {
       warning(
-        tr("Couldn’t load the gateway catalog. Check the model ID or refresh."),
+        id === "deepseek"
+          ? tr("Couldn’t load DeepSeek models. Check your key or refresh.")
+          : id === "trustedrouter"
+            ? tr(
+                "Couldn’t load the TrustedRouter catalog. Check the model ID or refresh.",
+              )
+            : tr(
+                "Couldn’t load the gateway catalog. Check the model ID or refresh.",
+              ),
       );
     }
+    // Read the pick after loading so edits made during Refresh survive.
+    const picked = refresh && modelId();
     populate(
-      result.models.length ? result.models : [{ id: prefs.models.vercel }],
+      result.models.length ? result.models : [{ id: prefs.models[id] }],
       true,
+      picked || undefined,
     );
     return;
   }
@@ -552,6 +583,9 @@ async function checkPermission(name) {
   }
   if (name === "input") {
     await sky.invoke("permissions", "input");
+    // GNOME has no setting to read, so this opened a session and captured the
+    // screen. One permission covers both. Don't ask twice.
+    if (prefs.gnome) tested.add("input").add("screen");
     return;
   }
   try {
@@ -656,7 +690,14 @@ async function openSettings(saved, reconnect = false) {
     : tr("Manage your connection and desktop access.");
   $("command").hidden = $("identity").hidden = true;
   $("settings").hidden = false;
+  $("quit").textContent = tr("Quit Opensky");
   $("shortcut").textContent = prefs.shortcut;
+  $("startAtLogin").checked = !!prefs.startAtLogin;
+  $("startAtLogin").disabled =
+    !prefs.startAtLoginAvailable || !!prefs.startAtLoginError;
+  $("loginUnavailable").hidden = !!prefs.startAtLoginAvailable;
+  $("loginError").hidden = !prefs.startAtLoginError;
+  $("loginError").textContent = prefs.startAtLoginError || "";
   $("pointerMode").value = prefs.pointerMode;
   $("appVersion").textContent = "Opensky " + prefs.version;
   $("updateRow").hidden = !prefs.packaged;
@@ -666,12 +707,14 @@ async function openSettings(saved, reconnect = false) {
   loadLanguages();
   $("preferences").value = prefs.preferences;
   $("slow").checked = prefs.slow;
+  $("reviewMode").value = prefs.reviewMode;
   $("autoListen").checked = prefs.autoListen;
   tabs("Connection");
   resizeBar();
   await loadProvider(false, first || reconnect);
 }
 $("back").onclick = closeSettings;
+$("quit").onclick = () => sky.send("quit");
 $("gear").onclick = () => openSettings();
 async function save(listen) {
   if (page === "Guide" || checking || $("save").disabled) return;
@@ -733,10 +776,12 @@ async function save(listen) {
       remove,
       preferences: $("preferences").value,
       slow: $("slow").checked,
+      reviewMode: $("reviewMode").value,
       shareControls: !$("controlOptions").hidden && $("shareControls").checked,
       autoListen: canSpeak() && $("autoListen").checked && (!first || start),
     });
     applyLanguage(prefs);
+    $("reviewMode").value = prefs.reviewMode;
     closeSettings();
     displayModel(id, prefs.models[id]);
     if (start) await beginVoice();
@@ -760,11 +805,21 @@ sky
     prefs = saved;
     setUiLanguage(saved.locale);
     applyLanguage(saved);
+    if (saved.wayland) {
+      $("gear").hidden = true;
+      $("identity").hidden = false;
+      $("activeModel").textContent = tr("Wayland · Local commands only");
+      input.placeholder = "label Hello";
+      return;
+    }
     if (!saved.onboarded) {
       await openSettings(saved);
       return;
     }
     displayModel(saved.provider, saved.models[saved.provider]);
+    // A login launch stays quiet: no microphone, screen or Codex process until
+    // the bar is opened and the person asks.
+    if (saved.startedAtLogin) return;
     if (saved.autoListen) await beginVoice(true);
     else if (saved.provider === "chatgpt") sky.send("warm");
   })
@@ -788,6 +843,19 @@ $("pointerMode").onchange = async () => {
     warning(message(e));
   } finally {
     select.disabled = false;
+  }
+};
+$("startAtLogin").onchange = async () => {
+  const toggle = $("startAtLogin");
+  toggle.disabled = true;
+  try {
+    toggle.checked = await sky.invoke("startAtLogin", toggle.checked);
+    prefs.startAtLogin = toggle.checked;
+  } catch (e) {
+    toggle.checked = !toggle.checked;
+    warning(message(e));
+  } finally {
+    toggle.disabled = false;
   }
 };
 $("automaticUpdates").onchange = async () => {

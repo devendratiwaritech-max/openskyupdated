@@ -1,6 +1,7 @@
 // Cross-packaging needs the destination's optional Koffi dependency too.
 const { existsSync } = require("node:fs");
 const { join } = require("node:path");
+const { verifySources } = require("./verify-sources");
 module.exports = async ({
   appOutDir,
   electronPlatformName,
@@ -17,9 +18,13 @@ module.exports = async ({
           "Resources",
         )
       : join(appOutDir, "resources");
-  const entries = require("@electron/asar")
-    .listPackage(join(root, "app.asar"))
-    .map((s) => s.replaceAll("\\", "/"));
+  const entries = verifySources(
+    join(root, "app.asar"),
+    packager.projectDir,
+    electronPlatformName === "linux"
+      ? ["assets/icon.png", "packaging/omarchy/opensky.lua"]
+      : [],
+  );
   const extra = entries.find(
     (s) => !/^\/(app|assets|node_modules|package\.json)(\/|$)/.test(s),
   );
@@ -53,7 +58,13 @@ module.exports = async ({
     if (!entries.includes(file))
       throw Error("Missing application file: " + file);
   }
-  if (electronPlatformName === "linux") return;
+  if (electronPlatformName === "linux") {
+    if (!existsSync(join(root, "app.asar.unpacked", "app", "gnome-portal.py")))
+      throw Error(
+        "The GNOME desktop portal helper must be available to Python.",
+      );
+    return;
+  }
   const name = "koffi-" + electronPlatformName + "-" + cpu;
   if (
     !existsSync(

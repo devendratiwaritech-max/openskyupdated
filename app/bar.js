@@ -2,14 +2,21 @@ const $ = (id) => document.getElementById(id);
 const input = $("prompt");
 const defaultPrompt = input.placeholder;
 let wording;
+let spoken = "";
+let hint = defaultPrompt;
+function preview(text) {
+  spoken = text;
+  input.placeholder = spoken || hint;
+}
 function applyLanguage(settings) {
   const entry = settings.languages.find((l) => l.id === settings.language);
   wording = entry?.status;
   input.lang = $("answer").lang = entry?.id || "";
-  input.placeholder =
+  hint =
     entry?.examples && entry.id !== "en"
       ? "“" + entry.examples[0] + "”"
       : tr(defaultPrompt);
+  preview(spoken);
   refresh();
 }
 let voice = false,
@@ -19,30 +26,42 @@ let voice = false,
   recorder,
   display,
   opening,
+  displayVersion = 0,
   version = 0;
 const video = document.createElement("video");
 video.muted = true;
 const panel = document.querySelector("main");
 function resizeBar() {
   const style = getComputedStyle(panel);
-  const height =
+  const settings = $("settings");
+  let height =
     panel.offsetHeight +
     parseFloat(style.marginTop) +
     parseFloat(style.marginBottom);
-  sky.send("resize", height, !$("settings").hidden);
+  if (!settings.hidden) {
+    // Ask for the full page even when it is squeezed into the compact window.
+    const limit = parseFloat(getComputedStyle(settings).maxHeight);
+    height += Math.min(settings.scrollHeight, limit) - settings.offsetHeight;
+  }
+  sky.send("resize", height, !settings.hidden);
 }
-new ResizeObserver(resizeBar).observe(panel);
+const barObserver = new ResizeObserver(resizeBar);
+barObserver.observe(panel);
+// Switching tabs can change the content height without resizing the panel.
+for (const child of $("settings").children) barObserver.observe(child);
 
 // The live state already has a dedicated line. Avoid opening an answer
 // panel for a second copy of "Listening" on every quiet turn.
 let listeningMessage = false;
 function syncResponse() {
   $("response").hidden =
+    !$("approval").hidden ||
     !$("answer").textContent ||
     (listeningMessage && voice && !$("identity").hidden);
 }
 function refresh() {
   const text = !!input.value.trim();
+  $("go").hidden = !!prefs?.wayland && !text;
   $("go").classList.toggle("text", text);
   $("go").classList.toggle("voice", voice);
   $("go").title = text
@@ -63,15 +82,22 @@ function refresh() {
   syncResponse();
 }
 function status(text) {
+  const answer = $("answer");
+  const { scrollTop, scrollHeight, clientHeight, textContent } = answer;
+  const atBottom = scrollHeight - clientHeight - scrollTop <= 1;
   listeningMessage = text === "Listening…" || text === tr("Listening…");
-  $("answer").textContent =
+  answer.textContent =
     wording && text === "Listening…"
       ? wording.listening + "…"
       : wording && text === "Done"
         ? wording.done
         : text;
   syncResponse();
-  $("answer").scrollTop = $("answer").scrollHeight;
+  // Keep the reader's place only while the same reply is growing or finishing.
+  answer.scrollTop =
+    !atBottom && answer.textContent.startsWith(textContent)
+      ? scrollTop
+      : answer.scrollHeight;
 }
 function fail(e) {
   status(
@@ -80,11 +106,16 @@ function fail(e) {
 }
 input.oninput = () => {
   refresh();
-  if (input.value.length === 1 && $("settings").hidden) sky.send("warm");
+  if (!prefs?.wayland && input.value.length === 1 && $("settings").hidden)
+    sky.send("warm");
 };
 $("dismiss").onclick = () => status("");
 function release() {
   version++;
+  releaseDisplay();
+}
+function releaseDisplay() {
+  displayVersion++;
   if (recorder?.state === "recording") recorder.stop();
   display?.getTracks().forEach((t) => t.stop());
   display = null;
@@ -99,6 +130,8 @@ function reset() {
   stream?.getTracks().forEach((t) => t.stop());
   stream = null;
   voice = busy = false;
+  $("approval").hidden = true;
+  preview("");
   refresh();
 }
 async function startVoice(automatic) {
@@ -136,14 +169,20 @@ $("command").onsubmit = async (e) => {
   e.preventDefault();
   if (!$("settings").hidden) return;
   if (input.value.trim()) {
+    preview("");
     sky.send("command", input.value);
     input.value = "";
     refresh();
-  } else if (voice) sky.send("stop");
+  } else if (prefs?.wayland) return;
+  else if (voice) sky.send("stop");
   else await beginVoice();
 };
+// A second press while voice is still connecting would open another
+// microphone that Stop never releases.
+let starting;
 async function beginVoice(automatic = false) {
-  const requested = version;
+  if (starting === version) return;
+  const requested = (starting = version);
   try {
     if (!prefs?.onboarded) {
       await openSettings();
@@ -156,6 +195,8 @@ async function beginVoice(automatic = false) {
     if (requested !== version) return;
     sky.send("stop");
     setTimeout(() => fail(e), 60);
+  } finally {
+    if (starting === requested) starting = undefined;
   }
 }
 $("stop").onclick = () => sky.send("stop");
@@ -168,13 +209,13 @@ document.onkeydown = (e) => {
 };
 function capture() {
   if (opening) return opening;
-  const v = version;
+  const v = displayVersion;
   opening = (async () => {
     const s = await navigator.mediaDevices.getDisplayMedia({
       video: { frameRate: 24 },
       audio: false,
     });
-    if (v !== version) {
+    if (v !== displayVersion) {
       s.getTracks().forEach((t) => t.stop());
       throw Error("Cancelled");
     }
@@ -188,7 +229,18 @@ function capture() {
   return opening;
 }
 const frameCanvas = document.createElement("canvas");
-async function media(kind, arg) {
+async function media(kind, arg, fresh = false) {
+  if (fresh) {
+    // Bind every GNOME recording to a new verified source. Leave the voice
+    // session and any newer recording alone on failure or cancellation.
+    releaseDisplay();
+    const current = displayVersion;
+    try {
+      return await media(kind, arg);
+    } finally {
+      if (current === displayVersion) releaseDisplay();
+    }
+  }
   await capture();
   if (kind === "record") {
     const parts = [];
@@ -247,8 +299,15 @@ sky.on("ui", async (name, data) => {
     case "focus":
       input.focus();
       break;
+    case "review":
+      $("approval").hidden = !data;
+      syncResponse();
+      break;
     case "status":
       status(data);
+      break;
+    case "partial":
+      preview(data);
       break;
     case "busy":
       busy = data;
@@ -265,7 +324,11 @@ sky.on("ui", async (name, data) => {
       break;
     case "media":
       try {
-        sky.send("result", data.id, await media(data.kind, data.arg));
+        sky.send(
+          "result",
+          data.id,
+          await media(data.kind, data.arg, data.fresh),
+        );
       } catch (e) {
         sky.send("result", data.id, null, e.message);
       }

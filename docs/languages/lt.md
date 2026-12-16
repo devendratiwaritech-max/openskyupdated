@@ -1,14 +1,24 @@
-[← Kalbos](README.md) · [English](../../README.md)
+[← Kalbos](README.md) · lietuvių · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="100%" alt="Opensky"></a>
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
 </p>
 
-# Opensky · lietuvių
+# Opensky — Geriausia atvirojo kodo alternatyva „OpenAI Skydive“
 
-Valdykite kompiuterį balsu arba rašytinėmis komandomis. „Opensky“ – eksperimentinė atvirojo kodo alternatyva, įkvėpta projekto „[OpenAI Skydive](https://openai.com/index/meet-skydive/)“.
+**„Opensky“ – nemokamas DI pagalbininkas, skirtas „macOS“, „Windows“ ir „Linux“.** Balsu arba raštu paprašykite atidaryti programas, spustelėti mygtukus ar įvesti tekstą skirtinguose languose. Naudokite „[ChatGPT](#connections)“ per „Codex“ arba rinkitės „[Gemini Live](#connections)“. Be interneto galite dirbti su „[Ollama](#local)“ ir „[Whisper](#local)“.
 
-Paprašykite „Opensky“ parodyti, kur vaizdo skambutyje nutildyti mikrofoną, arba atsisiųsti paveikslėlį su žiedais. „macOS“, „Windows“ ir „Linux“ sistemose programa gali atverti programas, spustelėti, įvesti tekstą ir dirbti keliuose languose. Projektas prasidėjo nuo bandymo išsiaiškinti, ar viešosios API leidžia priartėti prie „Skydive“ demonstracijos spartos. Programa, testai ir paketai sukurti naudojant „GPT-6.3 Astra“ programoje „Codex“. Modelį savo užklausoms pasirenkate patys. [OpenAI Skydive](https://openai.com/index/meet-skydive/) · [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra)
+**[Atsisiuntimas ir diegimas](#download)** · [Demonstracija · 33 s](https://saadkamal.github.io/opensky/#demo) · [Pirmasis paleidimas](#quick-start) · [„Opensky“ ir „OpenAI Skydive“ palyginimas](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Demonstracija · 33 s"></a>
+</p>
+
+**„Ar gali parodyti atsiliepimus?”** „Opensky“ pastebi, kad vienintelis atsiliepimas rožinio fotoaparato puslapyje yra apie baltą modelį.
+
+[Ryšio pasirinkimas](#connections) · [Vietiniai modeliai](#local) · [Delsa ir architektūra](#latency) · [Išlaidos](#costs) · [Kompiliavimas iš pirminio kodo](#build-from-source)
+
+<a id="download"></a>
 
 ## Atsisiuntimas ir diegimas
 
@@ -24,7 +34,9 @@ Paprašykite „Opensky“ parodyti, kur vaizdo skambutyje nutildyti mikrofoną,
 
 Naujinių ieškokite per **Settings → Preferences → Check for Updates** arba sistemos dėkle. Galite įjungti kasdienę patikrą „GitHub“. Programa naujinius diegia „macOS“ ir „Linux“ naudojant „AppImage“. Archyvą `tar.gz` atnaujinkite rankiniu būdu.
 
-„macOS“ ir „Windows“ atsisiuntimo failai pasirašyti skaitmeniniu parašu. „Apple“ savo notarizavimo paslauga patikrino programą ir disko atvaizdą. Linux sistemoje įdiegkite žemiau pateiktą X11 įrankį arba sekite Omarchy vadovą, norėdami išbandyti Hyprland palaikymą vienu aktyviu ekranu. Kiti "Wayland" kompiuteriai nėra palaikomi. `xdotool` (X11) · [Omarchy / Hyprland](../linux.md)
+„macOS“ ir „Windows“ atsisiuntimo failai pasirašyti skaitmeniniu parašu. „Apple“ savo notarizavimo paslauga patikrino programą ir disko atvaizdą. Jei naudojate X11, įdiekite `xdotool`. Jei naudojate „Omarchy“ su „Hyprland“, palikite aktyvų tik vieną ekraną. [Omarchy / Hyprland](../linux.md)
+
+[GNOME / Wayland · Kompiliavimas iš pirminio kodo](../linux.md#gnome-on-wayland)
 
 ## Demonstracija
 
@@ -36,9 +48,11 @@ Demonstracijoje „Opensky“ randa rožinį „Instax Mini 13“ parduotuvėje 
 
 [Antroji demonstracija · 3:40 · 2048 → LibreOffice → Excalidraw → darbalaukio fonas](https://saadkamal.github.io/opensky/#stargazing)
 
+<a id="quick-start"></a>
+
 ## Pirmasis paleidimas
 
-Jei norite išbandyti be paskyros, pasirinkite **Skip for now**, įrašykite `label Labas` ir paspauskite <kbd>Enter</kbd>. Ekrane trumpam pasirodys pasisveikinimas.
+Jei norite išbandyti be paskyros, pasirinkite **Skip for now**, įrašykite `label Labas` ir paspauskite <kbd>Enter</kbd>. Ekrane trumpam pasirodys pasisveikinimas. Įveskite `open downloads`, kad atvertumėte atsisiuntimų aplanką.
 
 1. **Connection** — Pasirinkite teikėją ir modelį per pirminę sąranką arba skiltyje **Settings**. „Opensky“ gali aptikti esamą teikėją arba „ChatGPT“ prisijungimą per „Codex“. Nesant nustatymų, pirmiausia siūlomas „Gemini 4 Live“. Jei norite kalbėti, ieškokite **Voice** arba **Live audio + video**.
 2. **Continue → Check all permissions** — „Mac“ kompiuteryje suteikite **Accessibility** ir **Screen Recording** leidimus. Jei sistema prašo, atverkite „Opensky“ iš naujo. Kalbai leiskite naudoti **Microphone**. „Windows“ sistemoje programa nevaldo langų su padidintomis teisėmis. „Linux“ sistemoje ji tikrina įrankius.
@@ -85,6 +99,26 @@ Ilgesni prašymai priklauso nuo modelio. Naudokite daugiakalbį "Whisper", kai j
 
 Šie ekraniniai nuotraukos rodo pavyzdinius duomenis apie "macOS". Leidimų patikrinimai skiriasi priklausomai nuo operacinės sistemos. [Preferences](../screenshots/preferences.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 
+<a id="compare"></a>
+
+## „Opensky“ ir „OpenAI Skydive“ palyginimas
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| Atsisiuntimas ir diegimas | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| Ryšio pasirinkimas | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [Išlaidos](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**Ar man reikia „ChatGPT“?** Ne. Įtaisytosios komandos veikia be paskyros. Debesijos paslaugos gali kainuoti papildomai.
+
+**Ar galiu valdyti balsu be interneto?** Taip. Atsisiųskite vaizdus suprantantį modelį ir daugiakalbę „Whisper“ versiją. Abu paleiskite savo kompiuteryje ir išjunkite „Ollama“ debesijos funkcijas. [Vietiniai modeliai](#local)
+
+**Ko galiu paprašyti „Opensky“?** „Parodyk mikrofono nutildymo mygtuką.”
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+
+<a id="connections"></a>
+
 ## Ryšio pasirinkimas
 
 **Settings → Connection** — "Gemini Live" yra naudinga, kai kalbant ekranas keičiasi. Jei "Codex" jau yra prisijungęs prie "ChatGPT", balso modelis gali pasinaudoti plano asignavimu be atskirų API kreditų. Pasirinkite vietinį variantą po atsisiuntimo modelio, kad veiktumėte ne internetu.
@@ -99,7 +133,7 @@ Ilgesni prašymai priklauso nuo modelio. Naudokite daugiakalbį "Whisper", kai j
 | OpenRouter API | Siųsta tekstinį prašymą arba balso klipą su ekrano nuotrauka. Pasirinkite modelį, kuris palaiko vaizdus ir prietaisų skambučius, ir prieš naudodami kalbą patikrinkite, ar palaiko balsą. `google/gemini-4-neon` · [Modelo katalogas](https://openrouter.ai/models) |
 | Ollama | Naudojamas įrengtas vietinis regėjimo modelis. [Whisper](../local.md#add-voice-with-whisper) · [Ollama](https://ollama.com/) |
 | MonstarX Studio | Naudojasi šio kompiuterio "Studio" programoje įkrovtu matymo modeliu. [Whisper](../local.md#add-voice-with-whisper) · [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) |
-| MiniCPM Live | Eksperimentinis vietinis mikrofonas ir ekrano srautas. Atsakymas tekste be antrojo modelio ar API raktos. [MiniCPM Live](../local.md#minicpm-live) |
+| MiniCPM Live | Mikrofono garsą ir ekrano vaizdą apdoroja kompiuteryje. Atsako tekstu be antro modelio ar API rakto. [MiniCPM Live](../local.md#minicpm-live) |
 
 - **ChatGPT** — Opensky tvarko Kodeksą tarp prašymų. Pagal remiamus modelius, tokius kaip GPT-6.3 Astra, greitesnės nustatymas trumpina pauzę, kuria baigiasi įsakymas, nuo 360 iki 260 ms ir gali naudoti daugiau jūsų leidimo. Jei frazų intervalai ilgesni, naudokite standartinius "Codex" nustatymus. Nesėkmingas prašymas nekeičia į mokamą API sąskaitą. **Fast** · **Ultrafast** · **Use Codex settings**
 - **Gemini Live** — Pradėk dalintis su mikrofono valdikliu. Sustojimas baigia abu srautus. Teksto režimas siunčia nuotraukas, o atsakymai rodomi lentelėje.
@@ -107,13 +141,15 @@ Ilgesni prašymai priklauso nuo modelio. Naudokite daugiakalbį "Whisper", kai j
 - **Vercel AI Gateway** — Skiltyje **Settings → Connection** įklijuokite API raktą ir pasirinkite modelį, palaikantį vaizdus ir įrankių iškvietimą. Kalbai paleiskite „Whisper“ ir spustelėkite **Refresh**. Garsas lieka kompiuteryje. Kai prireikia modelio, „Vercel“ ir pasirinktas teikėjas gauna išrašą ir ekrano kopijas. `provider/model` · **Refresh** · [Gemini 4 Neon Fast](https://vercel.com/ai-gateway/models/google/gemini-4-neon-fast)
 - Įklijuokite API raktą skiltyje **Settings** arba prieš paleisdami nustatykite aplinkos kintamąjį. Abiem „OpenRouter“ parinktims naudojamas vienas raktas. Pakeitus teikėją automatinis klausymas išjungiamas. `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 
+<a id="local"></a>
+
 ## Vietiniai modeliai
 
 Pirmiausia atsisiųsk modelį. Vietinės paslaugos veikia atskirai nuo "Opensky" ir gali veikti be interneto ar API mokesčių po įrengimo. Opensky prisijungia prie vietinės mašinos ir nekelia prie debesų teikėjo, jei vietinis serveris nepavyksta. [Visiškas vietinis įrengimo vadovas](../local.md)
 
 - **Ollama** — Paleiskite „Ollama“ ir išjunkite debesijos funkcijas. Atsisiųskite modelį, palaikantį vaizdus, pasirinkite jį skiltyje **Settings → Connection → Ollama** ir išsaugokite. `ollama pull qwen3-vl:2b-instruct` · `127.0.0.1:11434`
 - **MonstarX Studio** — „Mac“ arba „Windows“ kompiuteryje įkelkite į „MonstarX Studio“ vaizdus palaikantį modelį, pavyzdžiui, 4 bitų „Qwen4 35B-A3B“. Tinklo bendrinimą palikite išjungtą. Pakeitę modelį, „Opensky“ spustelėkite **Refresh**. „Studio“ 0.6.0 versijoje vaizdams reikia išjungti **Memory Saver**. `127.0.0.1:8080`
-- **Whisper** — Toliau pateiktos komandos sukompiliuoja whisper.cpp ir atsisiunčia daugiakalbį `base` modelį (148 MB). Modelis `small` užima 488 MB. Reikia Node.js 22.18 arba naujesnės versijos, CMake, C++ įrankių, curl ir tar. Serveris išbandytas „Apple Silicon“. „Windows“ ir „Linux“ versijos eksperimentinės. `127.0.0.1:8178`
+- **Whisper** — Toliau pateiktos komandos sukompiliuoja whisper.cpp ir atsisiunčia daugiakalbį `base` modelį (148 MB). Modelis `small` užima 488 MB. Reikia Node.js 22.18 arba naujesnės versijos, CMake, C++ įrankių, curl ir tar. Serveris išbandytas „Apple Silicon“. Pagalbinius serverius dar reikia išbandyti „Windows“ ir „Linux“ sistemose. `127.0.0.1:8178`
 
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
@@ -130,6 +166,8 @@ Palikite serverį veikiantį. Skiltyje **Settings → Connection** pasirinkite �
 npm run setup:opensky -- minicpm
 npm run opensky -- minicpm --memory-saver
 ```
+
+<a id="latency"></a>
 
 ## Delsa ir architektūra
 
@@ -158,6 +196,8 @@ Naudojant jau įkeltą „Whisper“ ir M3 Max su 48 GB atminties, slinkimas nuo
 
 Kitame bandyme įkeltas „MiniCPM Live“ visus šešis kartus atpažino naują spalvą. Atsakymo tekstu mediana buvo 1,31 s. Atskirame seanse **Memory Saver** sumažino didžiausią išmatuotą serverio atminties sąnaudą nuo 11,47 iki 9,89 GiB. [Vietiniai modelių laikrodžiai ir įvertinimas](../latency.md#local-models) · [Naujų rezultatų](../benchmarks/)
 
+<a id="costs"></a>
+
 ## Išlaidos
 
 „Opensky“ nemokamas. Integruotos komandos ir vietiniai modeliai neturi API mokesčių. „ChatGPT“ naudoja „Codex“ kvotą. Skaičiuojant JAV doleriais daroma prielaida, kad per valandą vykdoma 30 šešių sekundžių balso komandų, kiekvienai tenka vienas veiksmas ir tolesnė užklausa, o naujas seansas pradedamas kas tris komandas.
@@ -182,7 +222,11 @@ Abiejose „Gemini Live“ eilutėse skaičiuojamos tos pačios 30 komandų. Kai
 
 <a name="build-from-source"></a>
 
+<a id="build-from-source"></a>
+
 ## Kompiliavimas iš pirminio kodo
+
+Programa, testai ir paketai sukurti naudojant „[GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra)“ programoje „Codex“.
 
 Naudokite Node.js 24 ir npm. "Linux" programėje pirmiausia įdiegtumėte kompiuterio įrankius. [Linux vadovas](../linux.md)
 

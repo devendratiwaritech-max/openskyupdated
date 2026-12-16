@@ -58,14 +58,68 @@ function alignWindowsPointer(target, current, screen, move, mode) {
   throw Error("Paused · The pointer moved off target");
 }
 
-function windowsTyping(held) {
+function* windowsKeys(held) {
   for (let vk = 8; vk < 223; vk++) {
     // VK_GAMEPAD_A through VK_GAMEPAD_RIGHT_THUMBSTICK_LEFT are controller
     // states. A separately mapped keyboard key still counts as typing.
     if (vk >= 0xc3 && vk <= 0xda) continue;
-    if (held(vk) < 0) return true;
+    if (held(vk) < 0) yield vk;
   }
-  return false;
+}
+function windowsTyping(held) {
+  return !windowsKeys(held).next().done;
+}
+
+// Notepad can repeat the last VK_PACKET character in a burst. Give the
+// receiving window time to process each code point, including surrogate pairs.
+async function typeWindowsText(text, driver, check, delay) {
+  const target = driver.active();
+  for (const character of text) {
+    await check();
+    if (!target || driver.active() !== target)
+      throw Error("Paused · The target changed. Ask again.");
+    await driver.type(character);
+    await delay(15);
+  }
+}
+
+// Windows fires on key down. Only keys held at the first sample may
+// remain down, and each loses its exception as soon as it's released.
+async function waitForRelease(
+  held,
+  allowed,
+  {
+    signal,
+    interrupted,
+    delay = require("node:timers/promises").setTimeout,
+    now = () => performance.now(),
+  },
+) {
+  let remaining = new Set(allowed);
+  const deadline = now() + 600;
+  for (;;) {
+    signal.throwIfAborted();
+    const down = [...windowsKeys(held)];
+    if (
+      now() >= deadline ||
+      interrupted() ||
+      [1, 2, 4, 5, 6].some((button) => held(button) < 0) ||
+      down.some((key) => !remaining.has(key))
+    )
+      throw Error("Paused · You took control");
+    if (!down.length) return;
+    remaining = new Set(down);
+    await delay(12);
+  }
+}
+
+function waitForApprovalRelease(held, options) {
+  // Ctrl+Shift+Enter including the left and right modifier variants.
+  return waitForRelease(held, [13, 16, 17, 0xa0, 0xa1, 0xa2, 0xa3], options);
+}
+
+function waitForEnterRelease(held, options) {
+  return waitForRelease(held, [13], options);
 }
 
 module.exports = {
@@ -74,4 +128,7 @@ module.exports = {
   watchMovement,
   alignWindowsPointer,
   windowsTyping,
+  typeWindowsText,
+  waitForApprovalRelease,
+  waitForEnterRelease,
 };

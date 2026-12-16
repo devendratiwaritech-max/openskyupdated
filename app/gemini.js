@@ -10,6 +10,34 @@ const { liveModels } = require("./providers");
 const jpeg = "data:image/jpeg;base64,";
 const frameInterval = 1000;
 
+// Before the socket opens, a transport error says nothing about the API key.
+// Match only known codes. The error text can contain a credential or URL.
+function openingFailure(code) {
+  switch (code) {
+    case "ECONNREFUSED":
+      return "The Gemini Live connection was refused. Check your network or proxy settings.";
+    case "ENETUNREACH":
+    case "EHOSTUNREACH":
+    case "ENETDOWN":
+      return "Could not reach Gemini Live. Check your network or proxy settings.";
+    case "CERT_NOT_YET_VALID":
+    case "CERT_HAS_EXPIRED":
+    case "CERT_REVOKED":
+    case "CERT_UNTRUSTED":
+    case "CERT_REJECTED":
+    case "CERT_SIGNATURE_FAILURE":
+    case "DEPTH_ZERO_SELF_SIGNED_CERT":
+    case "SELF_SIGNED_CERT_IN_CHAIN":
+    case "UNABLE_TO_GET_ISSUER_CERT":
+    case "UNABLE_TO_GET_ISSUER_CERT_LOCALLY":
+    case "UNABLE_TO_VERIFY_LEAF_SIGNATURE":
+    case "ERR_TLS_CERT_ALTNAME_INVALID":
+      return "Could not verify the Gemini Live server certificate. Check your device clock or contact your network administrator.";
+    default:
+      return "Gemini Live connection failed. Try again.";
+  }
+}
+
 // One capture at a time. Skip unchanged background frames.
 // A tool result must never be paired with a frame taken before the action.
 class ScreenStream {
@@ -125,28 +153,58 @@ class Gemini {
         () => fail("Gemini Live connection timed out."),
         15000,
       );
+      const retryHandshake = () => {
+        // No session was established, so no input or action is replayed.
+        this.finishConnect = null;
+        this.disconnect({ keepDeadline: true });
+        const retrying = delay(400).then(() =>
+          this.closed || this.connection !== retrying
+            ? undefined
+            : this.open(false),
+        );
+        this.connection = retrying;
+        resolve(retrying);
+      };
+      let opened = false;
       ws.on("open", () => {
+        opened = true;
         if (current() && this.direct) setup();
       });
-      ws.on("error", () =>
-        fail("Gemini Live connection failed. Check your network and API key."),
-      );
+      ws.on("error", (error) => {
+        if (!current()) return;
+        // The socket URL may contain a key. Never display the raw error.
+        // ws emits a code-less handshake timeout before the setup timer fires.
+        if (
+          !opened &&
+          (error?.code === "ETIMEDOUT" ||
+            error?.message === "Opening handshake has timed out")
+        )
+          return fail("Gemini Live connection timed out.");
+        switch (error?.code) {
+          case "ECONNRESET":
+            if (retry && !opened) return retryHandshake();
+            return fail(
+              "Gemini Live connection was reset. Check your network and try again.",
+            );
+          case "ENOTFOUND":
+          case "EAI_AGAIN":
+            return fail(
+              "Could not resolve the Gemini Live server. Check your network and DNS.",
+            );
+          default:
+            if (!opened) {
+              const message = openingFailure(error?.code);
+              return fail(this.tr?.(message) ?? message);
+            }
+            fail(
+              "Gemini Live connection failed. Check your network and API key.",
+            );
+        }
+      });
       ws.on("unexpected-response", (_, res) => {
         res.resume();
         if (!current()) return;
-        if (retry && res.statusCode === 503) {
-          // No session was established, so no input or action is replayed.
-          this.finishConnect = null;
-          this.disconnect();
-          const retrying = delay(400).then(() =>
-            this.closed || this.connection !== retrying
-              ? undefined
-              : this.open(false),
-          );
-          this.connection = retrying;
-          resolve(retrying);
-          return;
-        }
+        if (retry && res.statusCode === 503) return retryHandshake();
         fail(
           {
             401: "Check your Gemini Live provider key.",
@@ -238,12 +296,24 @@ class Gemini {
     this.deadline(turn);
     return turn;
   }
+  // Count only pauses after delivered characters. Reserving time for the
+  // whole string would also extend approval waits and stalled actions.
+  typingPause(ms) {
+    if (this.turn?.pending) this.turn.pacing += ms;
+  }
   deadline(turn) {
     clearTimeout(this.timer);
-    this.timer = setTimeout(() => {
-      if (this.turn === turn)
-        this.fail("Gemini Live timed out. Start again to retry.");
-    }, 30000);
+    turn.pacing = 0;
+    const expire = () => {
+      if (this.turn !== turn) return;
+      if (turn.pacing) {
+        this.timer = setTimeout(expire, turn.pacing);
+        turn.pacing = 0;
+        return;
+      }
+      this.fail("Gemini Live timed out. Start again to retry.");
+    };
+    this.timer = setTimeout(expire, 30000);
   }
   async ask(text) {
     const turn = this.begin();
@@ -484,9 +554,9 @@ class Gemini {
       if (this.streaming) this.connect().catch((e) => this.fail(e.message));
     }
   }
-  disconnect() {
+  disconnect({ keepDeadline = false } = {}) {
     clearTimeout(this.timeout);
-    clearTimeout(this.timer);
+    if (!keepDeadline) clearTimeout(this.timer);
     this.screen?.close();
     this.screen = null;
     this.ready = false;

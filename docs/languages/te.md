@@ -1,12 +1,22 @@
-[← భాషలు](README.md) · [English](../../README.md)
+[← భాషలు](README.md) · తెలుగు · [English](../../README.md)
 
-[![Opensky](../banner.png)](https://saadkamal.github.io/opensky/)
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+</p>
 
-# Opensky · తెలుగు
+# Opensky — OpenAI Skydiveకు ఉత్తమ ఓపెన్ సోర్స్ ప్రత్యామ్నాయం
 
-[డౌన్‌లోడ్](#download) · [త్వరగా ప్రారంభించండి](#quick-start) · [కనెక్షన్, మోడల్ ఎంచుకోండి](#connections) · [మీ కంప్యూటర్‌లోనే నడపండి](#local) · [స్పందన వేగం](#latency) · [ఖర్చు](#costs) · [సోర్స్ నుంచి నిర్మించండి](#build-from-source)
+**Opensky అనేది macOS, Windows, Linux కోసం ఉచిత AI డెస్క్‌టాప్ సహాయకం.** యాప్‌లు తెరవమని, వేర్వేరు విండోల్లో క్లిక్ చేయమని, టైప్ చేయమని మాట్లాడి లేదా రాసి అడగండి. Codex ద్వారా [ChatGPT](#connections)ని వాడండి లేదా [Gemini Live](#connections)ని ఎంచుకోండి. ఇంటర్నెట్ లేకుండా పనిచేయడానికి [Ollama](#local), [Whisper](#local) వాడండి.
 
-Opensky అనేది macOS, Windows, Linux డెస్క్‌టాప్‌ను మాట్లాడి లేదా టైప్ చేసి నియంత్రించే ప్రయోగాత్మక ఓపెన్ సోర్స్ యాప్. వీడియో కాల్‌లో “మైక్ ఆపే బటన్ చూపించు” అనండి లేదా గ్యాలరీలో “ఉంగరాలు ఉన్న ఫొటోను డౌన్‌లోడ్ చేయి” అనండి. ఇది యాప్‌లు తెరుస్తుంది, క్లిక్ చేస్తుంది, టైప్ చేస్తుంది, వేర్వేరు విండోలలో పని చేస్తుంది. [OpenAI Skydive](https://openai.com/index/meet-skydive/) డెమో వేగం చూసి పబ్లిక్ APIతో ఎంత వేగంగా పని చేయవచ్చో పరీక్షించాను. Codexలో [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra)తో యాప్, పరీక్షలు, మూడు ప్లాట్‌ఫారంల ప్యాకేజీలు తయారుచేశాను. వాడేటప్పుడు మోడల్‌ను మీరే ఎంచుకోవచ్చు.
+**[డౌన్‌లోడ్](#download)** · [మాట్లాడి కొనుగోలు · 33 s](https://saadkamal.github.io/opensky/#demo) · [త్వరగా ప్రారంభించండి](#quick-start) · [Opensky, OpenAI Skydive మధ్య పోలిక](#compare)
+
+<p align="center">
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="మాట్లాడి కొనుగోలు · 33 s"></a>
+</p>
+
+**“రివ్యూలు చూపించగలవా?”** గులాబీ రంగు కెమెరా పేజీలో ఉన్న ఒకే ఒక్క రివ్యూ తెలుపు రంగు మోడల్‌దని Opensky గుర్తిస్తుంది.
+
+[కనెక్షన్, మోడల్ ఎంచుకోండి](#connections) · [మీ కంప్యూటర్‌లోనే నడపండి](#local) · [స్పందన వేగం](#latency) · [ఖర్చు](#costs) · [సోర్స్ నుంచి నిర్మించండి](#build-from-source)
 
 <a id="download"></a>
 
@@ -24,7 +34,9 @@ Opensky అనేది macOS, Windows, Linux డెస్క్‌టాప్�
 | Windows · x64 · 0.7.0 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | ఇన్‌స్టాలర్ నడపండి. ZIP అయితే ఫోల్డర్ మొత్తాన్ని బయటకు తీసి `Opensky.exe` తెరవండి. |
 | Linux · x64 · 0.7.0 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | AppImage కోసం `chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** · [డెస్క్‌టాప్ సాధనాలు](../linux.md) ఇన్‌స్టాల్ చేసి, ఆర్కైవ్‌ను విడదీసి `./opensky` నడపండి. |
 
-Mac, Windows డౌన్‌లోడ్‌లకు డిజిటల్ సంతకం ఉంది. Mac యాప్, డిస్క్ ఇమేజ్‌ను Apple నోటరైజ్ చేసింది. Omarchy / Hyprland మద్దతు ప్రయోగాత్మకం, ఒకే డిస్‌ప్లే క్రియాశీలంగా ఉండాలి. X11 కోసం `xdotool` వాడుతుంది.
+Mac, Windows డౌన్‌లోడ్‌లకు డిజిటల్ సంతకం ఉంది. Mac యాప్, డిస్క్ ఇమేజ్‌ను Apple నోటరైజ్ చేసింది. Omarchy / Hyprland వాడేటప్పుడు ఒక్క డిస్‌ప్లేను మాత్రమే ఆన్‌లో ఉంచండి. X11 కోసం `xdotool` వాడుతుంది.
+
+[GNOME / Wayland · సోర్స్ నుంచి నిర్మించండి](../linux.md#gnome-on-wayland)
 
 ## మాట్లాడి కొనుగోలు
 
@@ -40,7 +52,7 @@ JB Hi-Fiలో గులాబీ Instax Mini 13 కెమెరా వెతి
 
 ## త్వరగా ప్రారంభించండి
 
-ఖాతా లేకుండా ప్రయత్నించడానికి **Skip for now** ఎంచుకోండి. `label నమస్కారం` టైప్ చేసి <kbd>Enter</kbd> నొక్కండి. తెరపై తాత్కాలిక లేబుల్ కనిపిస్తుంది.
+ఖాతా లేకుండా ప్రయత్నించడానికి **Skip for now** ఎంచుకోండి. `label నమస్కారం` టైప్ చేసి <kbd>Enter</kbd> నొక్కండి. తెరపై తాత్కాలిక లేబుల్ కనిపిస్తుంది. డౌన్‌లోడ్ల ఫోల్డర్ తెరవడానికి `open downloads` అని టైప్ చేయండి.
 
 1. మాట్లాడటానికి లేదా తెరపై విషయాలు అడగడానికి **Connection** తెరవండి. Google AI Studio కీ ఉంటే **Gemini 4 Live** మొదటి ఎంపిక. ముందే అమర్చిన సేవ, Codexలో ChatGPT లాగిన్ కూడా గుర్తిస్తుంది. మాటల కోసం **Voice** లేదా **Live audio + video** ఉన్న మోడల్ ఎంచుకోండి.
 2. **Continue → Check all permissions** ఎంచుకోండి. Macలో **Accessibility**, **Screen Recording** అనుమతించి, కోరితే యాప్ మళ్లీ తెరవండి. Windowsలో అడ్మిన్ హక్కులతో నడిచే విండోలను నియంత్రించలేదు. Linuxలో డెస్క్‌టాప్ సాధనాలను తనిఖీ చేస్తుంది. మాటల కోసం **Microphone** అనుమతించండి.
@@ -69,6 +81,24 @@ Macలో **Settings → Permissions → Microphone → Allow** ఎంచుక�
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+
+<a id="compare"></a>
+
+## Opensky, OpenAI Skydive మధ్య పోలిక
+
+| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| --- | --- | --- |
+| డౌన్‌లోడ్ | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| కనెక్షన్, మోడల్ ఎంచుకోండి | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
+| [ఖర్చు](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+
+**ChatGPT అవసరమా?** లేదు. యాప్‌లోని కమాండ్‌లకు ఖాతా అవసరం లేదు. క్లౌడ్ సేవలకు అదనపు రుసుము ఉండవచ్చు.
+
+**ఇంటర్నెట్ లేకుండా వాయిస్ కమాండ్‌లు ఇవ్వవచ్చా?** అవును. చిత్రాలను అర్థం చేసుకునే మోడల్‌ను, Whisper బహుభాషా వెర్షన్‌ను డౌన్‌లోడ్ చేసుకోండి. రెండింటినీ మీ కంప్యూటర్‌లో నడిపి, Ollama క్లౌడ్ ఫీచర్లను ఆఫ్ చేయండి. [మీ కంప్యూటర్‌లోనే నడపండి](#local)
+
+**నేను Openskyని ఏమి అడగవచ్చు?** “మైక్ మ్యూట్ చేసే బటన్ చూపించు.”
+
+[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -172,6 +202,8 @@ Opensky ఉచితం. అంతర్నిర్మిత ఆదేశాల
 <a id="build-from-source"></a>
 
 ## సోర్స్ నుంచి నిర్మించండి
+
+Codexలో [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra)తో యాప్, పరీక్షలు, మూడు ప్లాట్‌ఫారంల ప్యాకేజీలు తయారుచేశాను.
 
 Node.js 24, npm వాడండి. Linuxలో ముందుగా [డెస్క్‌టాప్ సాధనాలు](../linux.md) ఇన్‌స్టాల్ చేయండి.
 

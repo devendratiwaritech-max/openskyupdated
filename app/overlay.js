@@ -1,5 +1,18 @@
 sky.on("clear", () => document.body.replaceChildren());
 sky.on("mark", (s) => {
+  if (s.action === "numbers") {
+    document.body.replaceChildren(
+      ...s.points.map(({ x, y }, i) => {
+        const badge = document.createElement("div");
+        badge.className = "number";
+        badge.style.left = x + "px";
+        badge.style.top = y + "px";
+        badge.textContent = String(i + 1);
+        return badge;
+      }),
+    );
+    return;
+  }
   const el = document.createElement("div");
   el.className = s.action;
   Object.assign(el.style, {
