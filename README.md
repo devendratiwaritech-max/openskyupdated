@@ -74,7 +74,7 @@ Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> or choose **Show Opensky** from the tra
 
 To skip launching Opensky by hand after signing in, turn on **Settings → Preferences → Start Opensky at login**. Opensky starts quietly in the tray, and <kbd>Ctrl</kbd> + <kbd>Space</kbd> works straight away. Starting at login doesn’t turn on the microphone or screen sharing, even if **Listen automatically on launch** is on; voice starts when you open the bar and ask. Use **×** to close settings and keep Opensky running. To exit, choose **Quit Opensky** at the bottom of **Settings → Preferences** or in the tray. It won’t come back until the next login or until you launch it yourself.
 
-To open Opensky from a fully closed state, use an OS launcher shortcut. On Windows and Mac, the Start menu or Applications folder already has Opensky; pin it or make a desktop shortcut if you want one. On Linux, see [launcher shortcuts](docs/linux.md#4-open-opensky-from-a-launcher). The Omarchy binding below runs `opensky` too.
+To open Opensky from a fully closed state, use an OS launcher shortcut. On Windows and Mac, the Start menu or Applications folder already has Opensky; pin it or make a desktop shortcut if you want one. On Linux, see [launcher shortcuts](docs/linux.md#4-open-opensky-from-a-launcher); the [Omarchy binding](docs/linux.md#3-set-up-shortcuts-on-omarchy) runs `opensky` too.
 
 > [!IMPORTANT]
 > Use **Stop** in the bar or tray to end the session. **Gemini Live and MiniCPM Live share your mic and primary screen even when you’re silent.** MiniCPM processes them locally. If you enable **Listen automatically on launch**, sharing starts as soon as you open Opensky. Close private windows and watch each action. [What leaves your computer?](SECURITY.md)
