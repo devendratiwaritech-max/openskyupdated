@@ -479,19 +479,19 @@ async function loadProvider(login = false, detect = false, refresh = false) {
   $("modelList").add(new Option(tr("Checking available models…"), ""));
   if (id === "chatgpt") checkChatSpeech();
   let list = [],
-    reason = "";
+    failure = null;
   try {
     list =
       id === "chatgpt"
         ? await sky.invoke("account", login)
         : await sky.invoke("routerModels");
   } catch (e) {
-    reason = tr(message(e));
+    failure = { detail: message(e) };
   }
   if (ticket !== generation) return;
   if (id === "chatgpt") {
     $("chooseSetup").disabled = false;
-    if (!list.length && detect) {
+    if (!list.length && detect && !failure) {
       $("provider").value = prefs.fallbackProvider;
       const loading = loadProvider();
       $("fallback").hidden = false;
@@ -501,9 +501,17 @@ async function loadProvider(login = false, detect = false, refresh = false) {
       await loading;
       return;
     }
-    $("account").textContent = list.length
-      ? tr("Connected to ChatGPT")
-      : reason || tr("Sign in to load your models.");
+    $("account").textContent = failure
+      ? failure.detail
+        ? tr("Couldn’t connect to ChatGPT: {detail}", {
+            detail: tr(failure.detail),
+          })
+        : tr("Couldn’t connect to ChatGPT. Try again.")
+      : list.length
+        ? tr("Connected to ChatGPT")
+        : tr("Sign in to load your models.");
+    $("login").textContent = failure ? tr("Retry") : tr("Sign in ↗");
+    $("login").onclick = () => loadProvider(!failure);
     $("login").hidden = !!list.length;
     if (!list.length) {
       $("modelList").replaceChildren(new Option(tr("No available models"), ""));
@@ -522,7 +530,6 @@ $("rescan").onclick = () =>
   chatWhisper() ? checkChatSpeech() : loadProvider(false, false, true);
 $("localGuide").onclick = () =>
   sky.invoke("localGuide").catch((e) => warning(message(e)));
-$("login").onclick = () => loadProvider(true);
 $("getKey").onclick = () =>
   sky.invoke("getKey", selected()).catch((e) => warning(message(e)));
 $("provider").onchange = () => loadProvider();

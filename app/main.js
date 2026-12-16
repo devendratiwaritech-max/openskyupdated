@@ -96,8 +96,12 @@ async function account(login) {
   auth?.close("Sign-in cancelled.");
   const client = (auth = new Server());
   try {
-    const list = async () =>
-      codexModels((await client.request("model/list")).data);
+    const list = async () => {
+      const models = codexModels((await client.request("model/list")).data);
+      // An empty catalog is not evidence that the account is signed out.
+      if (!models.length) throw Error("No available models");
+      return models;
+    };
     if (await client.account()) return await list();
     if (!login) return [];
     const { authUrl, loginId } = await client.request("account/login/start", {
