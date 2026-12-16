@@ -75,6 +75,7 @@ const { permissions, requestMicrophone } = require("./permissions");
 const { compact, BarBounds } = require("./bar-bounds");
 const { Visibility, watchActiveWindow } = require("./visibility");
 const { Guard, needsReview } = require("./controls/guard");
+const { restoreWindowsFocus } = require("./controls/windows-focus");
 const { Numbers, numberCommand } = require("./controls/numbers");
 const { platformAccess } = require("./controls/platform");
 const { pointTarget } = require("./controls/map");
@@ -1180,19 +1181,16 @@ ipcMain.handle("voice", async (_, automatic = false) => {
   // Windows can leave the bar focused after blur and SetForegroundWindow.
   // Yield once before listening; a later refocus must still interrupt the turn.
   if (
-    process.platform === "win32" &&
-    !bar.isDestroyed() &&
-    bar.isVisible() &&
-    bar.isFocused()
-  ) {
-    bar.hide();
-    if (requested !== epoch || bar.isDestroyed()) return;
-    bar.showInactive();
-    if (!target || bar.isFocused() || driver.active() !== target) {
-      stop(tr("Paused · Focus the intended window and try voice again."));
-      return;
-    }
-  }
+    !(await restoreWindowsFocus({
+      bar,
+      target,
+      driver,
+      cancelled: () => requested !== epoch,
+      stop,
+      tr,
+    }))
+  )
+    return;
   voice = true;
   ui("busy", false);
   tray.setToolTip(listeningTip());
