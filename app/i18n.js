@@ -303,6 +303,11 @@ const korean = {
   "No usable ChatGPT session detected. Enter a key above or select ChatGPT to sign in.":
     "사용 가능한 ChatGPT 세션을 찾지 못했습니다. 위에 키를 입력하거나 ChatGPT를 선택하여 로그인하세요.",
   "Connected to ChatGPT": "ChatGPT 연결됨",
+  Retry: "재시도",
+  "Couldn’t connect to ChatGPT: {detail}":
+    "ChatGPT에 연결할 수 없습니다: {detail}",
+  "Couldn’t connect to ChatGPT. Try again.":
+    "ChatGPT에 연결할 수 없습니다. 다시 시도하세요.",
   "Sign in to load your models.": "모델을 불러오려면 로그인하세요.",
   "No available models": "사용 가능한 모델 없음",
   "Could not load the OpenRouter catalog. Showing the default model.":
@@ -684,6 +689,9 @@ const simplifiedChinese = {
   "No usable ChatGPT session detected. Enter a key above or select ChatGPT to sign in.":
     "未找到可用的 ChatGPT 会话。请在上方输入密钥或选择 ChatGPT 登录。",
   "Connected to ChatGPT": "已连接到 ChatGPT",
+  Retry: "重试",
+  "Couldn’t connect to ChatGPT: {detail}": "无法连接 ChatGPT：{detail}",
+  "Couldn’t connect to ChatGPT. Try again.": "无法连接 ChatGPT。请重试。",
   "Sign in to load your models.": "登录后即可加载模型。",
   "No available models": "没有可用模型",
   "Could not load the OpenRouter catalog. Showing the default model.":
@@ -1162,6 +1170,9 @@ const traditionalChinese = {
   "No usable ChatGPT session detected. Enter a key above or select ChatGPT to sign in.":
     "找不到可用的 ChatGPT 工作階段。請在上方輸入金鑰或選擇 ChatGPT 登入。",
   "Connected to ChatGPT": "已連線至 ChatGPT",
+  Retry: "重試",
+  "Couldn’t connect to ChatGPT: {detail}": "無法連線至 ChatGPT：{detail}",
+  "Couldn’t connect to ChatGPT. Try again.": "無法連線至 ChatGPT。請重試。",
   "Sign in to load your models.": "登入後即可載入模型。",
   "No available models": "沒有可用模型",
   "Could not load the OpenRouter catalog. Showing the default model.":
