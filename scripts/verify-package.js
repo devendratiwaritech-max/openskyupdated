@@ -3,6 +3,7 @@ const { existsSync } = require("node:fs");
 const { join } = require("node:path");
 const { verifySources } = require("./verify-sources");
 const { files: speechFiles } = require("../app/whisper");
+const { program: modelServer } = require("../app/on-device");
 module.exports = async ({
   appOutDir,
   electronPlatformName,
@@ -48,6 +49,13 @@ module.exports = async ({
     "/app/controls/review-preload.js",
     "/app/controls/review.html",
     "/app/controls/review.css",
+    "/app/setup.html",
+    "/app/setup-preload.js",
+    "/app/helper.html",
+    "/app/coach.html",
+    "/app/menu.html",
+    "/app/menu-preload.js",
+    "/app/tokens.css",
     "/app/controls/mac.js",
     "/app/controls/linux.js",
     "/app/controls/windows.js",
@@ -75,6 +83,14 @@ module.exports = async ({
           ". Run npm run whisper on the target platform before packaging.",
       );
   }
+  // People download the private model later, but never the program that runs it.
+  for (const file of [modelServer(electronPlatformName), "LICENSE"])
+    if (!existsSync(join(root, "llama", file)))
+      throw Error(
+        "Missing local model component " +
+          file +
+          ". Run npm run servers on the target platform before packaging.",
+      );
   const name = "koffi-" + electronPlatformName + "-" + cpu;
   if (
     !existsSync(

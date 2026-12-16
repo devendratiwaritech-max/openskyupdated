@@ -27,9 +27,9 @@ function freePort() {
   });
 }
 
-// Runs the packaged speech server for as long as Opensky is open. It starts on
-// first use, and a later request restarts it if it has stopped.
-class WhisperServer {
+// Runs a packaged server for as long as Opensky is open. It starts on first
+// use, and a later request restarts it if it has stopped.
+class PackagedServer {
   constructor(
     dir,
     {
@@ -43,12 +43,11 @@ class WhisperServer {
     Object.assign(this, { dir, platform, spawn, request, timeout });
     this.programs = list;
   }
-  available() {
-    return files(this.platform).every((name) =>
-      existsSync(join(this.dir, name)),
-    );
+  // The folder it runs in.
+  folder() {
+    return this.dir;
   }
-  // Resolves to the address of a server that has already transcribed a clip.
+  // Resolves to the address of a server that has already proved it works.
   start() {
     if (this.closed) return Promise.reject(Error("Opensky is closing."));
     if (this.url) return Promise.resolve(this.url);
@@ -77,21 +76,12 @@ class WhisperServer {
     // Web pages can send requests to a local port, so the path is a secret.
     const path = "/" + randomBytes(16).toString("hex");
     const url = "http://127.0.0.1:" + port + path;
-    // Use a relative model path. The server can't open one that contains
-    // characters outside the Windows code page, like some account names.
-    const child = this.spawn(
-      join(this.dir, program),
-      ["--host", "127.0.0.1", "--port", String(port)].concat(
-        ["--request-path", path],
-        ["--model", model],
-      ),
-      {
-        cwd: this.dir,
-        windowsHide: true,
-        // The server exits when this pipe closes, even if Opensky crashes.
-        stdio: ["pipe", "ignore", "ignore"],
-      },
-    );
+    const child = this.spawn(join(this.dir, program), this.args(port, path), {
+      cwd: this.folder(),
+      windowsHide: true,
+      // The server exits when this pipe closes, even if Opensky crashes.
+      stdio: ["pipe", "ignore", "ignore"],
+    });
     this.child = child;
     const controller = new AbortController();
     const exited = new Promise((_, reject) => {
@@ -103,7 +93,9 @@ class WhisperServer {
       child.once("error", end);
       child.once("exit", (code) =>
         end(
-          Object.assign(Error("Whisper exited with " + code + "."), { code }),
+          Object.assign(Error(program + " exited with " + code + "."), {
+            code,
+          }),
         ),
       );
     });
@@ -117,7 +109,7 @@ class WhisperServer {
       if (this.child === child) this.child = null;
       throw error;
     }
-    if (this.child !== child) throw Error("Whisper stopped.");
+    if (this.child !== child) throw Error("The server stopped.");
     return (this.url = url);
   }
   async check(url, stopped) {
@@ -134,6 +126,32 @@ class WhisperServer {
         signal.throwIfAborted(),
       );
     }
+    await this.warm(url, options);
+  }
+  close() {
+    this.closed = true;
+    this.url = null;
+    this.child?.stdin?.end();
+    this.child?.kill();
+    this.child = null;
+  }
+}
+
+class WhisperServer extends PackagedServer {
+  available() {
+    return files(this.platform).every((name) =>
+      existsSync(join(this.dir, name)),
+    );
+  }
+  args(port, path) {
+    // Use a relative model path. The server can't open one that contains
+    // characters outside the Windows code page, like some account names.
+    return [
+      ["--host", "127.0.0.1", "--port", String(port)],
+      ["--request-path", path, "--model", model],
+    ].flat();
+  }
+  async warm(url, options) {
     // Transcribe silence once. This loads the graphics code on a Mac and finds
     // an unsupported processor on Windows before anyone speaks.
     const form = new FormData();
@@ -152,12 +170,5 @@ class WhisperServer {
     if (!res.ok) throw Error("Whisper returned " + res.status + ".");
     await res.arrayBuffer();
   }
-  close() {
-    this.closed = true;
-    this.url = null;
-    this.child?.stdin?.end();
-    this.child?.kill();
-    this.child = null;
-  }
 }
-module.exports = { WhisperServer, files, programs, model };
+module.exports = { PackagedServer, WhisperServer, files, programs, model };

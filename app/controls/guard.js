@@ -1,5 +1,6 @@
 const { setTimeout: wait } = require("node:timers/promises");
 const { controlMap, hints, hit, pointTarget, findLabel } = require("./map");
+const { cost, needsHand } = require("./cost");
 
 const uncertain =
   "No visible change. Inspect the next image. Do not repeat this input or assume it worked.";
@@ -60,6 +61,7 @@ class Guard {
     showLabel,
     delay = wait,
     reviewMode = () => "all",
+    front = () => null,
   }) {
     Object.assign(this, {
       access,
@@ -70,15 +72,18 @@ class Guard {
       showLabel,
       delay,
       reviewMode,
+      front,
     });
     this.reset();
   }
-  asks(step, item) {
+  asks(step, item, kind) {
     // A numbered selection is chosen locally from a badge, so it always gets
     // the preview and one-time approval promised in SECURITY.md.
     if (item?.number != null) return true;
     const mode = this.reviewMode();
     if (mode === "never") return false;
+    // Ask when a mistake would pay, send, delete, move or record something.
+    if (mode === "matters") return !!kind;
     if (mode === "clicks") return step.action.includes("click");
     return true;
   }
@@ -93,6 +98,19 @@ class Guard {
   }
   get signal() {
     return this.controller.signal;
+  }
+  // Remember what Opensky typed, so “Send” can show the exact words.
+  wrote(text) {
+    this.typed = { app: this.front()?.id, text, at: performance.now() };
+  }
+  written(app) {
+    const last = this.typed;
+    return last &&
+      app &&
+      last.app === app.id &&
+      performance.now() - last.at < 3e5
+      ? last.text
+      : "";
   }
   map() {
     const bounds = this.bounds();
@@ -174,13 +192,26 @@ class Guard {
     if (!frame) stale();
     // A saved sequence can outlive the connection for which someone
     // reduced model prompts. Always review its sensitive steps.
-    if (review && (requireReview || this.asks(step, item))) {
-      if (!(await this.approve({ step, item, frame, signal })))
-        throw Error("Action cancelled");
+    const app = review ? this.front() : null;
+    const kind = review ? cost(step, { item, app }) : null;
+    if (review && (requireReview || this.asks(step, item, kind))) {
+      const proposal = {
+        step,
+        item,
+        frame,
+        signal,
+        kind,
+        app,
+        words: this.written(app),
+        hand: needsHand(step, kind, item),
+      };
+      if (!(await this.approve(proposal))) throw Error("Action cancelled");
       signal.throwIfAborted();
       await this.delay(85);
       signal.throwIfAborted();
       await check(true);
+      // The question was about this app. Never answer it in another one.
+      if (app && this.front()?.id !== app.id) stale();
     }
     // A target must still look as it did in the proposal after confirmation.
     // This also protects unlabelled controls and apps with no accessibility API.

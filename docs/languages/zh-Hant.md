@@ -117,8 +117,8 @@ Mac 與 Windows 下載檔均已簽署，Apple 也已對 Mac 應用程式及磁�
 | Gemini Live · OpenRouter | `google/gemini-3.8-live` · realtime alpha | [OpenRouter](https://openrouter.ai/settings/keys) |
 | OpenAI API · Realtime | 預設 `gpt-realtime-2.1`，短指令也可試試 mini。開口時傳送一張截圖，停頓時若畫面有變，再傳送一張。費用與 ChatGPT 分開計算。 | [OpenAI API](https://platform.openai.com/api-keys) |
 | DeepSeek API | 預設使用 `deepseek-flash`，並關閉思考模式。可選擇支援影像輸入的模型。 | [DeepSeek API 金鑰](https://platform.deepseek.com/api_keys) |
-| Vercel AI Gateway | 傳送文字及必要的螢幕畫面。預設為單價較高的 `google/gemini-4-neon-fast`，可選擇支援影像與工具呼叫的模型或自訂 `provider/model`。Whisper 在本機轉錄語音，Vercel 和模型供應商會收到轉錄文字及畫面。 | [AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) |
-| OpenRouter API | 有提供時預設使用 `google/gemini-4-neon`。請選支援影像與工具呼叫的模型。語音要有 **Voice** 標記。 | [OpenRouter](https://openrouter.ai/settings/keys) · [Models](https://openrouter.ai/models) |
+| Vercel AI Gateway | 傳送文字及必要的螢幕畫面。預設為單價較高的 `openai/gpt-6.1-terra`，可選擇支援影像與工具呼叫的模型或自訂 `provider/model`。Whisper 在本機轉錄語音，Vercel 和模型供應商會收到轉錄文字及畫面。 | [AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) |
+| OpenRouter API | 有提供時預設使用 `openai/gpt-6.1-terra`。請選支援影像與工具呼叫的模型。語音要有 **Voice** 標記。 | [OpenRouter](https://openrouter.ai/settings/keys) · [Models](https://openrouter.ai/models) |
 | TrustedRouter API | 預設使用 `anthropic/claude-haiku-5.5`。可選擇支援影像輸入與工具呼叫的模型，或輸入模型 ID。 | [TrustedRouter 金鑰](https://trustedrouter.com/console/api-keys) |
 | [OpenAI-compatible API](../screenshots/custom.png) · 0.7.0 | 連接自己的 Chat Completions 伺服器。請選擇支援影像輸入與工具呼叫的模型。 | [伺服器會收到哪些資料](../../SECURITY.md#custom-gateways) |
 | Ollama | `qwen3-vl:2b-instruct` · Whisper | [Ollama](../local.md#ollama) |

@@ -189,21 +189,15 @@ test("an incomplete installation falls back to a separate server", () => {
   }
 });
 
-test("packaged voice text is translated and never asks people to start Whisper", () => {
+test("voice problems never ask people to start a server", () => {
   const { translate } = require("../app/i18n");
-  const source = fs.readFileSync(
-    path.join(__dirname, "../app/setup.js"),
-    "utf8",
-  );
-  const block = source.match(/const speechText = (\{[\s\S]*?\n\});/)[1];
-  const text = Function("return " + block)();
-  for (const [packaged] of [
-    ...Object.values(text),
-    ["Voice couldn’t start. Try again, or reopen Opensky. You can still type."],
-    ["Voice stopped unexpectedly. Try again."],
+  for (const text of [
+    "Voice couldn’t start. Try again, or reopen Opensky. You can still type.",
+    "Voice couldn’t start. You can skip this and type, then try again later.",
+    "Voice stopped unexpectedly. Try again.",
   ]) {
-    assert.doesNotMatch(packaged, /whisper|server/i);
+    assert.doesNotMatch(text, /whisper|server/i);
     for (const locale of ["ko", "zh-Hans", "zh-Hant"])
-      assert.notEqual(translate(locale, packaged), packaged, locale);
+      assert.notEqual(translate(locale, text), text, locale);
   }
 });

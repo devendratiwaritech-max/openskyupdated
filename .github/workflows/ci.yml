@@ -62,3 +62,4 @@ jobs:
             Windows) folder=(dist/win-unpacked/resources/whisper) ;;
           esac
           npm run test:whisper -- "${folder[0]}"
+          npm run test:llama -- "$(dirname "${folder[0]}")/llama"

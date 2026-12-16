@@ -1,3 +1,16 @@
+const isLoopback = (host) => ["localhost", "127.0.0.1", "[::1]"].includes(host);
+// Addresses that only exist inside a home or office network. Names ending in
+// .local are answered by a device on the same network, never by public DNS.
+function isPrivateHost(host) {
+  const ip = /^(\d+)\.(\d+)\.\d+\.\d+$/.exec(host);
+  if (ip) {
+    const [a, b] = [Number(ip[1]), Number(ip[2])];
+    return (
+      a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168)
+    );
+  }
+  return /^\[(?:f[cd]|fe[89ab])/.test(host) || /^[a-z0-9-]+\.local$/.test(host);
+}
 // Use the same URL for the settings preview, credential lookup and requests.
 function normalizeBaseUrl(value) {
   const input = typeof value === "string" ? value.trim() : "";
@@ -14,10 +27,11 @@ function normalizeBaseUrl(value) {
     );
   if (
     url.protocol === "http:" &&
-    !["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)
+    !isLoopback(url.hostname) &&
+    !isPrivateHost(url.hostname)
   )
     throw Error(
-      "Use HTTPS for remote gateways. HTTP is only allowed on this computer.",
+      "Use an address that starts with https://. Without it, only servers on your own network are allowed.",
     );
 
   // Accept a pasted Chat Completions URL without duplicating the route.
@@ -29,4 +43,5 @@ function normalizeBaseUrl(value) {
   return url.origin + path;
 }
 
-if (typeof module !== "undefined") module.exports = { normalizeBaseUrl };
+if (typeof module !== "undefined")
+  module.exports = { normalizeBaseUrl, isLoopback, isPrivateHost };
