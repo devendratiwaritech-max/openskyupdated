@@ -110,6 +110,9 @@ function launch(name, list = apps) {
     });
   });
 }
+// xdotool remaps a spare keycode for each character missing from the layout.
+// Without a pause the app can read the key after the next remap.
+const keyDelay = 12;
 function linux(env = process.env, exec = run) {
   if (isGnomeWayland(env)) {
     const driver = gnome();
@@ -220,13 +223,27 @@ function linux(env = process.env, exec = run) {
           [...mods, key].join("+"),
         ]);
     },
-    async type(text) {
+    keyDelay,
+    window: hypr
+      ? undefined
+      : async () => {
+          supported();
+          const id = (await exec("xdotool", ["getactivewindow"]))
+            .toString()
+            .trim();
+          if (!/^\d+$/.test(id)) throw Error("Cannot read the active window.");
+          return id;
+        },
+    async type(text, signal) {
       supported();
       if (hypr) await exec("wtype", ["-"], text);
-      // xdotool remaps a spare keycode for each character missing from the
-      // layout. Without a pause the app can read the key after the next remap.
       else
-        await exec("xdotool", ["type", "--delay", "12", "--file", "-"], text);
+        await exec(
+          "xdotool",
+          ["type", "--delay", String(keyDelay), "--file", "-"],
+          text,
+          signal,
+        );
     },
   };
 }

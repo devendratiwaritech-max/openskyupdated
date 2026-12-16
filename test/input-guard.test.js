@@ -7,6 +7,7 @@ const {
   alignWindowsPointer,
   windowsTyping,
   typeWindowsText,
+  typeX11Text,
   waitForApprovalRelease,
   waitForEnterRelease,
 } = require("../app/input-guard");
@@ -86,6 +87,83 @@ test("Windows never sends the rest of a string to another window", async () => {
     typeWindowsText("abc", missing, () => {}, assert.fail),
     /target changed/,
   );
+});
+
+function x11(options = {}) {
+  const events = [];
+  const controller = new AbortController();
+  let windows = options.windows ?? ["1"];
+  const driver = {
+    keyDelay: 12,
+    window: async () => {
+      const next = windows.length > 1 ? windows.shift() : windows[0];
+      if (next instanceof Error) throw next;
+      return next;
+    },
+    type: options.type ?? (async (chunk) => events.push(chunk)),
+  };
+  const run = (text) =>
+    typeX11Text(text, driver, {
+      check: async () => events.push("check"),
+      signal: controller.signal,
+      credit: (ms) => events.push(ms),
+      delay: async (ms) => events.push("delay " + ms),
+    });
+  return { events, controller, driver, run };
+}
+
+test("X11 types 60-character chunks to the bound window and credits completed pacing", async () => {
+  const { events, run } = x11();
+  const text = "é".repeat(60) + "中";
+  await run(text);
+  assert.deepEqual(events, [
+    "check",
+    "é".repeat(60),
+    60 * 12 + 12,
+    "delay 12",
+    "check",
+    "中",
+    12 + 12,
+    "delay 12",
+  ]);
+});
+
+test("X11 never types the next chunk into another or unreadable window", async () => {
+  for (const next of ["2", Error("gone")]) {
+    const { events, run } = x11({ windows: ["1", "1", next] });
+    await assert.rejects(run("x".repeat(61)), /target changed/);
+    assert.deepEqual(events, [
+      "check",
+      "x".repeat(60),
+      732,
+      "delay 12",
+      "check",
+    ]);
+  }
+  const { events, run } = x11({ windows: [Error("no window")] });
+  await assert.rejects(run("abc"), /target changed/);
+  assert.deepEqual(events, ["check"]);
+});
+
+test("Stop ends an in-flight X11 chunk at once and starts no other", async () => {
+  const calls = [];
+  const { events, controller, run } = x11({
+    type: (chunk, signal) => {
+      calls.push([chunk, signal]);
+      return new Promise((_, reject) =>
+        signal.addEventListener("abort", () => reject(signal.reason)),
+      );
+    },
+  });
+  const typing = run("x".repeat(120));
+  await new Promise(setImmediate);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0][1], controller.signal);
+  controller.abort();
+  await assert.rejects(typing, { name: "AbortError" });
+  await new Promise(setImmediate);
+  assert.equal(calls.length, 1);
+  assert.deepEqual(events, ["check"]);
 });
 
 function keySamples(waitForRelease, samples, { interruptAt, stopAt } = {}) {
