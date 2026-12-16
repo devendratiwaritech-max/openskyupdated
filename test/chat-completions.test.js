@@ -101,7 +101,7 @@ test("model waits discard ordinary microphone blocks and review keeps listening"
   const gate = client.beginReview();
   client.audio(clip);
   assert.equal(pushed, 2);
-  client.watchReviewPending({ result: Promise.resolve("取消") });
+  client.watchReviewPending(client.review, { result: Promise.resolve("取消") });
   await new Promise((resolve) => setImmediate(resolve));
   assert.equal(gate.cancelled(), true);
   gate.end();
@@ -208,19 +208,27 @@ test("a clicked control with no visible change is not clicked repeatedly", async
 });
 
 test("stale targets end the turn quietly while API failures still report", async () => {
-  const errors = [],
-    answers = [];
-  const stale = makeClient(
-    async () => toolResponse('{"steps":[{"action":"click","x":10,"y":10}]}'),
-    errors,
-  );
-  stale.done = (text) => answers.push(text);
-  stale.act = async () => {
-    throw Error("Paused · The target changed. Ask again.");
-  };
-  await stale.ask("Click it");
-  assert.deepEqual(answers, [""]);
-  assert.deepEqual(errors, []);
+  for (const activeVoice of [false, true]) {
+    const errors = [],
+      answers = [];
+    const stale = makeClient(
+      async () => toolResponse('{"steps":[{"action":"click","x":10,"y":10}]}'),
+      errors,
+    );
+    stale.activeVoice = () => activeVoice;
+    stale.done = (text) => answers.push(text);
+    stale.act = async () => {
+      throw Error("Paused · The target changed. Ask again.");
+    };
+    await stale.ask("Click it");
+    if (activeVoice) {
+      assert.deepEqual(answers, [""]);
+      assert.deepEqual(errors, []);
+    } else {
+      assert.deepEqual(answers, []);
+      assert.deepEqual(errors, ["Paused · The target changed. Ask again."]);
+    }
+  }
 });
 
 test("a truncated JSON tool reply cannot dispatch actions or capture a follow-up frame", async () => {

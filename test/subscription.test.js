@@ -142,6 +142,23 @@ test("a delayed model reply after user takeover cannot execute input", async () 
   assert.equal(reply.result.success, false);
   assert(bot.server.messages.length > sent);
 });
+
+test("quiet recovery is limited to an active desktop voice session", async () => {
+  const reason = "Paused · The target changed. Ask again.";
+  const typed = client();
+  typed.bot.activeVoice = () => false;
+  typed.bot.recover(reason);
+  assert.deepEqual(typed.events, [reason]);
+  assert.equal(typed.bot.closed, true);
+
+  const voice = client();
+  voice.bot.activeVoice = () => true;
+  voice.bot.hold = true;
+  voice.bot.recover(reason);
+  assert.deepEqual(voice.events, [""]);
+  assert(!voice.bot.closed);
+  assert.equal(voice.bot.hold, false);
+});
 test("ChatGPT pairs each hint with its own image and preserves the tool result", async () => {
   const frames = ["before", "after"];
   const { bot } = client(Mock, {

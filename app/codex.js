@@ -195,7 +195,7 @@ class Subscription {
       },
       (url, pending) => {
         if (this.reviewing) {
-          this.reviewTranscript(url, pending);
+          this.reviewTranscript(this.review, url, pending);
           return;
         }
         const g = this.generation;
@@ -269,69 +269,80 @@ class Subscription {
     if (this.reviewing) {
       this.speech.push(bytes);
       const pending = this.speech.pending;
-      if (pending) this.watchReviewPending(pending);
+      if (pending) this.watchReviewPending(this.review, pending);
     } else if (!this.hold) this.speech.push(bytes);
   }
   beginReview() {
     // Voice cancellation is only available when this session actually owns a
     // local recognizer (for example, not system dictation or no key configured).
     if (typeof this.speech.recognize !== "function") return null;
+    const review = {
+      id: Symbol("review"),
+      cancelled: false,
+      controller: new AbortController(),
+      jobs: 0,
+      active: true,
+    };
+    this.review = review;
     this.reviewing = true;
-    this.reviewCancelled = false;
-    this.reviewController = new AbortController();
-    this.reviewJobs = 0;
     this.speech.earlyQuiet = 1;
     this.speech.reset();
     return {
-      cancelled: () => this.reviewCancelled === true,
+      cancelled: () => review.active && review.cancelled === true,
       speaking: () =>
-        this.speech.active || !!this.speech.pending || this.reviewJobs > 0,
-      end: () => this.endReview(),
+        review.active &&
+        (this.speech.active || !!this.speech.pending || review.jobs > 0),
+      end: () => this.endReview(review),
     };
   }
-  endReview() {
-    if (!this.reviewing) return;
+  endReview(review = this.review) {
+    if (!review || this.review !== review) return;
+    review.active = false;
+    this.review = null;
     this.reviewing = false;
-    this.reviewCancelled = false;
-    this.reviewController?.abort();
-    this.reviewController = null;
-    this.reviewJobs = 0;
+    review.controller.abort();
     this.speech.earlyQuiet = this.speech.pauseBlocks - 7;
     this.speech.reset();
   }
-  watchReviewPending(pending) {
-    if (pending.reviewTracked) return;
-    pending.reviewTracked = true;
-    this.reviewJobs++;
+  watchReviewPending(review, pending) {
+    if (!review?.active || this.review !== review || pending.reviewTracked)
+      return;
+    pending.reviewTracked = review.id;
+    review.jobs++;
     pending.result.then((text) => {
-      this.reviewHeard(text);
-      this.reviewJobs = Math.max(0, this.reviewJobs - 1);
+      // A result that belongs to closed review A must not touch review B.
+      if (this.review !== review || !review.active) return;
+      this.reviewHeard(review, text);
+      review.jobs = Math.max(0, review.jobs - 1);
     });
   }
-  reviewHeard(text) {
+  reviewHeard(review, text) {
     if (
-      this.reviewing &&
+      review?.active &&
+      this.review === review &&
       text &&
       /(?:取消|停止|停下|撤销|算了|不要(?:点|执行|继续)?|别(?:点|执行|继续|动)|cancel|stop|abort|never\s*mind)/i.test(
         text,
       )
     )
-      this.reviewCancelled = true;
+      review.cancelled = true;
   }
-  async reviewTranscript(audio, pending) {
-    this.reviewJobs++;
-    if (pending) this.watchReviewPending(pending);
+  async reviewTranscript(review, audio, pending) {
+    if (!review?.active || this.review !== review) return;
+    review.jobs++;
+    if (pending) this.watchReviewPending(review, pending);
     try {
       const text = await this.speech.transcript(
         audio,
-        this.reviewController.signal,
+        review.controller.signal,
         pending,
       );
-      this.reviewHeard(text);
+      this.reviewHeard(review, text);
     } catch {
       // Closing the review or discarding a clip is expected during speech.
     } finally {
-      this.reviewJobs = Math.max(0, this.reviewJobs - 1);
+      if (this.review === review && review.active)
+        review.jobs = Math.max(0, review.jobs - 1);
     }
   }
   async ask(text, audio, pending) {
@@ -565,7 +576,11 @@ class Subscription {
   // tear down the voice session. Reset the guard and wait for the next request.
   recover(message) {
     if (this.closed) return;
+    // Quiet recovery is only for a live desktop voice session. A typed
+    // request, headless CLI run or other non-voice caller must receive a
+    // visible error so paused/refused work exits with a failure status.
     if (
+      this.activeVoice?.() !== true ||
       !/^(?:Paused|Action cancelled|Cancelled|Unsupported (?:shortcut|action|app)|Record 1–15 seconds|Pointer outside|No current screen|Windows blocked input)/i.test(
         String(message || ""),
       )

@@ -984,6 +984,7 @@ function connect() {
     prepare,
     tr,
     provider: mode,
+    activeVoice: () => voice === true,
     model: modelSettings(config, providerEnv)[mode],
     ...(mode === "custom" ? { baseUrl: config.customBaseUrl } : {}),
     speed: config.speed,

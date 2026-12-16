@@ -175,6 +175,10 @@ function approve(
       voiceTimer;
     const finish = (answer = false) => {
       if (pending !== panel) return;
+      // Recognized cancellation is final for this prompt. Both Allow paths
+      // (button and keyboard shortcut) reach this shared decision point, so a
+      // click cannot win a race against a cancellation awaiting the next tick.
+      if (answer === true && voice && cancelled?.()) answer = false;
       pending = null;
       clearTimeout(timer);
       clearInterval(voiceTimer);
