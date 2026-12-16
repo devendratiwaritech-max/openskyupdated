@@ -79,7 +79,13 @@ function loadBar(options = {}) {
       return elements.get(id);
     },
     querySelector: () => element("main"),
-    createElement: (tag) => element(tag, { muted: false }),
+    createElement: (tag) =>
+      element(tag, {
+        muted: false,
+        play: async () => {},
+        getContext: () => ({ drawImage() {} }),
+        toDataURL: () => "data:",
+      }),
     onkeydown: null,
   };
   const stream = {
@@ -114,13 +120,13 @@ function loadBar(options = {}) {
     navigator: {
       mediaDevices: {
         getUserMedia: options.getUserMedia || (async () => stream),
-        getDisplayMedia: async () => stream,
+        getDisplayMedia: options.getDisplayMedia || (async () => stream),
       },
     },
     AudioContext,
     AudioWorkletNode,
     sky: {
-      send: (name, data) => sent.push([name, data]),
+      send: (...args) => sent.push(args),
       invoke:
         options.invoke ||
         (async (name) =>
@@ -410,4 +416,21 @@ test("a second press while voice connects opens no extra microphone", async () =
   assert.deepEqual(sent, []);
   await ui("reset");
   assert.equal(stopped, 1);
+});
+
+test("a failed screen open is not reused by the next frame request", async () => {
+  let calls = 0;
+  const { sent, ui } = loadBar({
+    getDisplayMedia: async () => {
+      calls++;
+      if (calls === 1) throw Error("Could not start video source");
+      return { getTracks: () => [], getVideoTracks: () => [{}] };
+    },
+  });
+  await ui("media", { id: 1, kind: "frame" });
+  await ui("cancel");
+  await ui("media", { id: 2, kind: "frame" });
+  assert.equal(calls, 2);
+  assert.equal(sent[0][3], "Could not start video source");
+  assert.equal(sent[1][3], undefined);
 });

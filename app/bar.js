@@ -282,7 +282,7 @@ document.onkeydown = (e) => {
 function capture() {
   if (opening) return opening;
   const v = displayVersion;
-  opening = (async () => {
+  const attempt = (async () => {
     const s = await navigator.mediaDevices.getDisplayMedia({
       video: { frameRate: 24 },
       audio: false,
@@ -298,7 +298,12 @@ function capture() {
     video.srcObject = s;
     await video.play();
   })();
-  return opening;
+  opening = attempt;
+  // A failed open must not be reused by later requests.
+  attempt.catch(() => {
+    if (opening === attempt) opening = null;
+  });
+  return attempt;
 }
 const frameCanvas = document.createElement("canvas");
 async function media(kind, arg, fresh = false) {
