@@ -320,14 +320,21 @@
             <select id="reviewMode" aria-describedby="reviewHint">
               <option value="all">Ask for sensitive actions</option>
               <option value="clicks">Ask for clicks only</option>
+              <option value="timed">
+                Ask, then run after 1 second unless I cancel
+              </option>
               <option value="never">Never ask</option>
             </select>
           </label>
           <p id="reviewHint">
             “Ask for clicks only” and “Never ask” let the model type, use
             keyboard shortcuts, record your screen and replace your clipboard
-            without asking. “Never ask” also allows clicks. Numbered selections
-            always require approval.
+            without asking. “Never ask” also allows clicks. “Ask, then run after
+            1 second” auto-runs only during an active local-Whisper voice
+            session, and only if you have not cancelled by voice. Typed
+            requests, other connections, numbered selections and saved workflows
+            keep the explicit prompt. Numbered selections always require
+            approval.
           </p>
           <label for="preferences">Custom instructions</label>
           <textarea

@@ -175,7 +175,8 @@ class Guard {
     // A saved sequence can outlive the connection for which someone
     // reduced model prompts. Always review its sensitive steps.
     if (review && (requireReview || this.asks(step, item))) {
-      if (!(await this.approve({ step, item, frame, signal })))
+      const explicitReview = requireReview || item?.number != null;
+      if (!(await this.approve({ step, item, frame, signal, explicitReview })))
         throw Error("Action cancelled");
       signal.throwIfAborted();
       await this.delay(85);

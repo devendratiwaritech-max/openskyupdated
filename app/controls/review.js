@@ -6,6 +6,7 @@ const {
   screen,
   nativeImage,
 } = require("electron");
+const { TimedApproval } = require("./timed-approval");
 
 // Compare the same patch of the proposed and current view. This catches a
 // moving target even when the app offers no usable accessibility metadata.
@@ -63,7 +64,17 @@ const shortcut = "CommandOrControl+Shift+Enter";
 function approve(
   { step, item, frame, signal },
   tr,
-  { locale = "en", display, globalKeys = true, onShortcut, onVisible } = {},
+  {
+    locale = "en",
+    display,
+    globalKeys = true,
+    auto = false,
+    cancelled,
+    speaking,
+    failed,
+    onShortcut,
+    onVisible,
+  } = {},
 ) {
   if (signal.aborted || pending) return Promise.resolve(false);
   const click = step.action.includes("click");
@@ -154,13 +165,35 @@ function approve(
           "binding",
           process.platform === "darwin" ? "⌘ ⇧ ↵" : "Ctrl + Shift + Enter",
         );
+      if (auto) {
+        panel.webContents.send(
+          "auto",
+          tr("Auto-runs in 1 second unless cancelled by voice."),
+        );
+        decision = new TimedApproval({
+          shown: Date.now(),
+          cancelled: () => cancelled?.() === true,
+          speaking: () => speaking?.() === true,
+          failed: () => failed?.() === true,
+          onExplicit: (reason) => {
+            if (pending === panel && !signal.aborted)
+              panel.webContents.send("auto", tr(reason));
+          },
+          onDecision: (allow) => {
+            if (pending === panel) finish(allow === true);
+          },
+        });
+        decision.start();
+      }
     };
     let registered = false,
-      ready = false;
+      ready = false,
+      decision;
     const finish = (answer = false) => {
       if (pending !== panel) return;
       pending = null;
       clearTimeout(timer);
+      decision?.stop();
       signal.removeEventListener("abort", cancel);
       ipcMain.off("opensky:review", respond);
       ipcMain.off("opensky:painted", painted);

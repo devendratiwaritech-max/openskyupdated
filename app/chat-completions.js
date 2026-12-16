@@ -4,6 +4,25 @@ const { readMessage } = require("./chat-stream");
 const { instructions } = require("./realtime");
 const { tool, validate, LocalCommands } = require("./commands");
 
+// Do not press the same control again when the previous attempt produced no
+// visible change. Small coordinate drift is still the same physical target.
+function repeatsIneffectiveClick(history, steps) {
+  const prior = history.slice();
+  for (const step of steps) {
+    if (!String(step?.action || "").includes("click")) continue;
+    if (!Number.isFinite(step.x) || !Number.isFinite(step.y)) continue;
+    const repeated = prior.some(
+      (old) =>
+        old.action === step.action &&
+        Math.abs(step.x - old.x) <= 12 &&
+        Math.abs(step.y - old.y) <= 12,
+    );
+    if (repeated) return true;
+    prior.push({ action: step.action, x: step.x, y: step.y });
+  }
+  return false;
+}
+
 // This check only adds a hint to the displayed answer. Some gateways leave
 // a closing tool tag and an extra brace after the JSON. Never dispatch it.
 function desktopAsText(content) {
@@ -65,18 +84,103 @@ class ChatCompletions {
     this.rate = this.constructor.rate;
     this.speech = new Speech(
       () => {
+        if (this.reviewing) return;
         this.interrupt();
         this.status("Listening…");
       },
-      (audio, pending) => this.ask(null, audio, pending),
+      (audio, pending) => {
+        if (this.reviewing) {
+          this.reviewTranscript(audio, pending);
+          return;
+        }
+        this.ask(null, audio, pending);
+      },
       this.prepare,
       this.rate,
     );
   }
   audio(data) {
-    this.speech.push(data);
+    if (this.reviewing) {
+      this.speech.push(data);
+      const pending = this.speech.pending;
+      if (pending) this.watchReviewPending(pending);
+    } else if (!this.hold) this.speech.push(data);
+  }
+  beginReview() {
+    if (typeof this.speech.recognize !== "function") return null;
+    this.reviewing = true;
+    this.reviewCancelled = false;
+    this.reviewFailed = false;
+    this.reviewController = new AbortController();
+    this.reviewJobs = 0;
+    this.speech.earlyQuiet = 1;
+    this.speech.reset();
+    return {
+      cancelled: () => this.reviewCancelled === true,
+      failed: () => this.reviewFailed === true,
+      speaking: () =>
+        this.speech.active || !!this.speech.pending || this.reviewJobs > 0,
+      end: () => this.endReview(),
+    };
+  }
+  endReview() {
+    if (!this.reviewing) return;
+    this.reviewing = false;
+    this.reviewCancelled = false;
+    this.reviewController?.abort();
+    this.reviewController = null;
+    this.reviewJobs = 0;
+    this.speech.earlyQuiet = this.speech.pauseBlocks - 7;
+    this.speech.reset();
+  }
+  watchReviewPending(pending) {
+    if (pending.reviewTracked) return;
+    pending.reviewTracked = true;
+    this.reviewJobs++;
+    pending.result.then((text) => {
+      if (this.reviewing && (pending.error || pending.timeout))
+        this.reviewFailed = true;
+      this.reviewHeard(text);
+      this.reviewJobs = Math.max(0, this.reviewJobs - 1);
+    });
+  }
+  reviewHeard(text) {
+    if (
+      this.reviewing &&
+      text &&
+      /(?:取消|停止|停下|撤销|算了|不要(?:点|执行|继续)?|别(?:点|执行|继续|动)|cancel|stop|abort|never\s*mind)/i.test(
+        text,
+      )
+    )
+      this.reviewCancelled = true;
+  }
+  async reviewTranscript(audio, pending) {
+    this.reviewJobs++;
+    if (pending) this.watchReviewPending(pending);
+    try {
+      const text = await this.speech.transcript(
+        audio,
+        this.reviewController.signal,
+        pending,
+      );
+      this.reviewHeard(text);
+    } catch {
+      if (this.reviewing && !this.reviewController?.signal.aborted)
+        this.reviewFailed = true;
+    } finally {
+      this.reviewJobs = Math.max(0, this.reviewJobs - 1);
+    }
   }
   async ask(text, audio, pending) {
+    if (this.closed) return;
+    this.hold = true;
+    try {
+      return await this.askTurn(text, audio, pending);
+    } finally {
+      this.hold = false;
+    }
+  }
+  async askTurn(text, audio, pending) {
     if (this.closed) return;
     this.turn?.abort();
     const { label } = this.constructor;
@@ -131,6 +235,7 @@ class ChatCompletions {
           }
         : { type: "text", text };
       const seen = new Set();
+      const ineffectiveClicks = [];
       for (let i = 0; i < 20; i++) {
         this.arm();
         if (!dialogue) {
@@ -236,8 +341,31 @@ class ChatCompletions {
         } catch {
           throw Error("Invalid tool arguments from " + label + ".");
         }
-        const result = await this.act(validate(parsed?.steps));
+        const steps = validate(parsed?.steps);
+        if (repeatsIneffectiveClick(ineffectiveClicks, steps)) {
+          messages.at(-1).content.splice(1);
+          messages.push(message, {
+            role: "tool",
+            tool_call_id: call.id,
+            content:
+              "Skipped repeated click: the previous attempt at this location produced no visible change. Do not click there again in this task. Inspect the latest screenshot and choose a different target, use the explicit double_click action if appropriate, or explain what is blocking the task.",
+          });
+          continue;
+        }
+        const result = await this.act(steps);
         if (turn.signal.aborted) return;
+        if (/No visible change/i.test(String(result || "")))
+          for (const step of steps)
+            if (
+              String(step?.action || "").includes("click") &&
+              Number.isFinite(step.x) &&
+              Number.isFinite(step.y)
+            )
+              ineffectiveClicks.push({
+                action: step.action,
+                x: step.x,
+                y: step.y,
+              });
         messages.at(-1).content.splice(1);
         messages.push(message, {
           role: "tool",
@@ -248,7 +376,17 @@ class ChatCompletions {
       throw Error("Paused after 20 steps.");
     } catch (e) {
       if (turn.signal.aborted) return;
-      this.fail(e?.name === "TimeoutError" ? this.failure(e) : e.message);
+      const message = String(e?.message || "");
+      if (
+        /^(?:Paused|Action cancelled|Cancelled|Unsupported (?:shortcut|action|app)|Record 1–15 seconds|Pointer outside|No current screen|Windows blocked input)/i.test(
+          message,
+        )
+      ) {
+        this.turn = null;
+        this.cancel?.();
+        this.done("");
+      } else
+        this.fail(e?.name === "TimeoutError" ? this.failure(e) : e.message);
     }
   }
   failure(error) {
@@ -260,12 +398,17 @@ class ChatCompletions {
   }
   interrupt() {
     this.turn?.abort();
+    this.turn = null;
+    this.hold = false;
+    this.endReview();
     this.speech.reset();
     this.cancel();
   }
   close() {
     this.closed = true;
     this.turn?.abort();
+    this.hold = false;
+    this.endReview();
     this.speech.reset();
     this.history = [];
   }
@@ -276,3 +419,4 @@ class ChatCompletions {
   }
 }
 module.exports = ChatCompletions;
+module.exports.repeatsIneffectiveClick = repeatsIneffectiveClick;

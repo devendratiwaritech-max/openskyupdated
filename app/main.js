@@ -212,18 +212,37 @@ const guard = new Guard({
   read: () => media("frame"),
   approve: async (proposal) => {
     let keyboard = false;
-    const allowed = await approve(proposal, tr, {
-      locale,
-      display: shared(),
-      globalKeys: !driver.gnome,
-      onVisible: (visible) => {
-        ui("review", visible);
-        visibility.review(visible);
-      },
-      onShortcut: () => {
-        keyboard = true;
-      },
-    });
+    // Timed approval is only safe while an active local recognizer can cancel
+    // it. Typed requests, non-Whisper connections, numbered selections and
+    // saved workflows keep the explicit prompt with no countdown.
+    const timed =
+      config.reviewMode === "timed" && proposal.explicitReview !== true;
+    const gate =
+      timed && voice && typeof live?.beginReview === "function"
+        ? live.beginReview()
+        : null;
+    const auto = !!gate;
+    let allowed = false;
+    try {
+      allowed = await approve(proposal, tr, {
+        locale,
+        display: shared(),
+        globalKeys: !driver.gnome,
+        auto,
+        cancelled: () => gate?.cancelled() === true,
+        speaking: () => gate?.speaking() === true,
+        failed: () => gate?.failed() === true,
+        onVisible: (visible) => {
+          ui("review", visible);
+          visibility.review(visible);
+        },
+        onShortcut: () => {
+          keyboard = true;
+        },
+      });
+    } finally {
+      gate?.end();
+    }
     if (allowed && keyboard && driver.waitForApprovalRelease) {
       const origin = screen.getCursorScreenPoint();
       const window = driver.active();
@@ -485,6 +504,17 @@ async function release() {
   }
   bar.blur();
   if (previous) driver.focus?.(previous);
+  if (process.platform === "win32") {
+    // Windows can keep reporting focus for one more event-loop turn after
+    // blur(). If returning focus to the previous app did not stick, hide and
+    // show without activation so the next poll cannot mistake our own bar for
+    // the user taking control.
+    await delay(70);
+    if (!bar.isDestroyed() && bar.isFocused()) {
+      bar.hide();
+      bar.showInactive();
+    }
+  }
 }
 function watchEscape() {
   if (!globalShortcut.isRegistered("Escape"))
@@ -579,6 +609,8 @@ function disarm() {
 }
 function arm() {
   disarm();
+  // Keep physical takeover protection active independently of microphone
+  // filtering. Ambient audio is gated at the speech boundary, not here.
   const moved = watchMovement(config.pointerMode);
   let reading = false;
   const id = (monitor = setInterval(
@@ -959,7 +991,7 @@ function connect() {
   }[mode];
   let settled;
   function prepare() {
-    if (!reviewing() && visibility.park()) {
+    if (!voice && !reviewing() && visibility.park()) {
       tray.setToolTip(voice ? listeningTip() : tr("Opensky · Working"));
       settled = delay(55);
     }
@@ -1092,7 +1124,7 @@ ipcMain.on("hide", () => {
   if (!bar.isDestroyed()) bar.hide();
 });
 ipcMain.on("audio", (_, bytes) => {
-  if (voice && !reviewing()) live?.audio(bytes);
+  if (voice && (!reviewing() || live?.reviewing === true)) live?.audio(bytes);
 });
 ipcMain.handle("voice", async (_, automatic = false) => {
   if (waylandOnly) throw Error(tr(localOnlyMessage));

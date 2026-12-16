@@ -83,6 +83,111 @@ test("malformed tool call arguments report clean errors instead of raw TypeError
   assert.match(errors[1], /Expected 1–8 actions/);
 });
 
+test("model waits discard ordinary microphone blocks and review keeps listening", async () => {
+  const client = makeClient(async () => Response.json({}), []);
+  let pushed = 0;
+  const push = client.speech.push.bind(client.speech);
+  client.speech.push = (bytes) => {
+    pushed++;
+    push(bytes);
+  };
+  const clip = Buffer.alloc(client.rate / 50);
+  client.hold = true;
+  client.audio(clip);
+  assert.equal(pushed, 0);
+  client.hold = false;
+  client.audio(clip);
+  assert.equal(pushed, 1);
+  const gate = client.beginReview();
+  client.audio(clip);
+  assert.equal(pushed, 2);
+  client.watchReviewPending({ result: Promise.resolve("取消") });
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(gate.cancelled(), true);
+  const failed = { result: Promise.resolve(undefined) };
+  failed.error = Error("Whisper unavailable");
+  client.watchReviewPending(failed);
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(gate.failed(), true);
+  gate.end();
+  assert.equal(client.reviewing, false);
+});
+
+test("clients without a local recognizer do not offer voice cancellation", () => {
+  const ChatCompletions = require("../app/chat-completions");
+  const base = new ChatCompletions("sample", { preferences: "" }, async () =>
+    Response.json({}),
+  );
+  assert.equal(base.beginReview(), null);
+  assert.notEqual(base.reviewing, true);
+});
+
+test("a clicked control with no visible change is not clicked repeatedly", async () => {
+  const errors = [],
+    actions = [],
+    answers = [];
+  let request = 0;
+  const client = makeClient(async () => {
+    request++;
+    if (request === 3)
+      return Response.json({ choices: [{ message: { content: "Stopped." } }] });
+    return Response.json({
+      choices: [
+        {
+          finish_reason: "tool_calls",
+          message: {
+            role: "assistant",
+            tool_calls: [
+              {
+                id: "call-" + request,
+                type: "function",
+                function: {
+                  name: "desktop",
+                  arguments: JSON.stringify({
+                    steps: [
+                      {
+                        action: "click",
+                        x: request === 1 ? 500 : 506,
+                        y: request === 1 ? 500 : 503,
+                      },
+                    ],
+                  }),
+                },
+              },
+            ],
+          },
+        },
+      ],
+    });
+  }, errors);
+  client.done = (text) => answers.push(text);
+  client.act = async (steps) => {
+    actions.push(steps);
+    return "No visible change. Inspect the screenshot before continuing.";
+  };
+  await client.ask("Click that button.");
+  assert.equal(request, 3);
+  assert.equal(actions.length, 1);
+  assert.deepEqual(answers, ["Stopped."]);
+  assert.deepEqual(errors, []);
+});
+
+test("stale targets end the turn quietly while API failures still report", async () => {
+  const errors = [],
+    answers = [];
+  const stale = makeClient(
+    async () => toolResponse('{"steps":[{"action":"click","x":10,"y":10}]}'),
+    errors,
+  );
+  stale.done = (text) => answers.push(text);
+  stale.act = async () => {
+    throw Error("Paused · The target changed. Ask again.");
+  };
+  await stale.ask("Click it");
+  assert.deepEqual(answers, [""]);
+  assert.deepEqual(errors, []);
+});
+
 test("a truncated JSON tool reply cannot dispatch actions or capture a follow-up frame", async () => {
   const errors = [],
     actions = [];

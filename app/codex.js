@@ -184,18 +184,23 @@ class Subscription {
     this.server.onEvent = (msg) => {
       const g = this.generation;
       this.receive(msg).catch((e) => {
-        if (this.generation === g) this.fail(e.message);
+        if (this.generation === g) this.recover(e.message);
       });
     };
     this.speech = new Speech(
       () => {
+        if (this.reviewing) return;
         this.interrupt();
         this.status("Listening…");
       },
       (url, pending) => {
+        if (this.reviewing) {
+          this.reviewTranscript(url, pending);
+          return;
+        }
         const g = this.generation;
         this.ask(null, url, pending).catch((e) => {
-          if (g === this.generation) this.fail(e.message);
+          if (g === this.generation) this.recover(e.message);
         });
       },
       this.prepare,
@@ -261,9 +266,96 @@ class Subscription {
   }
   audio(bytes) {
     if (this.closed) return;
-    this.speech.push(bytes);
+    if (this.reviewing) {
+      this.speech.push(bytes);
+      const pending = this.speech.pending;
+      if (pending) this.watchReviewPending(pending);
+    } else if (!this.hold) this.speech.push(bytes);
+  }
+  beginReview() {
+    // Voice cancellation is only available when this session actually owns a
+    // local recognizer (for example, not system dictation or no key configured).
+    if (typeof this.speech.recognize !== "function") return null;
+    this.reviewing = true;
+    this.reviewCancelled = false;
+    this.reviewFailed = false;
+    this.reviewController = new AbortController();
+    this.reviewJobs = 0;
+    this.speech.earlyQuiet = 1;
+    this.speech.reset();
+    return {
+      cancelled: () => this.reviewCancelled === true,
+      failed: () => this.reviewFailed === true,
+      speaking: () =>
+        this.speech.active || !!this.speech.pending || this.reviewJobs > 0,
+      end: () => this.endReview(),
+    };
+  }
+  endReview() {
+    if (!this.reviewing) return;
+    this.reviewing = false;
+    this.reviewCancelled = false;
+    this.reviewController?.abort();
+    this.reviewController = null;
+    this.reviewJobs = 0;
+    this.speech.earlyQuiet = this.speech.pauseBlocks - 7;
+    this.speech.reset();
+  }
+  watchReviewPending(pending) {
+    if (pending.reviewTracked) return;
+    pending.reviewTracked = true;
+    this.reviewJobs++;
+    pending.result.then((text) => {
+      if (this.reviewing && (pending.error || pending.timeout))
+        this.reviewFailed = true;
+      this.reviewHeard(text);
+      this.reviewJobs = Math.max(0, this.reviewJobs - 1);
+    });
+  }
+  reviewHeard(text) {
+    if (
+      this.reviewing &&
+      text &&
+      /(?:取消|停止|停下|撤销|算了|不要(?:点|执行|继续)?|别(?:点|执行|继续|动)|cancel|stop|abort|never\s*mind)/i.test(
+        text,
+      )
+    )
+      this.reviewCancelled = true;
+  }
+  async reviewTranscript(audio, pending) {
+    this.reviewJobs++;
+    if (pending) this.watchReviewPending(pending);
+    try {
+      const text = await this.speech.transcript(
+        audio,
+        this.reviewController.signal,
+        pending,
+      );
+      this.reviewHeard(text);
+    } catch {
+      if (this.reviewing && !this.reviewController?.signal.aborted)
+        this.reviewFailed = true;
+    } finally {
+      this.reviewJobs = Math.max(0, this.reviewJobs - 1);
+    }
   }
   async ask(text, audio, pending) {
+    if (this.closed) return;
+    const claim = {};
+    this.holdClaim = claim;
+    this.hold = true;
+    try {
+      return await this.askTurn(text, audio, pending, claim);
+    } finally {
+      // Once turn/start populated this.current, receive() owns the gate until
+      // turn/completed, cancellation, close or a recoverable failure.
+      if (this.holdClaim === claim && this.current?.holdClaim !== claim) {
+        this.hold = false;
+        this.holdClaim = null;
+      }
+    }
+  }
+  async askTurn(text, audio, pending, holdClaim) {
     if (this.closed) return;
     const g = this.generation;
     const turnController =
@@ -340,6 +432,7 @@ class Subscription {
       reply: "",
       rounds: 0,
       lastFrame: frameHash(url),
+      holdClaim,
     };
   }
   async receive({ id, method, params: p }) {
@@ -429,6 +522,10 @@ class Subscription {
       if (active.pending)
         throw Error("ChatGPT ended the turn during an action.");
       this.current = null;
+      if (this.holdClaim === active.holdClaim) {
+        this.hold = false;
+        this.holdClaim = null;
+      }
       if (p.turn?.status !== "completed")
         throw Error(p.turn?.error?.message || "ChatGPT request interrupted.");
       this.done(active.reply || "Done");
@@ -443,6 +540,9 @@ class Subscription {
     this.generation++;
     this.voiceTurn?.abort();
     this.voiceTurn = null;
+    this.hold = false;
+    this.holdClaim = null;
+    this.endReview();
     this.speech.reset();
     if (this.current) this.abort(this.current.id);
     this.current = null;
@@ -453,6 +553,9 @@ class Subscription {
     this.generation++;
     this.voiceTurn?.abort();
     this.voiceTurn = null;
+    this.hold = false;
+    this.holdClaim = null;
+    this.endReview();
     this.speech.reset();
     this.current = null;
     this.server.close();
@@ -462,6 +565,19 @@ class Subscription {
       this.close();
       this.error(message);
     }
+  }
+  // Input and stale-target errors are part of desktop control, not a reason to
+  // tear down the voice session. Reset the guard and wait for the next request.
+  recover(message) {
+    if (this.closed) return;
+    if (
+      !/^(?:Paused|Action cancelled|Cancelled|Unsupported (?:shortcut|action|app)|Record 1–15 seconds|Pointer outside|No current screen|Windows blocked input)/i.test(
+        String(message || ""),
+      )
+    )
+      return this.fail(message);
+    this.interrupt();
+    this.done("");
   }
 }
 module.exports = { Subscription, Server };
