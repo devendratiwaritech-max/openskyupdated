@@ -92,7 +92,6 @@ const { Login, LOGIN_FLAG } = require("./login");
 const {
   pointerMode,
   movedDuringAction,
-  watchMovement,
   alignWindowsPointer,
   typeWindowsText,
 } = require("./input-guard");
@@ -579,7 +578,6 @@ function disarm() {
 }
 function arm() {
   disarm();
-  const moved = watchMovement(config.pointerMode);
   let reading = false;
   const id = (monitor = setInterval(
     async () => {
@@ -596,7 +594,9 @@ function arm() {
       }
       if (id !== monitor) return;
       if (bar.isDestroyed()) return disarm();
-      if (moved(current) || driver.typing() || bar.isFocused()) {
+      // Moving the pointer while the model thinks is harmless: execute()
+      // re-reads the cursor before acting. Only keys or focus pause it.
+      if (driver.typing() || bar.isFocused()) {
         live?.interrupt();
         finish(tr("Paused · You took control"));
       }
