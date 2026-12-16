@@ -15,44 +15,54 @@ test("startup preserves defaults and an unavailable saved shortcut", async (t) =
       fs.writeFileSync(
         path.join(dir, "preferences.json"),
         JSON.stringify(preferences),
-        { mode: 0o600 },
       );
-    else
-      fs.writeFileSync(path.join(dir, "preferences.json"), "{}", {
-        mode: 0o600,
-      });
-    const before = fs.readFileSync(path.join(dir, "preferences.json"), "utf8");
+    const preferencePath = path.join(dir, "preferences.json");
+    const before = preferences ? fs.readFileSync(preferencePath, "utf8") : null;
+    const electron = require("electron");
+    assert.equal(typeof electron, "string", "Electron executable is required");
+    assert.equal(fs.existsSync(electron), true, "Electron executable exists");
+    const env = { ...process.env };
+    delete env.ELECTRON_RUN_AS_NODE;
+    env.OPENSKY_TEST_OCCUPIED_SHORTCUT = occupied || "";
+    env.OPENSKY_TEST_PREFERENCES = before || "";
+    env.OPENSKY_TEST_USER_DATA = dir;
     return new Promise((resolve, reject) => {
+      let output = "";
+      let timer;
+      let timedOut = false;
+      let settled = false;
       const child = spawn(
-        process.execPath,
-        [
-          path.join(__dirname, "../scripts/start.js"),
-          "scripts/smoke.js",
-          "--no-sandbox",
-          "--disable-gpu",
-        ],
+        electron,
+        ["scripts/smoke.js", "--no-sandbox", "--disable-gpu"],
         {
           cwd: path.join(__dirname, ".."),
-          env: {
-            ...process.env,
-            OPENSKY_TEST_OCCUPIED_SHORTCUT: occupied || "",
-            OPENSKY_TEST_PREFERENCES: before,
-          },
+          env,
           stdio: ["ignore", "pipe", "pipe"],
         },
       );
-      let output = "";
+      timer = setTimeout(() => {
+        timedOut = true;
+        child.kill();
+      }, 45000);
       child.stdout.on("data", (data) => (output += data));
       child.stderr.on("data", (data) => (output += data));
-      child.on("error", reject);
-      child.on("exit", (code, signal) => {
-        if (code)
+      child.on("error", (error) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        reject(error);
+      });
+      child.on("close", (code, signal) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        if (timedOut) reject(Error(`Restart smoke timed out:\n${output}`));
+        else if (code !== 0 || signal)
           reject(Error(`Restart smoke failed (${code}/${signal}):\n${output}`));
         else {
-          assert.equal(
-            fs.readFileSync(path.join(dir, "preferences.json"), "utf8"),
-            before,
-          );
+          if (before === null)
+            assert.equal(fs.existsSync(preferencePath), false);
+          else assert.equal(fs.readFileSync(preferencePath, "utf8"), before);
           resolve();
         }
       });

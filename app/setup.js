@@ -817,11 +817,10 @@ $("shortcut").onkeydown = async (event) => {
     try {
       const label = await sky.invoke("wakeShortcut", accelerator);
       prefs.shortcut = label;
-      shortcut = tr(label);
-      button.textContent = shortcut;
+      button.textContent = label;
     } catch (e) {
       warning(message(e));
-      button.textContent = shortcut;
+      button.textContent = prefs.shortcut;
     } finally {
       button.disabled = true;
     }
@@ -838,8 +837,7 @@ $("resetShortcut").onclick = async () => {
   $("resetShortcut").disabled = true;
   try {
     prefs.shortcut = await sky.invoke("wakeShortcut", "Control+Space");
-    shortcut = tr(prefs.shortcut);
-    $("shortcut").textContent = shortcut;
+    $("shortcut").textContent = prefs.shortcut;
   } catch (e) {
     warning(message(e));
   } finally {

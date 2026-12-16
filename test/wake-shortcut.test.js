@@ -100,6 +100,8 @@ function harness(unavailable = []) {
     api: {
       register(key, fn) {
         calls.push(["register", key]);
+        if (key === "Control+Shift+T")
+          throw Error("Unavailable on this platform");
         if (unavailable.includes(key) || active.has(key)) return false;
         active.set(key, fn);
         return true;
@@ -134,11 +136,13 @@ test("changing a conflicting shortcut preserves the current binding", () => {
   const wake = new WakeShortcut(api, toggle);
   wake.start("Control+Space");
   assert.equal(wake.replace("Control+K"), false);
+  assert.equal(wake.replace("Control+Shift+T"), false);
   assert.equal(active.get("Control+Space"), toggle);
   assert.equal(wake.accelerator, "Control+Space");
   assert.deepEqual(calls, [
     ["register", "Control+Space"],
     ["register", "Control+K"],
+    ["register", "Control+Shift+T"],
   ]);
   assert(
     !calls.some(
