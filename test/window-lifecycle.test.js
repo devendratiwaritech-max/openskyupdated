@@ -218,3 +218,52 @@ test("Visibility.activate and timeout cancel pending focus release cleanly", asy
   assert.equal(win.listenerCount("focus"), 0);
   assert.equal(win.listenerCount("blur"), 0);
 });
+
+test("Visibility stops releasing immediately on rejection and isolates older release attempts", async () => {
+  const win = fakeWindow();
+  const attempts = [];
+  const visibility = new Visibility(win, {
+    releaseWindowMs: 200,
+    release: () => {
+      const p = Promise.withResolvers();
+      attempts.push(p);
+      return p.promise;
+    },
+  });
+
+  // 1. A rejected release clears releasing right away instead of waiting for timeout.
+  assert.equal(visibility.park(), true);
+  visibility.restore();
+  win.setFocused(true);
+  assert.equal(attempts.length, 1);
+  assert.equal(visibility.releasing, true);
+  const waited = visibility.waitForRelease();
+  attempts[0].reject(Error("compositor refused"));
+  await waited;
+  assert.equal(visibility.releasing, false);
+  assert.equal(win.isFocused(), true);
+
+  // 2. An older release finishing late cannot clear a newer restore attempt.
+  win.setFocused(false);
+  assert.equal(visibility.park(), true);
+  visibility.restore();
+  win.setFocused(true);
+  assert.equal(attempts.length, 2);
+  // Park and start a second restore while attempt #2 is still pending.
+  win.setFocused(false);
+  assert.equal(visibility.park(), true);
+  visibility.restore();
+  win.setFocused(true);
+  assert.equal(attempts.length, 3);
+  assert.equal(visibility.releasing, true);
+  // Settle the older attempt (#2) — it must not clear attempt #3.
+  attempts[1].reject(Error("stale failure"));
+  await delay(10);
+  assert.equal(visibility.releasing, true);
+  // Now settle the active attempt (#3) with blur.
+  const waited3 = visibility.waitForRelease();
+  attempts[2].resolve();
+  win.setFocused(false);
+  await waited3;
+  assert.equal(visibility.releasing, false);
+});

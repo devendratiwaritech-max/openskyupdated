@@ -5,12 +5,20 @@ class Visibility {
     this.release = release || null;
     this.releaseWindowMs = releaseWindowMs;
     this.releasing = false;
+    this.releaseGen = 0;
     this.cancelRelease = null;
+    this.releasePending = null;
   }
   clearRelease() {
+    this.releaseGen++;
     this.releasing = false;
-    this.cancelRelease?.();
+    const cancel = this.cancelRelease;
     this.cancelRelease = null;
+    this.releasePending = null;
+    cancel?.();
+  }
+  waitForRelease() {
+    return this.releasePending || Promise.resolve();
   }
   activate() {
     this.parked = false;
@@ -25,21 +33,41 @@ class Visibility {
       this.win.showInactive();
       return;
     }
+    const gen = ++this.releaseGen;
     this.releasing = true;
     let released = false;
-    const finish = () => this.clearRelease();
+    const settled = Promise.withResolvers();
+    this.releasePending = settled.promise;
+    const finish = () => {
+      if (this.releaseGen !== gen) return;
+      this.clearRelease();
+    };
     const onFocus = () => {
-      if (released) return;
+      if (released || this.releaseGen !== gen) return;
       released = true;
       this.win.removeListener?.("focus", onFocus);
-      Promise.resolve(this.release())
-        .catch(() => {})
-        .finally(() => {
-          if (!this.win.isDestroyed() && !this.win.isFocused()) finish();
-        });
+      let pending;
+      try {
+        pending = Promise.resolve(this.release());
+      } catch {
+        finish();
+        return;
+      }
+      pending.then(
+        () => {
+          if (
+            this.releaseGen === gen &&
+            (this.win.isDestroyed() || !this.win.isFocused())
+          )
+            finish();
+        },
+        () => {
+          finish();
+        },
+      );
     };
     const onBlur = () => {
-      if (released) finish();
+      if (released && this.releaseGen === gen) finish();
     };
     const timer = setTimeout(finish, this.releaseWindowMs);
     timer.unref?.();
@@ -49,6 +77,7 @@ class Visibility {
       clearTimeout(timer);
       this.win.removeListener?.("focus", onFocus);
       this.win.removeListener?.("blur", onBlur);
+      settled.resolve();
     };
     this.win.showInactive();
     if (!this.win.isDestroyed() && this.win.isFocused()) onFocus();

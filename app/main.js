@@ -507,6 +507,7 @@ function clearOverlay() {
 function cancel() {
   // Whisper interrupts at speech onset, before we know the next command.
   guard.reset(numbers.active);
+  visibility?.clearRelease();
   disarm();
   epoch++;
   ui("cancel");
@@ -705,12 +706,16 @@ async function execute(steps, localOnly, resolveStep) {
     result = "";
   const check = async (reviewed = false) => {
     if (token !== epoch) throw Error("Cancelled");
+    if (visibility?.releasing) {
+      await visibility.waitForRelease();
+      if (token !== epoch) throw Error("Cancelled");
+    }
     const current = await cursor();
     if (reviewed) last = current;
     if (token !== epoch) throw Error("Cancelled");
     if (
       movedDuringAction(mode, last, current) ||
-      (!visibility?.releasing && bar.isFocused()) ||
+      bar.isFocused() ||
       driver.typing()
     )
       throw Error("Paused · You took control");
@@ -858,6 +863,7 @@ async function execute(steps, localOnly, resolveStep) {
       await driver.scroll(s.dy);
     }
     if (a === "press") {
+      await check();
       // Otherwise our global stop shortcut intercepts Escape before it
       // reaches the active app (e.g. leaving a text box in Excalidraw).
       const sendEscape =
