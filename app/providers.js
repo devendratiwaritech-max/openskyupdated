@@ -163,6 +163,7 @@ function saveConfig(config, prefs, storage, env = process.env) {
         ? config.reviewMode
         : "all",
     shareControls: id !== "minicpm" && prefs.shareControls === true,
+    followWindow: !connectionChanged && prefs.followWindow === true,
     localVoice:
       id === "chatgpt" && typeof prefs.localVoice === "boolean"
         ? prefs.localVoice

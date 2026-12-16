@@ -53,6 +53,7 @@ const stale = () => {
 class Guard {
   constructor({
     access,
+    pinnedWindow,
     bounds,
     read,
     approve,
@@ -63,6 +64,7 @@ class Guard {
   }) {
     Object.assign(this, {
       access,
+      pinnedWindow,
       bounds,
       read,
       approve,
@@ -97,7 +99,17 @@ class Guard {
   map() {
     const bounds = this.bounds();
     if (!bounds) return Promise.resolve([]);
-    return this.access.run("snapshot").then((s) => controlMap(s, bounds));
+    const pinned = this.pinnedWindow?.();
+    return this.access.run("snapshot", pinned).then((snapshot) => {
+      if (
+        pinned &&
+        (pinned !== this.pinnedWindow() ||
+          snapshot?.handle !== pinned.handle ||
+          snapshot.owner !== pinned.owner)
+      )
+        return [];
+      return controlMap(snapshot, bounds);
+    });
   }
   // Bind the review to the exact control shown, even when several have
   // the same name. Never replace it with a new snapshot at this position.

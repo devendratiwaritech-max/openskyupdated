@@ -699,6 +699,8 @@ async function openSettings(saved, reconnect = false) {
   $("loginError").hidden = !prefs.startAtLoginError;
   $("loginError").textContent = prefs.startAtLoginError || "";
   $("pointerMode").value = prefs.pointerMode;
+  $("windowDisplayOptions").hidden = prefs.platform !== "win32";
+  $("followWindow").checked = prefs.followWindow === true;
   $("appVersion").textContent = "Opensky " + prefs.version;
   $("updateRow").hidden = !prefs.packaged;
   $("automaticUpdates").checked = prefs.automaticUpdates;
@@ -779,6 +781,7 @@ async function save(listen) {
       slow: $("slow").checked,
       reviewMode: requestedReview,
       shareControls: !$("controlOptions").hidden && $("shareControls").checked,
+      followWindow: prefs.platform === "win32" && $("followWindow").checked,
       autoListen: canSpeak() && $("autoListen").checked && (!first || start),
     });
     applyLanguage(prefs);

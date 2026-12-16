@@ -38,6 +38,10 @@ const korean = {
     "활성 창에서 지원되는 컨트롤을 찾지 못했습니다.",
   "Stop live sharing before showing numbers.":
     "번호를 표시하려면 먼저 실시간 공유를 중지하세요.",
+  "Follow the active window’s display": "활성 창이 있는 디스플레이 사용",
+  "Typed requests to non-live models can share the entire display containing the active window. Voice sessions stay on the primary display.":
+    "실시간 모델이 아닌 경우 입력한 요청은 활성 창이 있는 디스플레이 전체를 공유할 수 있습니다. 음성 세션은 기본 디스플레이를 사용합니다.",
+  "Stop before starting voice.": "음성을 시작하기 전에 현재 작업을 중지하세요.",
   "Share control names with the model": "모델에 컨트롤 이름 공유",
   "Opensky checks targets locally. This also sends active window labels and positions with screen requests. Labels may include private text you can’t see.":
     "Opensky는 기기에서 대상을 확인합니다. 이 옵션을 켜면 화면 요청과 함께 활성 창의 컨트롤 이름과 위치도 보냅니다. 화면에 보이지 않는 개인 정보가 포함될 수 있습니다.",
@@ -432,6 +436,10 @@ const simplifiedChinese = {
   "No supported controls found in the active window.":
     "当前窗口中没有找到支持的控件。",
   "Stop live sharing before showing numbers.": "请先停止实时共享，再显示编号。",
+  "Follow the active window’s display": "跟随前台窗口所在屏幕",
+  "Typed requests to non-live models can share the entire display containing the active window. Voice sessions stay on the primary display.":
+    "向非实时模型输入文字指令时，可能会共享前台窗口所在的整块屏幕。语音会话仍使用主屏幕。",
+  "Stop before starting voice.": "请先停止当前任务，再启动语音。",
   "Share control names with the model": "与模型共享控件名称",
   "Opensky checks targets locally. This also sends active window labels and positions with screen requests. Labels may include private text you can’t see.":
     "Opensky 会在本机核对操作目标。开启后，请求模型分析屏幕时还会发送当前窗口中的控件标签和位置。标签可能包含屏幕上看不到的私密文本。",
@@ -909,6 +917,10 @@ const traditionalChinese = {
   "No supported controls found in the active window.":
     "目前的視窗中找不到支援的控制項。",
   "Stop live sharing before showing numbers.": "請先停止即時分享，再顯示編號。",
+  "Follow the active window’s display": "跟隨前景視窗所在的螢幕",
+  "Typed requests to non-live models can share the entire display containing the active window. Voice sessions stay on the primary display.":
+    "向非即時模型輸入文字指令時，可能會分享前景視窗所在的整個螢幕。語音工作階段仍使用主螢幕。",
+  "Stop before starting voice.": "請先停止目前的工作，再啟動語音。",
   "Share control names with the model": "與模型分享控制項名稱",
   "Opensky checks targets locally. This also sends active window labels and positions with screen requests. Labels may include private text you can’t see.":
     "Opensky 會在本機核對操作目標。開啟後，要求模型分析螢幕時也會傳送目前視窗中的控制項標籤和位置。標籤可能包含螢幕上看不到的私人文字。",

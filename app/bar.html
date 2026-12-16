@@ -302,6 +302,19 @@
               type="checkbox"
               id="automaticUpdates"
           /></label>
+          <div id="windowDisplayOptions" hidden>
+            <label class="row" for="followWindow"
+              >Follow the active window’s display<input
+                type="checkbox"
+                id="followWindow"
+                aria-describedby="windowDisplayHint"
+            /></label>
+            <p id="windowDisplayHint">
+              Typed requests to non-live models can share the entire display
+              containing the active window. Voice sessions stay on the primary
+              display.
+            </p>
+          </div>
           <div id="controlOptions">
             <label class="row" for="shareControls"
               >Share control names with the model<input
