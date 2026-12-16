@@ -1,9 +1,11 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const { EventEmitter } = require("node:events");
 const { setTimeout: delay } = require("node:timers/promises");
 const { Visibility, watchActiveWindow } = require("../app/visibility");
 
 function fakeWindow() {
+  const emitter = new EventEmitter();
   let destroyed = false;
   let visible = true;
   let focused = false;
@@ -11,6 +13,9 @@ function fakeWindow() {
     if (destroyed) throw new TypeError("Object has been destroyed");
   };
   return {
+    on: (event, fn) => emitter.on(event, fn),
+    removeListener: (event, fn) => emitter.removeListener(event, fn),
+    listenerCount: (event) => emitter.listenerCount(event),
     isDestroyed: () => destroyed,
     isVisible: () => {
       assertAlive();
@@ -34,6 +39,7 @@ function fakeWindow() {
     },
     setFocused: (value) => {
       focused = value;
+      emitter.emit(value ? "focus" : "blur");
     },
     destroy: () => {
       destroyed = true;
@@ -149,4 +155,115 @@ test("watchActiveWindow cleanup stops polling immediately", async () => {
   stop();
   await delay(30);
   assert.equal(reads, 0);
+});
+
+test("Visibility releases immediate compositor focus after showInactive without blocking later user focus", async () => {
+  const win = fakeWindow();
+  let releases = 0;
+  const visibility = new Visibility(win, {
+    releaseWindowMs: 40,
+    release: async () => {
+      releases++;
+      await delay(5);
+      win.setFocused(false);
+    },
+  });
+  assert.equal(visibility.park(), true);
+  visibility.restore();
+  assert.equal(win.isVisible(), true);
+  assert.equal(visibility.releasing, true);
+  // Simulate Hyprland focusing the remapped XWayland window asynchronously.
+  await delay(5);
+  win.setFocused(true);
+  await delay(15);
+  assert.equal(releases, 1);
+  assert.equal(win.isFocused(), false);
+  assert.equal(visibility.releasing, false);
+  assert.equal(win.listenerCount("focus"), 0);
+  assert.equal(win.listenerCount("blur"), 0);
+
+  // A subsequent deliberate user click must keep focus and never trigger release().
+  win.setFocused(true);
+  await delay(15);
+  assert.equal(releases, 1);
+  assert.equal(win.isFocused(), true);
+});
+
+test("Visibility.activate and timeout cancel pending focus release cleanly", async () => {
+  const win = fakeWindow();
+  let releases = 0;
+  const visibility = new Visibility(win, {
+    releaseWindowMs: 25,
+    release: () => {
+      releases++;
+    },
+  });
+  assert.equal(visibility.park(), true);
+  visibility.restore();
+  // Explicit show() cancels the pending auto-release before focusing the bar.
+  visibility.activate();
+  win.setFocused(true);
+  assert.equal(releases, 0);
+  assert.equal(visibility.releasing, false);
+  assert.equal(win.listenerCount("focus"), 0);
+
+  // When the compositor does not steal focus (e.g. no_initial_focus), timeout cleans up.
+  win.setFocused(false);
+  assert.equal(visibility.park(), true);
+  visibility.restore();
+  assert.equal(visibility.releasing, true);
+  await delay(40);
+  assert.equal(releases, 0);
+  assert.equal(visibility.releasing, false);
+  assert.equal(win.listenerCount("focus"), 0);
+  assert.equal(win.listenerCount("blur"), 0);
+});
+
+test("Visibility stops releasing immediately on rejection and isolates older release attempts", async () => {
+  const win = fakeWindow();
+  const attempts = [];
+  const visibility = new Visibility(win, {
+    releaseWindowMs: 200,
+    release: () => {
+      const p = Promise.withResolvers();
+      attempts.push(p);
+      return p.promise;
+    },
+  });
+
+  // 1. A rejected release clears releasing right away instead of waiting for timeout.
+  assert.equal(visibility.park(), true);
+  visibility.restore();
+  win.setFocused(true);
+  assert.equal(attempts.length, 1);
+  assert.equal(visibility.releasing, true);
+  const waited = visibility.waitForRelease();
+  attempts[0].reject(Error("compositor refused"));
+  await waited;
+  assert.equal(visibility.releasing, false);
+  assert.equal(win.isFocused(), true);
+
+  // 2. An older release finishing late cannot clear a newer restore attempt.
+  win.setFocused(false);
+  assert.equal(visibility.park(), true);
+  visibility.restore();
+  win.setFocused(true);
+  assert.equal(attempts.length, 2);
+  // Park and start a second restore while attempt #2 is still pending.
+  win.setFocused(false);
+  assert.equal(visibility.park(), true);
+  visibility.restore();
+  win.setFocused(true);
+  assert.equal(attempts.length, 3);
+  assert.equal(visibility.releasing, true);
+  // Settle the older attempt (#2) — it must not clear attempt #3.
+  attempts[1].reject(Error("stale failure"));
+  await delay(10);
+  assert.equal(visibility.releasing, true);
+  // Now settle the active attempt (#3) with blur.
+  const waited3 = visibility.waitForRelease();
+  attempts[2].resolve();
+  win.setFocused(false);
+  await waited3;
+  assert.equal(visibility.releasing, false);
 });

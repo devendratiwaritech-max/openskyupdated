@@ -414,7 +414,7 @@ function position(height) {
 }
 async function show() {
   if (!bar || bar.isDestroyed()) return;
-  if (visibility) visibility.parked = false;
+  visibility?.activate();
   if (!bar.isFocused()) {
     if (waylandOnly) {
       if (busy) stop();
@@ -507,6 +507,7 @@ function clearOverlay() {
 function cancel() {
   // Whisper interrupts at speech onset, before we know the next command.
   guard.reset(numbers.active);
+  visibility?.clearRelease();
   disarm();
   epoch++;
   ui("cancel");
@@ -581,7 +582,11 @@ function arm() {
       }
       if (id !== monitor) return;
       if (bar.isDestroyed()) return disarm();
-      if (moved(current) || driver.typing() || bar.isFocused()) {
+      if (
+        moved(current) ||
+        driver.typing() ||
+        (!visibility?.releasing && bar.isFocused())
+      ) {
         live?.interrupt();
         finish(tr("Paused · You took control"));
       }
@@ -701,6 +706,10 @@ async function execute(steps, localOnly, resolveStep) {
     result = "";
   const check = async (reviewed = false) => {
     if (token !== epoch) throw Error("Cancelled");
+    if (visibility?.releasing) {
+      await visibility.waitForRelease();
+      if (token !== epoch) throw Error("Cancelled");
+    }
     const current = await cursor();
     if (reviewed) last = current;
     if (token !== epoch) throw Error("Cancelled");
@@ -854,6 +863,7 @@ async function execute(steps, localOnly, resolveStep) {
       await driver.scroll(s.dy);
     }
     if (a === "press") {
+      await check();
       // Otherwise our global stop shortcut intercepts Escape before it
       // reaches the active app (e.g. leaving a text box in Excalidraw).
       const sendEscape =
@@ -1337,6 +1347,7 @@ function cleanup() {
   numbers.clear();
   guard.reset();
   epoch++;
+  visibility?.clearRelease();
   disarm();
   stopActiveWatch?.();
   stopActiveWatch = null;
@@ -1434,7 +1445,9 @@ else
       ...compact,
       ...(mac ? { type: "panel" } : type),
     });
-    visibility = new Visibility(bar);
+    visibility = new Visibility(bar, {
+      release: driver.hypr ? () => driver.release() : null,
+    });
     if (waylandOnly)
       bar.on("blur", () => {
         previous = undefined;
