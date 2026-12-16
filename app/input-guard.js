@@ -83,6 +83,29 @@ async function typeWindowsText(text, driver, check, delay) {
   }
 }
 
+// xdotool sends to whatever has focus. Type one code point per call so the
+// focused X11 window can be checked before each one, as on Windows. Credit
+// only completed characters, never a stalled helper or an approval wait.
+async function typeX11Text(
+  text,
+  driver,
+  { check, signal, credit, delay, now = () => performance.now() },
+) {
+  const window = () => driver.window().catch(() => null);
+  const target = await window();
+  for (const character of text) {
+    await check();
+    const current = target && (await window());
+    signal.throwIfAborted();
+    if (!target || current !== target)
+      throw Error("Paused · The target changed. Ask again.");
+    const start = now();
+    await driver.type(character, signal);
+    credit(now() - start + driver.keyDelay);
+    await delay(driver.keyDelay);
+  }
+}
+
 // Windows fires on key down. Only keys held at the first sample may
 // remain down, and each loses its exception as soon as it's released.
 async function waitForRelease(
@@ -129,6 +152,7 @@ module.exports = {
   alignWindowsPointer,
   windowsTyping,
   typeWindowsText,
+  typeX11Text,
   waitForApprovalRelease,
   waitForEnterRelease,
 };

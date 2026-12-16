@@ -95,6 +95,7 @@ const {
   watchMovement,
   alignWindowsPointer,
   typeWindowsText,
+  typeX11Text,
 } = require("./input-guard");
 const { language, translate } = require("./i18n");
 let locale = "en";
@@ -900,6 +901,15 @@ async function execute(steps, localOnly, resolveStep) {
       await typeWindowsText(s.text, driver, check, (ms) => {
         if (!localOnly && token === epoch) live?.typingPause?.(ms);
         return delay(ms);
+      });
+    else if (a === "type" && driver.window)
+      await typeX11Text(s.text, driver, {
+        check,
+        signal,
+        credit: (ms) => {
+          if (!localOnly && token === epoch) live?.typingPause?.(ms);
+        },
+        delay,
       });
     else if (a === "type") {
       for (const chunk of linux && !driver.gnome

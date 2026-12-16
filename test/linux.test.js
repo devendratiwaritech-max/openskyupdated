@@ -57,17 +57,25 @@ test("X11 uses xdotool, other Wayland compositors never fall through to X11 inpu
   const exec = async (...args) => calls.push(args);
   const driver = linux({}, exec);
   await driver.press("alt+tab");
-  await driver.type("hello");
+  const { signal } = new AbortController();
+  await driver.type("hello", signal);
   await assert.rejects(
     linux({ WAYLAND_DISPLAY: "wayland-0" }, exec).type("no"),
     /Hyprland/,
   );
   assert.deepEqual(calls, [
     ["xdotool", ["key", "--clearmodifiers", "alt+Tab"]],
-    ["xdotool", ["type", "--delay", "0", "--file", "-"], "hello"],
+    ["xdotool", ["type", "--delay", "12", "--file", "-"], "hello", signal],
   ]);
   for (const name of ["ctrl+--help", "__proto__", "a+b", "alt+"])
     assert.throws(() => chord(name));
+});
+test("X11 reads the active window as a numeric ID and fails closed otherwise", async () => {
+  const driver = (out) => linux({}, async () => Buffer.from(out));
+  assert.equal(await driver("6291463\n").window(), "6291463");
+  for (const out of ["", "0", "00", "0x600007", "Error: no active window"])
+    await assert.rejects(driver(out).window(), /active window/);
+  assert.equal(linux(hypr, assert.fail).window, undefined);
 });
 test("meta maps to logo for wtype on Hyprland and stays super for xdotool on X11", async () => {
   const hyprCalls = [];

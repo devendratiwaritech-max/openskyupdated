@@ -4,7 +4,7 @@ const { EventEmitter } = require("node:events");
 const { setImmediate: flush } = require("node:timers/promises");
 const { Gemini } = require("../app/gemini");
 const { translate } = require("../app/i18n");
-const { typeWindowsText } = require("../app/input-guard");
+const { typeWindowsText, typeX11Text } = require("../app/input-guard");
 const {
   defaults,
   saveConfig,
@@ -366,6 +366,77 @@ test("Windows typing pauses spare the live deadline only during input", async (t
     assert.deepEqual(errors, []);
     t.mock.timers.tick(1);
     assert.match(errors[0], /timed out/);
+  }
+});
+
+// Each fake xdotool call takes 11 ms, followed by the 12 ms key pause.
+function x11Act(t, bot, { stallAfter = Infinity } = {}) {
+  let clock = 0,
+    typed = 0;
+  const stalled = Promise.withResolvers();
+  const advance = (ms) => {
+    clock += ms;
+    t.mock.timers.tick(ms);
+  };
+  const act = ([step]) => {
+    const { signal } = bot().turn.controller;
+    const driver = {
+      keyDelay: 12,
+      window: async () => "1",
+      type: async () => {
+        if (typed++ === stallAfter) return stalled.promise;
+        advance(11);
+      },
+    };
+    return typeX11Text(step.text, driver, {
+      check: () => signal.throwIfAborted(),
+      signal,
+      credit: (ms) => bot().typingPause(ms),
+      delay: advance,
+      now: () => clock,
+    });
+  };
+  return { act, stalled, typed: () => typed };
+}
+
+test("X11 typing spares the live deadline only for completed characters", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const text = "x".repeat(5000);
+  const steps = [{ action: "type", text }];
+  for (const provider of ["gemini", "routerlive"]) {
+    const x11 = x11Act(t, () => bot);
+    const { bot, errors } = setup(t, provider, { act: x11.act });
+    await start(bot);
+    await bot.ask("write");
+    await bot.receive({ calls: [{ ...call, args: { steps } }] });
+    assert.equal(x11.typed(), text.length);
+    assert.deepEqual(errors, []);
+    t.mock.timers.tick(29999);
+    assert.deepEqual(errors, []);
+    t.mock.timers.tick(1);
+    assert.match(errors[0], /timed out/);
+  }
+});
+
+test("a stalled X11 call keeps only the pacing already completed", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const steps = [{ action: "type", text: "x".repeat(60) }];
+  for (const provider of ["gemini", "routerlive"]) {
+    const x11 = x11Act(t, () => bot, { stallAfter: 1 });
+    const { bot, errors } = setup(t, provider, { act: x11.act });
+    await start(bot);
+    await bot.ask("write");
+    const pending = bot.receive({ calls: [{ ...call, args: { steps } }] });
+    await new Promise(setImmediate);
+    assert.equal(x11.typed(), 2);
+    // 23 ms of the first 30 s went to the completed character and its pause.
+    t.mock.timers.tick(30000 - 23);
+    t.mock.timers.tick(22);
+    assert.deepEqual(errors, []);
+    t.mock.timers.tick(1);
+    assert.match(errors[0], /timed out/);
+    x11.stalled.resolve();
+    await pending;
   }
 });
 
