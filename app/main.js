@@ -75,6 +75,7 @@ const { permissions, requestMicrophone } = require("./permissions");
 const { compact, BarBounds } = require("./bar-bounds");
 const { Visibility, watchActiveWindow } = require("./visibility");
 const { Guard, needsReview } = require("./controls/guard");
+const { restoreWindowsFocus } = require("./controls/windows-focus");
 const { Numbers, numberCommand } = require("./controls/numbers");
 const { platformAccess } = require("./controls/platform");
 const { pointTarget } = require("./controls/map");
@@ -212,18 +213,31 @@ const guard = new Guard({
   read: () => media("frame"),
   approve: async (proposal) => {
     let keyboard = false;
-    const allowed = await approve(proposal, tr, {
-      locale,
-      display: shared(),
-      globalKeys: !driver.gnome,
-      onVisible: (visible) => {
-        ui("review", visible);
-        visibility.review(visible);
-      },
-      onShortcut: () => {
-        keyboard = true;
-      },
-    });
+    // Voice can cancel an explicit prompt only while an active local
+    // recognizer owns the microphone. It never approves on the user's behalf.
+    const gate =
+      voice && typeof live?.beginReview === "function"
+        ? live.beginReview()
+        : null;
+    let allowed = false;
+    try {
+      allowed = await approve(proposal, tr, {
+        locale,
+        display: shared(),
+        globalKeys: !driver.gnome,
+        voice: !!gate,
+        cancelled: () => gate?.cancelled() === true,
+        onVisible: (visible) => {
+          ui("review", visible);
+          visibility.review(visible);
+        },
+        onShortcut: () => {
+          keyboard = true;
+        },
+      });
+    } finally {
+      gate?.end();
+    }
     if (allowed && keyboard && driver.waitForApprovalRelease) {
       const origin = screen.getCursorScreenPoint();
       const window = driver.active();
@@ -579,6 +593,8 @@ function disarm() {
 }
 function arm() {
   disarm();
+  // Keep physical takeover protection active independently of microphone
+  // filtering. Ambient audio is gated at the speech boundary, not here.
   const moved = watchMovement(config.pointerMode);
   let reading = false;
   const id = (monitor = setInterval(
@@ -959,7 +975,7 @@ function connect() {
   }[mode];
   let settled;
   function prepare() {
-    if (!reviewing() && visibility.park()) {
+    if (!voice && !reviewing() && visibility.park()) {
       tray.setToolTip(voice ? listeningTip() : tr("Opensky · Working"));
       settled = delay(55);
     }
@@ -968,6 +984,7 @@ function connect() {
     prepare,
     tr,
     provider: mode,
+    activeVoice: () => voice === true,
     model: modelSettings(config, providerEnv)[mode],
     ...(mode === "custom" ? { baseUrl: config.customBaseUrl } : {}),
     speed: config.speed,
@@ -1092,7 +1109,7 @@ ipcMain.on("hide", () => {
   if (!bar.isDestroyed()) bar.hide();
 });
 ipcMain.on("audio", (_, bytes) => {
-  if (voice && !reviewing()) live?.audio(bytes);
+  if (voice && (!reviewing() || live?.reviewing === true)) live?.audio(bytes);
 });
 ipcMain.handle("voice", async (_, automatic = false) => {
   if (waylandOnly) throw Error(tr(localOnlyMessage));
@@ -1165,19 +1182,16 @@ ipcMain.handle("voice", async (_, automatic = false) => {
   // Windows can leave the bar focused after blur and SetForegroundWindow.
   // Yield once before listening; a later refocus must still interrupt the turn.
   if (
-    process.platform === "win32" &&
-    !bar.isDestroyed() &&
-    bar.isVisible() &&
-    bar.isFocused()
-  ) {
-    bar.hide();
-    if (requested !== epoch || bar.isDestroyed()) return;
-    bar.showInactive();
-    if (!target || bar.isFocused() || driver.active() !== target) {
-      stop(tr("Paused · Focus the intended window and try voice again."));
-      return;
-    }
-  }
+    !(await restoreWindowsFocus({
+      bar,
+      target,
+      driver,
+      cancelled: () => requested !== epoch,
+      stop,
+      tr,
+    }))
+  )
+    return;
   voice = true;
   ui("busy", false);
   tray.setToolTip(listeningTip());
