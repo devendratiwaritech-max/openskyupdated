@@ -34,6 +34,12 @@ const descriptions = {
   minicpm:
     "While listening, MiniCPM receives your mic and a screen image every second, even in silence. It writes temporary files on this computer. Replies are read-only. Type built-in commands to act.",
 };
+const hyprDescriptions = {
+  gemini:
+    "While listening, Google receives mic audio and the screen focused when listening starts at up to 1 frame/sec, even during silence. Sharing stays on that display until you stop. Free-tier data may be used to improve Google products.",
+  routerlive:
+    "While listening, OpenRouter and Google receive mic audio and the screen focused when listening starts at up to 1 frame/sec, even during silence. Sharing stays on that display until you stop. Uses your OpenRouter key and credits. Realtime is in alpha.",
+};
 const localProviders = ["studio", "minicpm", "ollama"];
 let localSpeech = false;
 let prefs,
@@ -249,7 +255,9 @@ function refreshVoice() {
           )
         : live
           ? tr(
-              "Opening Opensky will stream your mic and primary screen to {provider} until you stop. API charges may apply.",
+              prefs.hypr
+                ? "Opening Opensky will stream your mic and the focused screen to {provider} until you stop. API charges may apply."
+                : "Opening Opensky will stream your mic and primary screen to {provider} until you stop. API charges may apply.",
               {
                 provider:
                   selected() === "gemini"
@@ -363,7 +371,9 @@ async function loadProvider(login = false, detect = false, refresh = false) {
   $("chatVoice").hidden = id !== "chatgpt";
   $("localPanel").hidden = !localProviders.includes(id) && !usesWhisper();
   localSpeech = false;
-  $("notice").textContent = tr(descriptions[id]);
+  $("notice").textContent = tr(
+    (prefs.hypr && hyprDescriptions[id]) || descriptions[id],
+  );
   $("fallback").hidden = true;
   $("login").hidden = true;
   $("account").textContent = login
