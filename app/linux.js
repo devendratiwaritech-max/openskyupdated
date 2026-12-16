@@ -223,7 +223,10 @@ function linux(env = process.env, exec = run) {
     async type(text) {
       supported();
       if (hypr) await exec("wtype", ["-"], text);
-      else await exec("xdotool", ["type", "--delay", "0", "--file", "-"], text);
+      // xdotool remaps a spare keycode for each character missing from the
+      // layout. Without a pause the app can read the key after the next remap.
+      else
+        await exec("xdotool", ["type", "--delay", "12", "--file", "-"], text);
     },
   };
 }

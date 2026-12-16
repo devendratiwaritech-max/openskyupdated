@@ -64,7 +64,7 @@ test("X11 uses xdotool, other Wayland compositors never fall through to X11 inpu
   );
   assert.deepEqual(calls, [
     ["xdotool", ["key", "--clearmodifiers", "alt+Tab"]],
-    ["xdotool", ["type", "--delay", "0", "--file", "-"], "hello"],
+    ["xdotool", ["type", "--delay", "12", "--file", "-"], "hello"],
   ]);
   for (const name of ["ctrl+--help", "__proto__", "a+b", "alt+"])
     assert.throws(() => chord(name));

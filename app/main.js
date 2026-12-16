@@ -902,9 +902,7 @@ async function execute(steps, localOnly, resolveStep) {
         return delay(ms);
       });
     else if (a === "type") {
-      for (const chunk of linux && !driver.gnome
-        ? [s.text]
-        : s.text.match(/.{1,60}/gsu)) {
+      for (const chunk of driver.hypr ? [s.text] : s.text.match(/.{1,60}/gsu)) {
         await check();
         await driver.type(chunk);
         await delay(12);
