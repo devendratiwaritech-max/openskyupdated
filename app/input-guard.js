@@ -83,21 +83,26 @@ async function typeWindowsText(text, driver, check, delay) {
   }
 }
 
-// xdotool paces each character, so a chunk can take most of a second. Bind
-// the focused X11 window and stop before a chunk if it changed or can't be
-// read. Credit the pacing of completed chunks only, never a stalled helper.
-async function typeX11Text(text, driver, { check, signal, credit, delay }) {
+// xdotool sends to whatever has focus. Type one code point per call so the
+// focused X11 window can be checked before each one, as on Windows. Credit
+// only completed characters, never a stalled helper or an approval wait.
+async function typeX11Text(
+  text,
+  driver,
+  { check, signal, credit, delay, now = () => performance.now() },
+) {
   const window = () => driver.window().catch(() => null);
   const target = await window();
-  for (const chunk of text.match(/.{1,60}/gsu)) {
+  for (const character of text) {
     await check();
     const current = target && (await window());
     signal.throwIfAborted();
     if (!target || current !== target)
       throw Error("Paused · The target changed. Ask again.");
-    await driver.type(chunk, signal);
-    credit([...chunk].length * driver.keyDelay + 12);
-    await delay(12);
+    const start = now();
+    await driver.type(character, signal);
+    credit(now() - start + driver.keyDelay);
+    await delay(driver.keyDelay);
   }
 }
 

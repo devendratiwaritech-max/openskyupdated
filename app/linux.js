@@ -231,7 +231,8 @@ function linux(env = process.env, exec = run) {
           const id = (await exec("xdotool", ["getactivewindow"]))
             .toString()
             .trim();
-          if (!/^\d+$/.test(id)) throw Error("Cannot read the active window.");
+          if (!/^[1-9]\d*$/.test(id))
+            throw Error("Cannot read the active window.");
           return id;
         },
     async type(text, signal) {

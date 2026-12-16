@@ -73,7 +73,7 @@ test("X11 uses xdotool, other Wayland compositors never fall through to X11 inpu
 test("X11 reads the active window as a numeric ID and fails closed otherwise", async () => {
   const driver = (out) => linux({}, async () => Buffer.from(out));
   assert.equal(await driver("6291463\n").window(), "6291463");
-  for (const out of ["", "0x600007", "Error: no active window"])
+  for (const out of ["", "0", "00", "0x600007", "Error: no active window"])
     await assert.rejects(driver(out).window(), /active window/);
   assert.equal(linux(hypr, assert.fail).window, undefined);
 });

@@ -89,18 +89,28 @@ test("Windows never sends the rest of a string to another window", async () => {
   );
 });
 
-function x11(options = {}) {
-  const events = [];
+// A fake xdotool that sends each character to whichever window has focus.
+function x11({ focus = "1", type } = {}) {
+  const received = {},
+    events = [];
   const controller = new AbortController();
-  let windows = options.windows ?? ["1"];
+  let clock = 0;
+  const desktop = { focus };
   const driver = {
     keyDelay: 12,
     window: async () => {
-      const next = windows.length > 1 ? windows.shift() : windows[0];
-      if (next instanceof Error) throw next;
-      return next;
+      if (desktop.focus instanceof Error) throw desktop.focus;
+      return desktop.focus;
     },
-    type: options.type ?? (async (chunk) => events.push(chunk)),
+    type:
+      type ??
+      (async (text) => {
+        for (const character of text) {
+          received[desktop.focus] = (received[desktop.focus] ?? "") + character;
+          clock += 5;
+          desktop.onKey?.(character);
+        }
+      }),
   };
   const run = (text) =>
     typeX11Text(text, driver, {
@@ -108,57 +118,50 @@ function x11(options = {}) {
       signal: controller.signal,
       credit: (ms) => events.push(ms),
       delay: async (ms) => events.push("delay " + ms),
+      now: () => clock,
     });
-  return { events, controller, driver, run };
+  return { desktop, received, events, controller, run };
 }
 
-test("X11 types 60-character chunks to the bound window and credits completed pacing", async () => {
-  const { events, run } = x11();
-  const text = "é".repeat(60) + "中";
-  await run(text);
-  assert.deepEqual(events, [
-    "check",
-    "é".repeat(60),
-    60 * 12 + 12,
-    "delay 12",
-    "check",
-    "中",
-    12 + 12,
-    "delay 12",
-  ]);
+test("X11 types one code point per call to the bound window and credits completed pacing", async () => {
+  const { received, events, run } = x11();
+  await run("é中🌐");
+  assert.deepEqual(received, { 1: "é中🌐" });
+  assert.deepEqual(
+    events,
+    [1, 2, 3].flatMap(() => ["check", 17, "delay 12"]),
+  );
 });
 
-test("X11 never types the next chunk into another or unreadable window", async () => {
+test("X11 sends nothing to a window focused while typing or to an unreadable one", async () => {
   for (const next of ["2", Error("gone")]) {
-    const { events, run } = x11({ windows: ["1", "1", next] });
-    await assert.rejects(run("x".repeat(61)), /target changed/);
-    assert.deepEqual(events, [
-      "check",
-      "x".repeat(60),
-      732,
-      "delay 12",
-      "check",
-    ]);
+    const { desktop, received, run } = x11();
+    let typed = 0;
+    desktop.onKey = () => {
+      if (++typed === 3) desktop.focus = next;
+    };
+    await assert.rejects(run("x".repeat(60)), /target changed/);
+    assert.deepEqual(received, { 1: "xxx" });
   }
-  const { events, run } = x11({ windows: [Error("no window")] });
+  const { received, events, run } = x11({ focus: Error("no window") });
   await assert.rejects(run("abc"), /target changed/);
+  assert.deepEqual(received, {});
   assert.deepEqual(events, ["check"]);
 });
 
-test("Stop ends an in-flight X11 chunk at once and starts no other", async () => {
+test("Stop ends an in-flight X11 character at once and starts no other", async () => {
   const calls = [];
   const { events, controller, run } = x11({
-    type: (chunk, signal) => {
-      calls.push([chunk, signal]);
+    type: (text, signal) => {
+      calls.push([text, signal]);
       return new Promise((_, reject) =>
         signal.addEventListener("abort", () => reject(signal.reason)),
       );
     },
   });
-  const typing = run("x".repeat(120));
+  const typing = run("abc");
   await new Promise(setImmediate);
-  assert.equal(calls.length, 1);
-  assert.equal(calls[0][1], controller.signal);
+  assert.deepEqual(calls, [["a", controller.signal]]);
   controller.abort();
   await assert.rejects(typing, { name: "AbortError" });
   await new Promise(setImmediate);

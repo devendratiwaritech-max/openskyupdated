@@ -369,35 +369,47 @@ test("Windows typing pauses spare the live deadline only during input", async (t
   }
 });
 
-test("X11 typing chunks spare the live deadline only for completed input", async (t) => {
+// Each fake xdotool call takes 11 ms, followed by the 12 ms key pause.
+function x11Act(t, bot, { stallAfter = Infinity } = {}) {
+  let clock = 0,
+    typed = 0;
+  const stalled = Promise.withResolvers();
+  const advance = (ms) => {
+    clock += ms;
+    t.mock.timers.tick(ms);
+  };
+  const act = ([step]) => {
+    const { signal } = bot().turn.controller;
+    const driver = {
+      keyDelay: 12,
+      window: async () => "1",
+      type: async () => {
+        if (typed++ === stallAfter) return stalled.promise;
+        advance(11);
+      },
+    };
+    return typeX11Text(step.text, driver, {
+      check: () => signal.throwIfAborted(),
+      signal,
+      credit: (ms) => bot().typingPause(ms),
+      delay: advance,
+      now: () => clock,
+    });
+  };
+  return { act, stalled, typed: () => typed };
+}
+
+test("X11 typing spares the live deadline only for completed characters", async (t) => {
   t.mock.timers.enable({ apis: ["setTimeout"] });
   const text = "x".repeat(5000);
   const steps = [{ action: "type", text }];
   for (const provider of ["gemini", "routerlive"]) {
-    let typed = 0;
-    const { bot, errors } = setup(t, provider, {
-      act: ([step]) => {
-        const { signal } = bot.turn.controller;
-        const driver = {
-          keyDelay: 12,
-          window: async () => "1",
-          type: async (chunk) => {
-            typed += chunk.length;
-            t.mock.timers.tick(chunk.length * 12);
-          },
-        };
-        return typeX11Text(step.text, driver, {
-          check: () => signal.throwIfAborted(),
-          signal,
-          credit: (ms) => bot.typingPause(ms),
-          delay: (ms) => t.mock.timers.tick(ms),
-        });
-      },
-    });
+    const x11 = x11Act(t, () => bot);
+    const { bot, errors } = setup(t, provider, { act: x11.act });
     await start(bot);
     await bot.ask("write");
     await bot.receive({ calls: [{ ...call, args: { steps } }] });
-    assert.equal(typed, text.length);
+    assert.equal(x11.typed(), text.length);
     assert.deepEqual(errors, []);
     t.mock.timers.tick(29999);
     assert.deepEqual(errors, []);
@@ -406,43 +418,24 @@ test("X11 typing chunks spare the live deadline only for completed input", async
   }
 });
 
-test("a stalled X11 chunk keeps only the pacing already completed", async (t) => {
+test("a stalled X11 call keeps only the pacing already completed", async (t) => {
   t.mock.timers.enable({ apis: ["setTimeout"] });
-  const steps = [{ action: "type", text: "x".repeat(120) }];
+  const steps = [{ action: "type", text: "x".repeat(60) }];
   for (const provider of ["gemini", "routerlive"]) {
-    const stalled = Promise.withResolvers();
-    let chunks = 0;
-    const { bot, errors } = setup(t, provider, {
-      act: ([step]) => {
-        const { signal } = bot.turn.controller;
-        const driver = {
-          keyDelay: 12,
-          window: async () => "1",
-          type: async (chunk) => {
-            if (++chunks > 1) return stalled.promise;
-            t.mock.timers.tick(chunk.length * 12);
-          },
-        };
-        return typeX11Text(step.text, driver, {
-          check: () => signal.throwIfAborted(),
-          signal,
-          credit: (ms) => bot.typingPause(ms),
-          delay: (ms) => t.mock.timers.tick(ms),
-        });
-      },
-    });
+    const x11 = x11Act(t, () => bot, { stallAfter: 1 });
+    const { bot, errors } = setup(t, provider, { act: x11.act });
     await start(bot);
     await bot.ask("write");
     const pending = bot.receive({ calls: [{ ...call, args: { steps } }] });
     await new Promise(setImmediate);
-    assert.equal(chunks, 2);
-    // 732 ms of the first 30 s went to the completed chunk and its pause.
-    t.mock.timers.tick(30000 - 732);
-    t.mock.timers.tick(731);
+    assert.equal(x11.typed(), 2);
+    // 23 ms of the first 30 s went to the completed character and its pause.
+    t.mock.timers.tick(30000 - 23);
+    t.mock.timers.tick(22);
     assert.deepEqual(errors, []);
     t.mock.timers.tick(1);
     assert.match(errors[0], /timed out/);
-    stalled.resolve();
+    x11.stalled.resolve();
     await pending;
   }
 });
