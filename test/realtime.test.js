@@ -3,8 +3,13 @@ const assert = require("node:assert/strict");
 const { EventEmitter } = require("node:events");
 const { setImmediate: tick } = require("node:timers/promises");
 const Live = require("../app/realtime");
+const { setResolver, prime } = require("../app/proxy");
 
 class Socket extends EventEmitter {
+  constructor(url, options) {
+    super();
+    this.options = options;
+  }
   readyState = 0;
   sent = [];
   open() {
@@ -339,5 +344,19 @@ test("Realtime connection failures use fixed messages without upstream text", ()
       assert.deepEqual(errors, [tr(message)]);
       if (locale !== "en") assert.notEqual(tr(message), message);
     }
+  }
+});
+
+test("connects through the system proxy when one is primed, directly otherwise", async () => {
+  try {
+    setResolver(() => "PROXY 127.0.0.1:7890");
+    await prime(["https://api.openai.com"]);
+    assert.equal(setup().ws.options.agent.proxy.href, "http://127.0.0.1:7890/");
+    setResolver(() => "DIRECT");
+    await prime(["https://api.openai.com"]);
+    assert.equal(setup().ws.options.agent, undefined);
+  } finally {
+    setResolver(null);
+    await prime(["https://api.openai.com"], {});
   }
 });
