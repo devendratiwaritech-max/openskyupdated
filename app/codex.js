@@ -278,14 +278,12 @@ class Subscription {
     if (typeof this.speech.recognize !== "function") return null;
     this.reviewing = true;
     this.reviewCancelled = false;
-    this.reviewFailed = false;
     this.reviewController = new AbortController();
     this.reviewJobs = 0;
     this.speech.earlyQuiet = 1;
     this.speech.reset();
     return {
       cancelled: () => this.reviewCancelled === true,
-      failed: () => this.reviewFailed === true,
       speaking: () =>
         this.speech.active || !!this.speech.pending || this.reviewJobs > 0,
       end: () => this.endReview(),
@@ -306,8 +304,6 @@ class Subscription {
     pending.reviewTracked = true;
     this.reviewJobs++;
     pending.result.then((text) => {
-      if (this.reviewing && (pending.error || pending.timeout))
-        this.reviewFailed = true;
       this.reviewHeard(text);
       this.reviewJobs = Math.max(0, this.reviewJobs - 1);
     });
@@ -333,8 +329,7 @@ class Subscription {
       );
       this.reviewHeard(text);
     } catch {
-      if (this.reviewing && !this.reviewController?.signal.aborted)
-        this.reviewFailed = true;
+      // Closing the review or discarding a clip is expected during speech.
     } finally {
       this.reviewJobs = Math.max(0, this.reviewJobs - 1);
     }

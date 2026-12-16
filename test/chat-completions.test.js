@@ -104,11 +104,6 @@ test("model waits discard ordinary microphone blocks and review keeps listening"
   client.watchReviewPending({ result: Promise.resolve("取消") });
   await new Promise((resolve) => setImmediate(resolve));
   assert.equal(gate.cancelled(), true);
-  const failed = { result: Promise.resolve(undefined) };
-  failed.error = Error("Whisper unavailable");
-  client.watchReviewPending(failed);
-  await new Promise((resolve) => setImmediate(resolve));
-  assert.equal(gate.failed(), true);
   gate.end();
   assert.equal(client.reviewing, false);
 });
@@ -120,6 +115,46 @@ test("clients without a local recognizer do not offer voice cancellation", () =>
   );
   assert.equal(base.beginReview(), null);
   assert.notEqual(base.reviewing, true);
+});
+
+test("a late finishing superseded request cannot reopen another request's microphone gate", async () => {
+  const errors = [],
+    answers = [],
+    pending = [];
+  let pushed = 0;
+  const client = makeClient(
+    () =>
+      new Promise((resolve) => {
+        pending.push(resolve);
+      }),
+    errors,
+  );
+  client.done = (text) => answers.push(text);
+  const push = client.speech.push.bind(client.speech);
+  client.speech.push = (bytes) => {
+    pushed++;
+    push(bytes);
+  };
+  const loud = Buffer.alloc(client.rate / 25);
+  for (let i = 0; i < loud.length; i += 2) loud.writeInt16LE(2400, i);
+  const a = client.ask("request A");
+  while (!pending[0]) await new Promise(setImmediate);
+  const b = client.ask("request B");
+  while (!pending[1]) await new Promise(setImmediate);
+  for (let i = 0; i < 4; i++) client.audio(loud);
+  assert.equal(pushed, 0);
+  // A ignores its abort and only settles while B still owns the gate.
+  pending[0](Response.json({ choices: [{ message: { content: "late A" } }] }));
+  await a;
+  assert.equal(client.hold, true);
+  for (let i = 0; i < 4; i++) client.audio(loud);
+  assert.equal(pushed, 0, "A must not release B's hold");
+  pending[1](Response.json({ choices: [{ message: { content: "B done" } }] }));
+  await b;
+  assert.deepEqual(answers, ["B done"]);
+  assert.equal(client.hold, false);
+  client.audio(loud);
+  assert.equal(pushed, 1);
 });
 
 test("a clicked control with no visible change is not clicked repeatedly", async () => {

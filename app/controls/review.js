@@ -6,7 +6,6 @@ const {
   screen,
   nativeImage,
 } = require("electron");
-const { TimedApproval } = require("./timed-approval");
 
 // Compare the same patch of the proposed and current view. This catches a
 // moving target even when the app offers no usable accessibility metadata.
@@ -68,10 +67,8 @@ function approve(
     locale = "en",
     display,
     globalKeys = true,
-    auto = false,
+    voice = false,
     cancelled,
-    speaking,
-    failed,
     onShortcut,
     onVisible,
   } = {},
@@ -165,35 +162,22 @@ function approve(
           "binding",
           process.platform === "darwin" ? "⌘ ⇧ ↵" : "Ctrl + Shift + Enter",
         );
-      if (auto) {
-        panel.webContents.send(
-          "auto",
-          tr("Auto-runs in 1 second unless cancelled by voice."),
-        );
-        decision = new TimedApproval({
-          shown: Date.now(),
-          cancelled: () => cancelled?.() === true,
-          speaking: () => speaking?.() === true,
-          failed: () => failed?.() === true,
-          onExplicit: (reason) => {
-            if (pending === panel && !signal.aborted)
-              panel.webContents.send("auto", tr(reason));
-          },
-          onDecision: (allow) => {
-            if (pending === panel) finish(allow === true);
-          },
-        });
-        decision.start();
-      }
+      // Voice is a cancellation channel only. No timer in this module may
+      // approve; allowing requires a trusted click or keyboard shortcut.
+      if (voice && cancelled)
+        voiceTimer = setInterval(() => {
+          if (pending !== panel || signal.aborted) return;
+          if (cancelled()) finish(false);
+        }, 60);
     };
     let registered = false,
       ready = false,
-      decision;
+      voiceTimer;
     const finish = (answer = false) => {
       if (pending !== panel) return;
       pending = null;
       clearTimeout(timer);
-      decision?.stop();
+      clearInterval(voiceTimer);
       signal.removeEventListener("abort", cancel);
       ipcMain.off("opensky:review", respond);
       ipcMain.off("opensky:painted", painted);

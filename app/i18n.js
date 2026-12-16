@@ -217,15 +217,8 @@ const korean = {
   "Ask for sensitive actions": "민감한 작업 전에 확인",
   "Ask for clicks only": "클릭만 확인",
   "Never ask": "묻지 않음",
-  "Ask, then run after 1 second unless I cancel": "1초 후 실행, 취소하면 중단",
-  "Auto-runs in 1 second unless cancelled by voice.":
-    "취소하지 않으면 1초 후 자동으로 실행합니다.",
-  "Voice cancellation failed. Choose Allow or Cancel.":
-    "음성 취소에 실패했습니다. 허용 또는 취소를 선택하세요.",
-  "Voice cancellation is still pending. Choose Allow or Cancel.":
-    "음성 취소가 아직 처리 중입니다. 허용 또는 취소를 선택하세요.",
-  "“Ask for clicks only” and “Never ask” let the model type, use keyboard shortcuts, record your screen and replace your clipboard without asking. “Never ask” also allows clicks. “Ask, then run after 1 second” auto-runs only during an active local-Whisper voice session, and only if you have not cancelled by voice. Typed requests, other connections, numbered selections and saved workflows keep the explicit prompt. Numbered selections always require approval.":
-    "‘클릭만 확인’과 ‘묻지 않음’을 선택하면 모델이 승인 없이 텍스트를 입력하고, 단축키를 사용하고, 화면을 녹화하고, 클립보드 내용을 덮어쓸 수 있습니다. ‘묻지 않음’에서는 클릭도 허용됩니다. ‘1초 후 실행’은 로컬 Whisper 음성 세션이 활성화된 동안 음성으로 취소하지 않은 경우에만 자동으로 실행됩니다. 입력한 요청, 다른 연결, 번호 선택, 저장된 워크플로는 명시적 확인 창을 유지합니다. 번호로 선택할 때는 항상 승인이 필요합니다.",
+  "“Ask for clicks only” and “Never ask” let the model type, use keyboard shortcuts, record your screen and replace your clipboard without asking. “Never ask” also allows clicks. Numbered selections always require approval.":
+    "‘클릭만 확인’과 ‘묻지 않음’을 선택하면 모델이 승인 없이 텍스트를 입력하고, 단축키를 사용하고, 화면을 녹화하고, 클립보드 내용을 덮어쓸 수 있습니다. ‘묻지 않음’에서는 클릭도 허용됩니다. 번호로 선택할 때는 항상 승인이 필요합니다.",
   "While working, Opensky moves to the tray. Use the shortcut to bring it back, or choose Stop from the tray.":
     "작업 중에는 Opensky가 트레이로 이동합니다. 단축키로 다시 열거나 트레이에서 ‘중지’를 선택하세요.",
   "Local commands & shortcuts": "로컬 명령 및 단축키",
@@ -601,16 +594,8 @@ const simplifiedChinese = {
   "Ask for sensitive actions": "敏感操作前询问",
   "Ask for clicks only": "仅点击前询问",
   "Never ask": "从不询问",
-  "Ask, then run after 1 second unless I cancel":
-    "询问，1 秒后自动执行，除非我取消",
-  "Auto-runs in 1 second unless cancelled by voice.":
-    "除非通过语音取消，否则 1 秒后自动执行。",
-  "Voice cancellation failed. Choose Allow or Cancel.":
-    "语音取消失败，请选择“允许”或“取消”。",
-  "Voice cancellation is still pending. Choose Allow or Cancel.":
-    "语音取消仍在识别中，请选择“允许”或“取消”。",
-  "“Ask for clicks only” and “Never ask” let the model type, use keyboard shortcuts, record your screen and replace your clipboard without asking. “Never ask” also allows clicks. “Ask, then run after 1 second” auto-runs only during an active local-Whisper voice session, and only if you have not cancelled by voice. Typed requests, other connections, numbered selections and saved workflows keep the explicit prompt. Numbered selections always require approval.":
-    "选择“仅点击前询问”或“从不询问”后，模型可以直接输入文字、使用键盘快捷键、录制屏幕和覆盖剪贴板内容。“从不询问”还允许直接点击。“询问，1 秒后自动执行”仅在活动的本地 Whisper 语音会话中，且你没有通过语音取消时自动执行。文字请求、其他连接、编号选择和保存的工作流继续显示显式确认窗。按编号选择时始终需要确认。",
+  "“Ask for clicks only” and “Never ask” let the model type, use keyboard shortcuts, record your screen and replace your clipboard without asking. “Never ask” also allows clicks. Numbered selections always require approval.":
+    "选择“仅点击前询问”或“从不询问”后，模型可以直接输入文字、使用键盘快捷键、录制屏幕和覆盖剪贴板内容。“从不询问”还允许直接点击。按编号选择时始终需要确认。",
   "While working, Opensky moves to the tray. Use the shortcut to bring it back, or choose Stop from the tray.":
     "执行任务时，Opensky 会移到系统托盘。按快捷键可再次显示，或在托盘中选择“停止”。",
   "Local commands & shortcuts": "本地指令与快捷键",
@@ -1082,16 +1067,8 @@ const traditionalChinese = {
   "Ask for sensitive actions": "敏感操作前詢問",
   "Ask for clicks only": "僅點擊前詢問",
   "Never ask": "從不詢問",
-  "Ask, then run after 1 second unless I cancel":
-    "詢問，1 秒後自動執行，除非我取消",
-  "Auto-runs in 1 second unless cancelled by voice.":
-    "除非透過語音取消，否則 1 秒後自動執行。",
-  "Voice cancellation failed. Choose Allow or Cancel.":
-    "語音取消失敗，請選擇「允許」或「取消」。",
-  "Voice cancellation is still pending. Choose Allow or Cancel.":
-    "語音取消仍在辨識中，請選擇「允許」或「取消」。",
-  "“Ask for clicks only” and “Never ask” let the model type, use keyboard shortcuts, record your screen and replace your clipboard without asking. “Never ask” also allows clicks. “Ask, then run after 1 second” auto-runs only during an active local-Whisper voice session, and only if you have not cancelled by voice. Typed requests, other connections, numbered selections and saved workflows keep the explicit prompt. Numbered selections always require approval.":
-    "選擇「僅點擊前詢問」或「從不詢問」後，模型可以直接輸入文字、使用鍵盤快速鍵、錄製螢幕和覆寫剪貼簿內容。「從不詢問」還允許直接點擊。「詢問，1 秒後自動執行」僅在活動中的本地 Whisper 語音會話裡，且你沒有透過語音取消時自動執行。文字請求、其他連線、編號選擇和儲存的工作流繼續顯示明確確認視窗。以編號選取時一律需要確認。",
+  "“Ask for clicks only” and “Never ask” let the model type, use keyboard shortcuts, record your screen and replace your clipboard without asking. “Never ask” also allows clicks. Numbered selections always require approval.":
+    "選擇「僅點擊前詢問」或「從不詢問」後，模型可以直接輸入文字、使用鍵盤快速鍵、錄製螢幕和覆寫剪貼簿內容。「從不詢問」還允許直接點擊。以編號選取時一律需要確認。",
   "While working, Opensky moves to the tray. Use the shortcut to bring it back, or choose Stop from the tray.":
     "執行任務時，Opensky 會移至系統匣。按快速鍵可再次顯示，或在系統匣選擇「停止」。",
   "Local commands & shortcuts": "本機指令與快速鍵",

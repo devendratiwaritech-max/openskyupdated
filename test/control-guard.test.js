@@ -362,54 +362,6 @@ test("reducing model prompts never waives sensitive workflow approvals", async (
   }
 });
 
-test("numbered clicks and saved workflows carry explicit-review through the proposal", async () => {
-  const item = controlMap(view(button), bounds)[0];
-  const numbered = [];
-  const numbers = setup({
-    reviewMode: () => "timed",
-    allow: (proposal) => {
-      numbered.push(proposal);
-      return false;
-    },
-  });
-  await numbers.guard.select({ ...item, number: 2 });
-  await assert.rejects(numbers.guard.before(click, noop), /cancelled/);
-  assert.equal(numbered.length, 1);
-  assert.equal(numbered[0].item.number, 2);
-  assert.equal(numbered[0].explicitReview, true);
-  assert(!numbers.events.includes("press"));
-
-  const workflows = [];
-  const saved = setup({
-    reviewMode: () => "timed",
-    allow: (proposal) => {
-      workflows.push(proposal);
-      return false;
-    },
-  });
-  await saved.guard.observe("before");
-  const typing = { action: "type", text: "sensitive text" };
-  await assert.rejects(
-    saved.guard.before(typing, noop, { requireReview: true }),
-    /cancelled/,
-  );
-  assert.equal(workflows.length, 1);
-  assert.equal(workflows[0].explicitReview, true);
-  assert(!saved.events.includes("press"));
-
-  const ordinary = [];
-  const timed = setup({
-    reviewMode: () => "timed",
-    allow: (proposal) => {
-      ordinary.push(proposal);
-      return false;
-    },
-  });
-  await timed.guard.observe("before");
-  await assert.rejects(timed.guard.before(typing, noop), /cancelled/);
-  assert.equal(ordinary[0].explicitReview, false);
-});
-
 test("if an approved target changes, or a native press fails, never retry with the pointer", async () => {
   for (const options of [
     { screen: ["changed"] },

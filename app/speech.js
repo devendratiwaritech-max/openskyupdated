@@ -124,7 +124,6 @@ class Speech {
           const pending = { controller };
           pending.result = this.recognize(clip, controller.signal).catch(
             (error) => {
-              pending.error = error;
               if (error?.cause?.name === "TimeoutError")
                 pending.timeout = error;
             },

@@ -1,7 +1,7 @@
 const { languageCode } = require("./languages");
 const { localModel, studioId } = require("./local-services");
 const { normalizeBaseUrl } = require("./gateway-url");
-const reviewModes = ["all", "clicks", "timed", "never"];
+const reviewModes = ["all", "clicks", "never"];
 const names = {
   api: "OpenAI",
   vercel: "Vercel AI Gateway",

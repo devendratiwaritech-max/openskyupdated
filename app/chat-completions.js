@@ -110,14 +110,12 @@ class ChatCompletions {
     if (typeof this.speech.recognize !== "function") return null;
     this.reviewing = true;
     this.reviewCancelled = false;
-    this.reviewFailed = false;
     this.reviewController = new AbortController();
     this.reviewJobs = 0;
     this.speech.earlyQuiet = 1;
     this.speech.reset();
     return {
       cancelled: () => this.reviewCancelled === true,
-      failed: () => this.reviewFailed === true,
       speaking: () =>
         this.speech.active || !!this.speech.pending || this.reviewJobs > 0,
       end: () => this.endReview(),
@@ -138,8 +136,6 @@ class ChatCompletions {
     pending.reviewTracked = true;
     this.reviewJobs++;
     pending.result.then((text) => {
-      if (this.reviewing && (pending.error || pending.timeout))
-        this.reviewFailed = true;
       this.reviewHeard(text);
       this.reviewJobs = Math.max(0, this.reviewJobs - 1);
     });
@@ -165,19 +161,25 @@ class ChatCompletions {
       );
       this.reviewHeard(text);
     } catch {
-      if (this.reviewing && !this.reviewController?.signal.aborted)
-        this.reviewFailed = true;
+      // Closing the review or discarding a clip is expected during speech.
     } finally {
       this.reviewJobs = Math.max(0, this.reviewJobs - 1);
     }
   }
   async ask(text, audio, pending) {
     if (this.closed) return;
+    const claim = {};
+    this.holdClaim = claim;
     this.hold = true;
     try {
       return await this.askTurn(text, audio, pending);
     } finally {
-      this.hold = false;
+      // A superseded request may settle after a newer one started. Only the
+      // request that still owns the gate may release it.
+      if (this.holdClaim === claim) {
+        this.hold = false;
+        this.holdClaim = null;
+      }
     }
   }
   async askTurn(text, audio, pending) {
@@ -400,6 +402,7 @@ class ChatCompletions {
     this.turn?.abort();
     this.turn = null;
     this.hold = false;
+    this.holdClaim = null;
     this.endReview();
     this.speech.reset();
     this.cancel();
@@ -408,6 +411,7 @@ class ChatCompletions {
     this.closed = true;
     this.turn?.abort();
     this.hold = false;
+    this.holdClaim = null;
     this.endReview();
     this.speech.reset();
     this.history = [];

@@ -3,10 +3,6 @@ ipcRenderer.once(
   "binding",
   (_, key) => (document.getElementById("shortcut").textContent = key),
 );
-ipcRenderer.once(
-  "auto",
-  (_, text) => (document.getElementById("note").textContent = text),
-);
 ipcRenderer.once("proposal", async (_, data) => {
   document.documentElement.lang = data.locale;
   for (const key of [
