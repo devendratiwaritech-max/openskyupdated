@@ -215,7 +215,7 @@ Checked in December 2026 against the earlier app and the first version of this p
 
 | Part | In the app today | Still needed |
 | --- | --- | --- |
-| Built-in speech on Mac and Windows | In review | Test on a real Windows PC |
+| Built-in speech on Mac and Windows | Yes | Test on a real Windows PC |
 | The new look, on every screen | No | All of it |
 | Setup with voice first and practice | No | New setup window |
 | Dragging Opensky into System Settings | No | `webContents.startDrag` with the app’s own path |

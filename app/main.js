@@ -54,8 +54,10 @@ const {
   discover,
   localSetup,
   endpoint,
+  usePackagedWhisper,
   WhisperUnavailable,
 } = require("./local-services");
+const { WhisperServer } = require("./whisper");
 const { Subscription, Server } = require("./codex");
 const { OpenRouter, catalog } = require("./openrouter");
 const { TrustedRouter, trustedRouterModels } = require("./trustedrouter");
@@ -176,6 +178,23 @@ let bar,
   idleTimer,
   clearMarks,
   stopActiveWatch;
+// A custom port means someone runs their own speech server.
+let whisper = null;
+function packagedWhisper() {
+  if (linux || process.env.OPENSKY_WHISPER_PORT) return;
+  const server = new WhisperServer(
+    app.isPackaged
+      ? path.join(process.resourcesPath, "whisper")
+      : path.join(
+          __dirname,
+          "../vendor/whisper",
+          (mac ? "mac" : "win") + "-" + process.arch,
+        ),
+  );
+  if (!server.available()) return;
+  whisper = server;
+  usePackagedWhisper(server);
+}
 let config = {},
   configPath,
   shortcut,
@@ -352,6 +371,7 @@ function settings() {
     startedAtLogin,
     autoListen: !!config.autoListen,
     localVoice: !!config.localVoice,
+    packagedVoice: !!whisper,
     onboarded: !!config.onboarded,
     platform: process.platform,
     hypr: !!driver.hypr,
@@ -1182,7 +1202,9 @@ ipcMain.handle("voice", async (_, automatic = false) => {
             ? tr("Preparing OpenRouter…")
             : provider() === "minicpm"
               ? tr("Loading MiniCPM Live…")
-              : tr("Checking local Whisper…"),
+              : whisper
+                ? tr("Starting voice…")
+                : tr("Checking local Whisper…"),
     );
     try {
       await client.voiceReady();
@@ -1452,6 +1474,7 @@ function cleanup() {
   live = null;
   auth?.close();
   auth = null;
+  whisper?.close();
 }
 if (relaunch) {
   app.relaunch({
@@ -1496,6 +1519,9 @@ else
         console.warn("Could not read preferences. Using defaults.");
       }
     }
+    packagedWhisper();
+    // Voice works with every model here. Keep the choice of anyone who made one.
+    if (whisper) config = { localVoice: true, ...config };
     session.defaultSession.setDisplayMediaRequestHandler(
       async (req, callback) => {
         if (waylandOnly || req.frame !== bar.webContents.mainFrame)

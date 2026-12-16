@@ -10,8 +10,10 @@
     "start": "node scripts/start.js",
     "cli": "node bin/opensky-cli.js",
     "test": "node --test",
-    "pack": "electron-builder --dir",
-    "dist": "electron-builder",
+    "pack": "node scripts/whisper.js && electron-builder --dir",
+    "dist": "node scripts/whisper.js && electron-builder",
+    "whisper": "node scripts/whisper.js",
+    "test:whisper": "node scripts/check-whisper.js",
     "smoke": "node scripts/start.js scripts/smoke.js",
     "check": "prettier --check app scripts test design/*.html design/*.json package.json && node --test",
     "design": "node scripts/design.js",
@@ -47,6 +49,16 @@
       ]
     },
     "mac": {
+      "extraResources": [
+        {
+          "from": "vendor/whisper/mac-${arch}",
+          "to": "whisper",
+          "filter": [
+            "**/*",
+            "!.build"
+          ]
+        }
+      ],
       "target": [
         "zip",
         "dmg"
@@ -69,6 +81,16 @@
       ]
     },
     "win": {
+      "extraResources": [
+        {
+          "from": "vendor/whisper/win-${arch}",
+          "to": "whisper",
+          "filter": [
+            "**/*",
+            "!.build"
+          ]
+        }
+      ],
       "signExts": [
         ".node",
         "dxcompiler.dll",

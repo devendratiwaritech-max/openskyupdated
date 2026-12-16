@@ -131,6 +131,7 @@ function loadBar(options = {}) {
     },
     prefs: { onboarded: true, wayland: false, provider: "chatgpt" },
     tr: (text, values) => translate(locale, text, values),
+    speech: (key) => key,
     displayModel() {},
     openSettings() {},
   };

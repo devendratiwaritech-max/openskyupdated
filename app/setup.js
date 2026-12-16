@@ -39,6 +39,34 @@ const descriptions = {
 };
 const localProviders = ["studio", "minicpm", "ollama"];
 let localSpeech = false;
+// Opensky runs its own speech server on macOS and Windows. Elsewhere, or with a
+// custom port, people start Whisper themselves and need to know when to.
+const speechText = {
+  checking: ["Starting voice…", "Checking local Whisper…"],
+  ready: ["Voice ready · On this computer", "Whisper ready"],
+  off: [
+    "Text only · Voice couldn’t start",
+    "Text only · Start Whisper to use voice",
+  ],
+  offGuide: [
+    "Text only. Voice couldn’t start. Refresh to try again.",
+    "Text only until you start local Whisper and refresh.",
+  ],
+  press: [
+    "Voice ready. Press the microphone to start.",
+    "Whisper ready. Press the microphone to start.",
+  ],
+  language: [
+    "Applies to spoken commands and replies. Speech is recognized on this computer.",
+    "Use multilingual Whisper for speech. Older base.en installs only recognize English.",
+  ],
+  label: ["Recognize speech on this computer", "Use local Whisper for voice"],
+  detail: [
+    "Run simple commands like “scroll down” on this computer. Other requests send text and a screenshot to ChatGPT.",
+    "Run simple commands like “scroll down” on this computer. Other requests send text and a screenshot to ChatGPT. Requires a local Whisper server.",
+  ],
+};
+const speech = (key) => tr(speechText[key][prefs?.packagedVoice ? 0 : 1]);
 let prefs,
   page,
   generation = 0,
@@ -96,9 +124,7 @@ function updateLanguage() {
             { language: languageNames?.of(entry.id) || entry.label },
           )
         : usesWhisper()
-          ? tr(
-              "Use multilingual Whisper for speech. Older base.en installs only recognize English.",
-            )
+          ? speech("language")
           : tr(
               "Applies to commands and replies. Voice support depends on the model.",
             );
@@ -321,15 +347,13 @@ async function checkChatSpeech() {
     : tr(descriptions.chatgpt);
   refreshVoice();
   if (!chatWhisper()) return;
-  $("localState").textContent = tr("Checking local Whisper…");
+  $("localState").textContent = speech("checking");
   const result = await sky
     .invoke("gatewayModels", "chatgpt")
     .catch(() => ({ speech: false }));
   if (ticket !== speechCheck || providerTicket !== generation) return;
   localSpeech = result.speech;
-  $("localState").textContent = localSpeech
-    ? tr("Whisper ready")
-    : tr("Text only · Start Whisper to use voice");
+  $("localState").textContent = speech(localSpeech ? "ready" : "off");
   refreshVoice();
 }
 $("localVoice").onchange = () => {
@@ -366,6 +390,7 @@ async function loadProvider(login = false, detect = false, refresh = false) {
   $("plan").hidden = id !== "chatgpt";
   $("chatVoice").hidden = id !== "chatgpt";
   $("localPanel").hidden = !localProviders.includes(id) && !usesWhisper();
+  $("localGuide").hidden = prefs.packagedVoice && !localProviders.includes(id);
   localSpeech = false;
   $("notice").textContent = tr(descriptions[id]);
   $("fallback").hidden = true;
@@ -411,7 +436,7 @@ async function loadProvider(login = false, detect = false, refresh = false) {
     return;
   }
   if (gatewayProviders.includes(id)) {
-    $("localState").textContent = tr("Checking local Whisper…");
+    $("localState").textContent = speech("checking");
     // A refresh keeps the menu, so an overlapping refresh still sees the pick.
     if (!refresh) {
       populate([]);
@@ -423,9 +448,7 @@ async function loadProvider(login = false, detect = false, refresh = false) {
     const result = await sky.invoke("gatewayModels", id);
     if (ticket !== generation) return;
     localSpeech = result.speech;
-    $("localState").textContent = localSpeech
-      ? tr("Whisper ready")
-      : tr("Text only · Start Whisper to use voice");
+    $("localState").textContent = speech(localSpeech ? "ready" : "off");
     if (id === "custom") {
       refreshVoice();
       return;
@@ -471,9 +494,7 @@ async function loadProvider(login = false, detect = false, refresh = false) {
       tr(result.error) ||
       (mini
         ? tr("Live server ready · On this computer")
-        : result.speech
-          ? tr("Whisper ready")
-          : tr("Text only · Start Whisper to use voice"));
+        : speech(result.speech ? "ready" : "off"));
     // Read the draft after discovery so edits made during Refresh survive.
     const picked = keepModel && modelId();
     populate(
@@ -704,6 +725,8 @@ async function openSettings(saved, reconnect = false) {
   $("automaticUpdates").checked = prefs.automaticUpdates;
   $("provider").value = prefs.provider;
   $("localVoice").checked = !!prefs.localVoice;
+  $("localVoiceLabel").textContent = speech("label");
+  $("chatVoiceDetail").textContent = speech("detail");
   loadLanguages();
   $("preferences").value = prefs.preferences;
   $("slow").checked = prefs.slow;

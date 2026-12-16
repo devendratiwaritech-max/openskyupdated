@@ -1,4 +1,21 @@
 const korean = {
+  "Starting voice…": "음성 인식 시작 중…",
+  "Voice ready · On this computer": "음성 준비됨 · 이 컴퓨터에서 처리",
+  "Text only · Voice couldn’t start":
+    "텍스트만 사용 가능 · 음성 인식을 시작하지 못함",
+  "Text only. Voice couldn’t start. Refresh to try again.":
+    "텍스트만 사용할 수 있습니다. 음성 인식을 시작하지 못했습니다. 새로고침하여 다시 시도하세요.",
+  "Voice ready. Press the microphone to start.":
+    "음성 인식이 준비되었습니다. 마이크를 눌러 시작하세요.",
+  "Applies to spoken commands and replies. Speech is recognized on this computer.":
+    "음성 명령과 답변에 적용됩니다. 음성은 이 컴퓨터에서 인식합니다.",
+  "Recognize speech on this computer": "이 컴퓨터에서 음성 인식",
+  "Run simple commands like “scroll down” on this computer. Other requests send text and a screenshot to ChatGPT.":
+    "‘아래로 스크롤’ 같은 간단한 명령은 이 컴퓨터에서 처리합니다. 그 외 요청은 텍스트와 화면 캡처를 ChatGPT로 전송합니다.",
+  "Voice couldn’t start. Try again, or reopen Opensky. You can still type.":
+    "음성 인식을 시작하지 못했습니다. 다시 시도하거나 Opensky를 다시 여세요. 텍스트 입력은 계속 사용할 수 있습니다.",
+  "Voice stopped unexpectedly. Try again.":
+    "음성 인식이 예기치 않게 중단되었습니다. 다시 시도하세요.",
   "Choose TrustedRouter for this key.":
     "이 키를 사용하려면 TrustedRouter를 선택하세요.",
   "TrustedRouter and the model provider receive prompts and screenshots on demand. Voice uses local Whisper.":
@@ -398,6 +415,21 @@ const korean = {
 };
 
 const simplifiedChinese = {
+  "Starting voice…": "正在启动语音识别…",
+  "Voice ready · On this computer": "语音已就绪 · 在本机处理",
+  "Text only · Voice couldn’t start": "仅限文字 · 无法启动语音识别",
+  "Text only. Voice couldn’t start. Refresh to try again.":
+    "仅限文字输入。无法启动语音识别。请刷新重试。",
+  "Voice ready. Press the microphone to start.":
+    "语音已就绪。点击麦克风开始说话。",
+  "Applies to spoken commands and replies. Speech is recognized on this computer.":
+    "适用于语音指令和回复。语音在本机识别。",
+  "Recognize speech on this computer": "在本机识别语音",
+  "Run simple commands like “scroll down” on this computer. Other requests send text and a screenshot to ChatGPT.":
+    "“向下滚动”等简单指令在本机执行。其他请求会将文本和截图发送给 ChatGPT。",
+  "Voice couldn’t start. Try again, or reopen Opensky. You can still type.":
+    "无法启动语音识别。请重试或重新打开 Opensky。仍可输入文字。",
+  "Voice stopped unexpectedly. Try again.": "语音识别意外停止。请重试。",
   "Choose TrustedRouter for this key.": "要使用此密钥，请选择 TrustedRouter。",
   "TrustedRouter and the model provider receive prompts and screenshots on demand. Voice uses local Whisper.":
     "提示词和截图会按需发送给 TrustedRouter 和模型提供商。语音由本地 Whisper 处理。",
@@ -877,6 +909,21 @@ const simplifiedChinese = {
 };
 
 const traditionalChinese = {
+  "Starting voice…": "正在啟動語音辨識…",
+  "Voice ready · On this computer": "語音已就緒 · 在本機處理",
+  "Text only · Voice couldn’t start": "僅限文字 · 無法啟動語音辨識",
+  "Text only. Voice couldn’t start. Refresh to try again.":
+    "僅限文字輸入。無法啟動語音辨識。請重新整理再試一次。",
+  "Voice ready. Press the microphone to start.":
+    "語音已就緒。按一下麥克風開始說話。",
+  "Applies to spoken commands and replies. Speech is recognized on this computer.":
+    "適用於語音指令和回覆。語音在本機辨識。",
+  "Recognize speech on this computer": "在本機辨識語音",
+  "Run simple commands like “scroll down” on this computer. Other requests send text and a screenshot to ChatGPT.":
+    "「向下捲動」等簡單指令會在本機執行。其他要求會將文字和螢幕截圖傳送給 ChatGPT。",
+  "Voice couldn’t start. Try again, or reopen Opensky. You can still type.":
+    "無法啟動語音辨識。請再試一次或重新開啟 Opensky。仍可輸入文字。",
+  "Voice stopped unexpectedly. Try again.": "語音辨識意外停止。請再試一次。",
   "Choose TrustedRouter for this key.": "要使用此金鑰，請選擇 TrustedRouter。",
   "TrustedRouter and the model provider receive prompts and screenshots on demand. Voice uses local Whisper.":
     "提示詞和螢幕截圖會按需傳送給 TrustedRouter 和模型供應商。語音由本機 Whisper 處理。",

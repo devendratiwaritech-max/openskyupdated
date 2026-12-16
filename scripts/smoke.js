@@ -37,6 +37,8 @@ delete process.env.HYPRLAND_INSTANCE_SIGNATURE;
 // The screen is simulated here. Don’t ask GNOME to share the real one.
 delete process.env.WAYLAND_DISPLAY;
 delete process.env.OPENSKY_WAYLAND_LOCAL;
+// Speech servers are simulated here. npm run test:whisper runs the real one.
+process.env.OPENSKY_WHISPER_PORT = "8178";
 if (process.platform === "linux") {
   const probe = require("node:path").join(__dirname, "smoke-wayland.js");
   for (const scenario of ["stale-hyprland", "no-display", "niri"]) {
