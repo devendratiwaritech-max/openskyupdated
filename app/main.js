@@ -414,7 +414,7 @@ function position(height) {
 }
 async function show() {
   if (!bar || bar.isDestroyed()) return;
-  if (visibility) visibility.parked = false;
+  visibility?.activate();
   if (!bar.isFocused()) {
     if (waylandOnly) {
       if (busy) stop();
@@ -581,7 +581,11 @@ function arm() {
       }
       if (id !== monitor) return;
       if (bar.isDestroyed()) return disarm();
-      if (moved(current) || driver.typing() || bar.isFocused()) {
+      if (
+        moved(current) ||
+        driver.typing() ||
+        (!visibility?.releasing && bar.isFocused())
+      ) {
         live?.interrupt();
         finish(tr("Paused · You took control"));
       }
@@ -706,7 +710,7 @@ async function execute(steps, localOnly, resolveStep) {
     if (token !== epoch) throw Error("Cancelled");
     if (
       movedDuringAction(mode, last, current) ||
-      bar.isFocused() ||
+      (!visibility?.releasing && bar.isFocused()) ||
       driver.typing()
     )
       throw Error("Paused · You took control");
@@ -1337,6 +1341,7 @@ function cleanup() {
   numbers.clear();
   guard.reset();
   epoch++;
+  visibility?.clearRelease();
   disarm();
   stopActiveWatch?.();
   stopActiveWatch = null;
@@ -1434,7 +1439,9 @@ else
       ...compact,
       ...(mac ? { type: "panel" } : type),
     });
-    visibility = new Visibility(bar);
+    visibility = new Visibility(bar, {
+      release: driver.hypr ? () => driver.release() : null,
+    });
     if (waylandOnly)
       bar.on("blur", () => {
         previous = undefined;
