@@ -104,11 +104,13 @@ Focus a scratch document before testing. Commands use the active application's k
 
 If Opensky says “Paused · You took control” while your hands are off the stick, open **Settings → Preferences → Pointer tolerance**. Changes apply immediately, even if you skipped connection setup. This setting is available in [Opensky 0.8.0](../README.md#download) on all three desktops.
 
+Moving the pointer while Opensky waits for a model no longer pauses it. A key press or focusing the bar still does. Tolerance applies only while Opensky clicks, types or scrolls.
+
 | Setting | When to use it |
 | --- | --- |
-| Sensitive | The original behavior on Mac and Linux. Pauses beyond 5 logical pixels during actions or 6 while waiting for a model. |
+| Sensitive | The original behavior on Mac and Linux. Pauses beyond 5 logical pixels during actions. |
 | Standard | The Windows default. Allows up to 10 logical pixels of movement. |
-| Controller | Allows up to 16 logical pixels during an action. While waiting for a model, it also follows slow drift up to 25 pixels per second, with a hard stop beyond 64 pixels from the starting point. |
+| Controller | Allows up to 16 logical pixels during an action. |
 
 Try `scroll down` on a long page with the stick at rest. Then try a voice command. A larger movement or focusing the bar still pauses work. Use **Stop** in the tray to end a session. Windows ignores gamepad button states when checking for typing. If a controller profile holds down a keyboard key, that still counts as keyboard input.
 
