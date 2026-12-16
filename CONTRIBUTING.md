@@ -37,7 +37,19 @@ Two optional tests contact providers. `npm run test:chatgpt` sends a fixed quest
 | Audio and speech boundaries | [audio.js](app/audio.js) and [speech.js](app/speech.js) |
 | Model sessions | [gemini.js](app/gemini.js), [gemini-wire.js](app/gemini-wire.js), [codex.js](app/codex.js), [realtime.js](app/realtime.js), [local-vision.js](app/local-vision.js), [minicpm.js](app/minicpm.js) and [openrouter.js](app/openrouter.js) |
 | Setup and provider selection | [setup.js](app/setup.js), [providers.js](app/providers.js) and [permissions.js](app/permissions.js) |
+| How anything looks, reads or behaves | [DESIGN.md](DESIGN.md), then the [pictures](design/SCREENS.md) and [components](design/COMPONENTS.md) |
 | Icons and banner | Edit the SVG files, then run `npm run assets` |
+
+## Change how Opensky looks
+
+Read [DESIGN.md](DESIGN.md) first. It applies to every window, menu, message and label, including ones written by a coding agent.
+
+1. Draw the change in [the prototype](design/prototype.html), with the screens for “no” and “it failed”.
+2. Add its name to [FLOWS.md](design/FLOWS.md), and update [COMPONENTS.md](design/COMPONENTS.md) if a part changed.
+3. Run `npm run design`, then `npm run design:screens -- <name>` in a graphical session to photograph it.
+4. Build it in the app with the names in `app/tokens.css`. `npm run check` fails on new raw colors, text sizes and corners.
+
+If you’re changing a rule or a token, send that on its own and say what it fixes.
 
 ## Before opening a pull request
 
